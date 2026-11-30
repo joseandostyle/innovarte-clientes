@@ -1285,10 +1285,15 @@ function enlazarWa(txt) {
 const ANCLAS = ['que-es','primeros','retiros','como-es','que-retiro','con-david','despues','lugar','video','preguntas'];
 const TITULO_INICIO = document.title;
 const scrolls = {}; let rutaActual = null;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // la posición la lleva la web, no el navegador
+// Con atrás/adelante, Chrome sube arriba entre «popstate» y «hashchange»: se guarda la posición antes
+let yAntes = null;
+addEventListener('popstate', () => { yAntes = scrollY; });
 function ruta() {
   const h = decodeURIComponent(location.hash.slice(1));
   const [r, a] = h.split('/');
-  if (rutaActual !== null) scrolls[rutaActual] = scrollY;
+  if (rutaActual !== null) scrolls[rutaActual] = yAntes != null ? yAntes : scrollY;
+  yAntes = null;
   let vista = 'inicio', titulo = TITULO_INICIO;
   if (r === 'retiro') { vista = 'pagina'; titulo = pintarRetiro(a); }
   else if (r === 'david') { vista = 'pagina'; titulo = pintarDavid(); }
