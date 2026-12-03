@@ -476,9 +476,10 @@ body[data-vista=carta] .flotan{right:auto;left:14px}
 
 /* vista: montar el poke */
 .pk-escena{position:sticky;top:var(--cab);z-index:20;background:var(--fondo);border-bottom:1px solid var(--raya);overflow-x:clip}
-.pk-escena-in{display:grid;grid-template-columns:minmax(0,1fr) min(48vw,30svh,240px);align-items:center;gap:10px;padding:12px 0}
+.pk-escena-in{display:grid;grid-template-columns:minmax(0,1fr) min(62vw,38svh,300px);align-items:center;gap:6px;padding:10px 0}
 .pk-escena .rotulo{margin:0;gap:6px}
-.pk-escena .rotulo .firma{font-size:clamp(30px,8.4vw,40px)}
+@media (max-width:899px){.pk-escena .rotulo .linea{font-size:10.5px;letter-spacing:.14em}.pk-escena .pk-precio{font-size:23px}.pk-escena .pk-pista{font-size:12.5px}}
+.pk-escena .rotulo .firma{font-size:clamp(28px,7.6vw,40px)}
 .pk-precio{margin:10px 0 0;font:800 26px/1 var(--disp);font-variant-numeric:tabular-nums}
 .pk-precio small{display:block;margin-top:5px;font:400 13px/1.3 var(--sans);color:var(--suave)}
 .pk-pista{margin:8px 0 0;min-height:38px;font-size:13.5px;line-height:1.4;color:var(--suave)}
@@ -645,7 +646,7 @@ body[data-vista=carta] .flotan{right:auto;left:14px}
   .hero-eti{font-size:15px;margin-bottom:14px}
   .hero-sub{font-size:18px;max-width:36ch}
   .hb-maki{grid-column:2;grid-row:1;background-size:100% 100%,130px 130px}
-  /* el maki (aro del logo) centrado en el panel y grande; los palillos salen recortados por arriba */
+  /* el maki (aro del logo) centrado en el panel y grande; los palillos salen recortados por arriba (Jose, 03/12: se veía pequeño y descuadrado) */
   .hb-maki{display:block}
   .hero-vis{--d:min(74cqh,76cqw);position:absolute;height:auto;width:calc(var(--d) / .6731);left:calc(50cqw - var(--d) / .6731 * .3452);top:calc(50cqh - var(--d) / .6731 * .7962)}
   .hero-nota{left:20px;right:auto;bottom:20px;padding:12px 16px;transform:rotate(-3deg)}
