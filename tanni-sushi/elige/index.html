@@ -46,6 +46,7 @@ a{color:inherit}
 .logos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .logos3 a{display:grid;place-items:center;aspect-ratio:4/3;padding:12%;text-decoration:none;position:relative}
 .logos3 span{position:absolute;left:14px;bottom:12px;font:700 13px/1 ISans}
+.logos3 .l3{transform:translateY(-22%)} /* los palillos suben por encima: así el maki y TANNI quedan a la altura de los otros dos */
 @media (max-width:700px){.logos3{grid-template-columns:minmax(0,1fr)}.logos3 a{aspect-ratio:16/8;padding:9% 18%}}
 .bajar{margin-top:22px;font-size:14px;color:var(--suave)}
 /* el logo v2 montado con sus piezas: espiral + firma a pincel + SUSHI & POKE */
@@ -144,7 +145,7 @@ a{color:inherit}
     <div class="logos3">
       <a class="f-negro" href="#p-logos"><img src="a/v1-logo-blanco.svg" width="769" height="307" alt="Logo de la propuesta 1, el pez"><span>1 · El pez</span></a>
       <a class="f-naranja2" href="#p-logos"><div class="l2"><img class="s" src="a/v2-simbolo.webp" width="256" height="256" alt=""><div class="t"><img src="a/v2-firma.webp" width="596" height="186" alt="Logo de la propuesta 2, la espiral"><small>SUSHI &amp; POKE</small></div></div><span>2 · La espiral</span></a>
-      <a class="f-carbon3" href="#p-logos"><img src="a/v3-logo-blanco.svg" width="1200" height="567" alt="Logo de la propuesta 3, maki y palillos"><span>3 · Maki y palillos</span></a>
+      <a class="f-carbon3" href="#p-logos"><img class="l3" src="a/v3-logo-blanco.svg" width="1200" height="567" alt="Logo de la propuesta 3, maki y palillos"><span>3 · Maki y palillos</span></a>
     </div>
     <p class="bajar">↓ Logo · color · patrón · en la calle · lo mejor de cada una · movimiento · el pulpo 3D · las webs · «Crea tu poke»</p>
   </div>

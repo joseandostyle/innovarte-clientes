@@ -617,17 +617,17 @@ body[data-vista=carta] .flotan{right:auto;left:14px}
 .btn-blanco{background:#fff;color:#141414}
 .tarjeta,.qr,.panel,.w-dlg{border-radius:8px}
 
-/* ---------- HERO: bloques de color; el maki del logo lleva tu poke dentro ---------- */
+/* ---------- HERO: bloque naranja y el maki con tu poke sobre la red de makis y palillos en negro ---------- */
 .hero{background:var(--carbon);color:#141414}
 .hero::before{display:none}
-.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:auto minmax(0,1fr) minmax(0,.62fr);gap:0;padding:0;width:100%;align-content:stretch;align-items:stretch}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0;width:100%;align-content:stretch;align-items:stretch}
 .hb{position:relative;min-width:0;min-height:0;overflow:hidden}
 .hb-txt{grid-column:1/-1;grid-row:1;background:var(--salmon);padding:20px 16px 18px}
 .hero-eti{font:600 14px/1.3 var(--sans);letter-spacing:0;text-transform:none;margin:0 0 8px;color:#2A1300}
 .hero h1{font:800 clamp(26px,7.6vw,34px)/1.04 var(--disp);letter-spacing:-.03em;margin:0 0 14px;max-width:15ch;color:#141414}
 .hero h1 .punto{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:#fff;margin-left:.06em;vertical-align:.78em}
 .hero-sub{color:#2A1300}
-.hb-maki{grid-column:1;grid-row:2/4;background:var(--carbon);container-type:size;display:grid;place-items:center}
+.hb-maki{grid-column:1;grid-row:2;background:radial-gradient(closest-side,rgba(35,34,33,.9) 35%,rgba(35,34,33,0)) center/100% 100% no-repeat,#232221 url("marca-v3/patron-sombra.svg") center/100px 100px;container-type:size;display:grid;place-items:center}
 .hero-vis{position:relative;width:auto;height:min(90cqh,92cqw * 1190 / 1040);aspect-ratio:1040/1190;margin:0}
 .hero-palillos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-aro{position:absolute;left:.865%;top:40.17%;width:67.31%;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 77%,#fff 77.4%);box-shadow:none}
@@ -636,25 +636,17 @@ body[data-vista=carta] .flotan{right:auto;left:14px}
 .hero-nota{position:absolute;right:8px;bottom:8px;left:auto;top:auto;margin:0;width:auto;max-width:calc(100% - 16px);background:var(--salmon);color:#141414;border-radius:3px;transform:rotate(-2deg);align-items:flex-start;text-align:left;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
 .hero-nota b{font:700 12.5px/1.2 var(--disp)}
 .hero-nota span{color:#2A1300}
-.hb-pulpo{grid-column:2;grid-row:2;background:var(--gris)}
-.hb-pulpo model-viewer{position:absolute;inset:0 0 18px;width:100%;height:calc(100% - 18px);--poster-color:transparent;background:transparent}
-.hb-eti{position:absolute;left:8px;right:8px;bottom:6px;font:600 11.5px/1.2 var(--sans);color:#353433}
-.hb-patron{grid-column:2;grid-row:3;background:var(--salmon) url("marca-v3/patron-naranja.svg") 0 0/100px 100px}
 .hero-hoy{background:#141414;color:#C9C9C8}
 @media (max-height:760px) and (max-width:899px){.hero h1{font-size:clamp(24px,7vw,30px);margin-bottom:12px}.hb-txt{padding:16px 16px 14px}}
 @media (min-width:900px){
-  .hero-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.5fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
-  .hb-txt{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,5vw,80px)}
+  .hero-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr);grid-template-rows:minmax(0,1fr)}
+  .hb-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,5vw,80px)}
   .hero h1{font-size:clamp(36px,3.9vw,62px);max-width:13ch;margin-bottom:18px}
   .hero-eti{font-size:15px;margin-bottom:14px}
   .hero-sub{font-size:18px;max-width:36ch}
-  .hb-maki{grid-column:2;grid-row:1/3}
-  .hb-pulpo{grid-column:3;grid-row:1}
-  .hb-patron{grid-column:3;grid-row:2;background-size:120px 120px}
+  .hb-maki{grid-column:2;grid-row:1;background-size:100% 100%,130px 130px}
   .hero-nota{left:20px;right:auto;bottom:20px;padding:12px 16px;transform:rotate(-3deg)}
   .hero-nota b{font-size:15px}.hero-nota span{font-size:14px}
-  .hb-eti{left:12px;bottom:10px;font-size:13px}
-  .hb-pulpo model-viewer{inset:0 0 28px;height:calc(100% - 28px)}
 }
 
 /* ---------- secciones en bloques de color ---------- */
@@ -693,7 +685,6 @@ main::after{content:"";display:block;height:100px;background:var(--salmon) url("
 .sug button{border-radius:var(--r)}
 
 </style>
-<script type="module" src="marca-v3/model-viewer.min.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://tannisushi.com/#web","url":"https://tannisushi.com/","name":"Tanni Sushi","inLanguage":"es"},
@@ -759,11 +750,6 @@ main::after{content:"";display:block;height:100px;background:var(--salmon) url("
         </div>
         <a class="hero-nota" href="#poke" id="hero-nota"><b id="hero-nota-n">Tu poke</b><span id="hero-nota-p">Créalo a tu gusto</span></a>
       </div>
-      <div class="hb hb-pulpo">
-        <model-viewer src="marca-v3/tanni-pulpo.glb" alt="El pulpo de Tanni en 3D: un maki con tentáculos" auto-rotate auto-rotate-delay="0" rotation-per-second="28deg" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" shadow-softness=".9" exposure="1.05" environment-image="neutral" camera-orbit="20deg 68deg auto"></model-viewer>
-        <span class="hb-eti">El pulpo de Tanni</span>
-      </div>
-      <div class="hb hb-patron" aria-hidden="true"></div>
     </div>
     <div class="hero-hoy"><div class="env hero-dato" id="hero-hoy"></div></div>
   </div>
