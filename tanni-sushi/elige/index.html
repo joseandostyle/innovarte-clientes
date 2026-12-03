@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanni · Tres propuestas para elegir</title>
+<meta name="description" content="Las tres propuestas de marca de Tanni Sushi lado a lado: logo, color, patrón, aplicaciones, animaciones, web y «Crea tu poke».">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Tanni · Tres propuestas para elegir">
+<meta property="og:description" content="Logo, marca, animaciones, web y «Crea tu poke» de las tres propuestas, lado a lado.">
+<meta property="og:image" content="https://clientes.innovarteweb.com/tanni-sushi/elige/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/v3-logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Gloock;src:url(a/f/Gloock-Regular.ttf);font-display:swap}
+@font-face{font-family:ISans;src:url(a/f/InstrumentSans-Regular.ttf);font-display:swap}
+@font-face{font-family:ISans;src:url(a/f/InstrumentSans-Bold.ttf);font-weight:700;font-display:swap}
+:root{--papel:#F3F1EC;--tinta:#151515;--suave:#605C55;--raya:#D9D5CC;
+  --v1:#D81221;--v2:#F4641A;--v2c:#3B3B39;--v3:#FD6205;--v3c:#353433;--v3g:#C4C4C4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.5 ISans,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.lam{padding:clamp(56px,8vw,112px) clamp(16px,4.5vw,72px);border-top:1px solid var(--raya)}
+.in{max-width:1400px;margin-inline:auto}
+.cab{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;margin-bottom:clamp(26px,4vw,48px)}
+.cab .n{font:400 clamp(16px,1.6vw,20px)/1 ISans;color:var(--suave);font-variant-numeric:tabular-nums}
+.cab h2{margin:0;font:400 clamp(36px,5.4vw,72px)/1 Gloock,Georgia,serif;letter-spacing:-.01em}
+.cab p{grid-column:2;margin:6px 0 0;color:var(--suave);max-width:60ch}
+.tres{display:grid;gap:clamp(18px,2.4vw,32px);grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.tres{grid-template-columns:minmax(0,1fr)}}
+/* etiqueta de cada propuesta */
+.eti{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 ISans;margin-bottom:12px}
+.eti i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 15px/1 ISans;font-style:normal;color:#fff}
+.e1 i{background:#000}.e1 i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--v1);position:absolute;transform:translate(11px,-11px)}
+.e2 i{background:var(--v2c)}.e3 i{background:var(--v3);color:#000}
+.eti i{position:relative}
+.e2 i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--v2);position:absolute;transform:translate(11px,-11px)}
+/* PORTADA */
+.portada{padding:clamp(28px,4vw,56px) clamp(16px,4.5vw,72px) clamp(40px,6vw,80px);border-top:0;min-height:100svh;display:flex;flex-direction:column}
+.portada .in{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+.port-sup{display:flex;justify-content:space-between;font-size:14px;color:var(--suave);margin-bottom:auto}
+.portada h1{margin:clamp(28px,5vw,56px) 0 12px;font:400 clamp(48px,9vw,132px)/.95 Gloock,Georgia,serif;letter-spacing:-.02em}
+.portada .sub{margin:0 0 clamp(28px,4vw,44px);font-size:clamp(17px,1.6vw,21px);color:var(--suave);max-width:46ch}
+.logos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.logos3 a{display:grid;place-items:center;aspect-ratio:4/3;padding:12%;text-decoration:none;position:relative}
+.logos3 span{position:absolute;left:14px;bottom:12px;font:700 13px/1 ISans}
+@media (max-width:700px){.logos3{grid-template-columns:minmax(0,1fr)}.logos3 a{aspect-ratio:16/8;padding:9% 18%}}
+.bajar{margin-top:22px;font-size:14px;color:var(--suave)}
+/* el logo v2 montado con sus piezas: espiral + firma a pincel + SUSHI & POKE */
+.l2{display:flex;align-items:center;gap:6%;width:100%}
+.l2 .s{width:30%}
+.l2 .t{display:flex;flex-direction:column;align-items:center;gap:6px;width:64%}
+.l2 small{font:700 clamp(8px,.9vw,12px)/1 ISans;letter-spacing:.32em;white-space:nowrap}
+/* fondos de logo */
+.f-blanco{background:#fff}.f-negro{background:#000;color:#fff}.f-rojo{background:var(--v1);color:#fff}
+.f-crema{background:#F6F4EF}.f-naranja2{background:var(--v2);color:#000}.f-carbon2{background:var(--v2c);color:#fff}.f-carbon3{background:var(--v3c);color:#fff}.f-naranja3{background:var(--v3);color:#000}
+.logo-caja{display:grid;place-items:center;aspect-ratio:16/9;padding:9% 12%}
+.logo-caja img{max-height:100%;width:100%;object-fit:contain}
+.par{display:grid;gap:2px}
+/* COLOR */
+.paleta{display:flex;height:clamp(170px,18vw,240px)}
+.paleta div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font:700 13px/1.3 ISans}
+.paleta div span{font-weight:400;opacity:.8}
+/* PATRÓN */
+.patron{aspect-ratio:1;background-repeat:repeat}
+/* fotos con etiqueta */
+.foto{position:relative;margin:0}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto figcaption{position:absolute;right:8px;bottom:8px;font-size:11.5px;background:rgba(255,255,255,.88);padding:3px 7px;border-radius:2px}
+.filas{display:grid;gap:clamp(18px,2.4vw,32px)}
+.fila-t{font:700 14px/1 ISans;color:var(--suave);margin:0 0 -6px}
+/* LO MEJOR */
+.mejor{background:#fff;display:flex;flex-direction:column}
+.mejor img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.mejor div{padding:20px 22px 24px}
+.mejor h3{margin:0 0 12px;font:400 30px/1.05 Gloock,Georgia,serif}
+.mejor ul{margin:0;padding:0;list-style:none}
+.mejor li{padding:8px 0 8px 22px;position:relative;border-top:1px solid #ECE9E3}
+.mejor li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%}
+.m1 li::before{background:var(--v1)}.m2 li::before{background:var(--v2)}.m3 li::before{background:var(--v3)}
+/* ANIMACIONES */
+.anim{display:flex;gap:12px;align-items:flex-end}
+.anim video{height:clamp(200px,24vw,330px);width:auto;background:#ddd}
+.anim-v{display:grid;gap:clamp(26px,3vw,40px)}
+@media (max-width:860px){.anim{flex-wrap:wrap}.anim video{height:auto}.anim .a1{width:calc(62% - 6px)}.anim .a2{width:calc(38% - 6px)}.anim .a3{width:100%}}
+/* PULPO */
+.pulpo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;background:var(--v3g)}
+.pulpo model-viewer::part(default-progress-bar){display:none}
+.pulpo .txt .eti i{background:#000;color:#fff}
+.pulpo model-viewer{width:100%;height:clamp(360px,48vw,640px);--poster-color:transparent}
+.pulpo .txt{background:var(--v3);padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end}
+.pulpo .txt b{font:400 clamp(32px,4vw,56px)/1 Gloock,Georgia,serif;font-weight:400}
+.pulpo .txt p{margin:12px 0 0;max-width:30ch}
+@media (max-width:860px){.pulpo{grid-template-columns:minmax(0,1fr)}.pulpo model-viewer{height:380px}}
+/* WEBS */
+.web{display:flex;flex-direction:column;gap:14px}
+.nav{border:1px solid #CFCBC2;border-radius:8px 8px 4px 4px;background:#fff;overflow:hidden}
+.nav::before{content:"";display:block;height:22px;background:#E7E4DD radial-gradient(circle,#BDB8AE 3.5px,transparent 4px) 8px 50%/16px 22px repeat-x;background-size:16px 22px;background-position:8px 0;width:100%}
+.nav img{width:100%}
+.movil{width:min(100%,260px);border:7px solid #151515;border-radius:30px;overflow:hidden;background:#151515}
+.movil img{border-radius:22px}
+.web .dos{display:flex;gap:14px;align-items:flex-start}
+.web .dos .movil{flex:none;width:44%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:4px;background:var(--tinta);color:#fff;font:700 15px/1 ISans;text-decoration:none;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.claro{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.poke3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
+.poke3 .movil{width:100%;max-width:330px}
+.poke3>div{display:flex;flex-direction:column;gap:14px}
+@media (max-width:860px){.poke3{grid-template-columns:minmax(0,1fr)}.poke3 .movil{max-width:300px}}
+/* TABLA */
+.tabla{width:100%;border-collapse:collapse;font-size:16px}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:14px 12px;border-top:1px solid var(--raya)}
+.tabla thead th{border-top:0;padding-top:0}
+.tabla tbody th{font-weight:700;color:var(--suave);width:18%}
+@media (max-width:760px){.tabla thead{display:none}.tabla tr{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--raya);padding:10px 0}.tabla th,.tabla td{border:0;padding:4px 0}.tabla td::before{content:attr(data-v) " · ";font-weight:700}}
+/* CIERRE */
+.cierre{background:var(--tinta);color:#fff;border-top:0}
+.cierre .cab .n,.cierre .cab p{color:#B5B0A7}
+.elige{display:flex;flex-direction:column}
+.elige .logo-caja{aspect-ratio:16/10}
+.elige .btns{padding:16px 0 0}
+.elige .btn{background:#fff;color:var(--tinta)}
+.elige .btn.claro{background:transparent;color:#fff;border-color:#fff}
+.pie{padding:24px clamp(16px,4.5vw,72px) 40px;background:var(--tinta);color:#8F8A81;font-size:13px}
+.arriba{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:10}
+.arriba button{width:44px;height:44px;border-radius:50%;border:1px solid #BDB8AE;background:rgba(255,255,255,.9);font:700 18px/1 ISans;cursor:pointer;touch-action:manipulation}
+@media (hover:hover) and (pointer:fine){.btn:hover{opacity:.88}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="module" src="a/model-viewer.min.js"></script>
+</head>
+<body>
+
+<!-- 0 · PORTADA -->
+<section class="lam portada">
+  <div class="port-sup"><span>Tanni Sushi · Elche, Aspe y Crevillente</span><span>Diciembre de 2026</span></div>
+  <div class="in">
+    <h1>Tres propuestas.<br>Una es la vuestra.</h1>
+    <p class="sub">Cada una con su logo, su marca y su web con «Crea tu poke». Bajad, comparad y elegid.</p>
+    <div class="logos3">
+      <a class="f-negro" href="#p-logos"><img src="a/v1-logo-blanco.svg" width="769" height="307" alt="Logo de la propuesta 1, el pez"><span>1 · El pez</span></a>
+      <a class="f-naranja2" href="#p-logos"><div class="l2"><img class="s" src="a/v2-simbolo.webp" width="256" height="256" alt=""><div class="t"><img src="a/v2-firma.webp" width="596" height="186" alt="Logo de la propuesta 2, la espiral"><small>SUSHI &amp; POKE</small></div></div><span>2 · La espiral</span></a>
+      <a class="f-carbon3" href="#p-logos"><img src="a/v3-logo-blanco.svg" width="1200" height="567" alt="Logo de la propuesta 3, maki y palillos"><span>3 · Maki y palillos</span></a>
+    </div>
+    <p class="bajar">↓ Logo · color · patrón · en la calle · lo mejor de cada una · movimiento · el pulpo 3D · las webs · «Crea tu poke»</p>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="lam" id="p-logos">
+  <div class="in">
+    <div class="cab"><span class="n">01</span><h2>El logo</h2><p>En blanco y sobre su color.</p></div>
+    <div class="tres">
+      <div><div class="eti e1"><i>1</i>El pez</div><div class="par">
+        <div class="logo-caja f-blanco"><img src="a/v1-logo.svg" width="769" height="307" alt="Logo 1 sobre blanco"></div>
+        <div class="logo-caja f-rojo"><img src="a/v1-logo-rojo.svg" width="769" height="307" alt="Logo 1 sobre rojo"></div></div></div>
+      <div><div class="eti e2"><i>2</i>La espiral</div><div class="par">
+        <div class="logo-caja f-crema"><div class="l2"><img class="s" src="a/v2-simbolo.webp" width="256" height="256" alt=""><div class="t"><img src="a/v2-firma.webp" width="596" height="186" alt="Logo 2 sobre blanco roto"><small>SUSHI &amp; POKE</small></div></div></div>
+        <div class="logo-caja f-carbon2"><div class="l2"><img class="s" src="a/v2-simbolo-negativo.svg" width="1200" height="1200" alt=""><div class="t"><img src="a/v2-firma-blanca.webp" width="596" height="186" alt="Logo 2 sobre carbón"><small>SUSHI &amp; POKE</small></div></div></div></div></div>
+      <div><div class="eti e3"><i>3</i>Maki y palillos</div><div class="par">
+        <div class="logo-caja f-blanco"><img src="a/v3-logo.svg" width="1200" height="567" alt="Logo 3 sobre blanco"></div>
+        <div class="logo-caja f-carbon3"><img src="a/v3-logo-blanco.svg" width="1200" height="567" alt="Logo 3 sobre carbón"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">02</span><h2>El color</h2><p>Medido en el logo de cada propuesta.</p></div>
+    <div class="tres">
+      <div><div class="eti e1"><i>1</i>Negro, rojo y blanco</div><div class="paleta">
+        <div style="background:#000;color:#fff;flex:1.4">Negro<span>#000000</span></div><div style="background:#D81221;color:#fff">Rojo<span>#D81221</span></div><div style="background:#fff;color:#000">Blanco<span>#FFFFFF</span></div></div></div>
+      <div><div class="eti e2"><i>2</i>Naranja, carbón y blanco roto</div><div class="paleta">
+        <div style="background:#F4641A;color:#000;flex:1.4">Naranja<span>#F4641A</span></div><div style="background:#3B3B39;color:#fff">Carbón<span>#3B3B39</span></div><div style="background:#F6F4EF;color:#000">Blanco roto<span>#F6F4EF</span></div></div></div>
+      <div><div class="eti e3"><i>3</i>Naranja, negro, carbón y gris</div><div class="paleta">
+        <div style="background:#FD6205;color:#000;flex:1.4">Naranja<span>#FD6205</span></div><div style="background:#000;color:#fff">Negro<span>#000000</span></div><div style="background:#353433;color:#fff">Carbón<span>#353433</span></div><div style="background:#C4C4C4;color:#000">Gris<span>#C4C4C4</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATRÓN -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">03</span><h2>El patrón</h2><p>Para bolsas, cajas, papel y paredes.</p></div>
+    <div class="tres">
+      <div><div class="eti e1"><i>1</i>Peces</div><div class="patron" style="background-image:url(a/v1-patron.svg);background-size:246.154px 387.282px"></div></div>
+      <div><div class="eti e2"><i>2</i>Espirales</div><div class="patron" style="background-image:url(a/v2-patron.svg);background-size:142px 155px"></div></div>
+      <div><div class="eti e3"><i>3</i>Makis y palillos</div><div class="patron" style="background-image:url(a/v3-patron.svg);background-size:160px 160px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EN LA CALLE -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">04</span><h2>En la calle</h2><p>La misma bolsa, la misma caja y la misma tarjeta, con cada marca.</p></div>
+    <div class="filas">
+      <p class="fila-t">Bolsa de take away</p>
+      <div class="tres">
+        <figure class="foto"><img src="a/v1-mk-bolsa.webp" loading="lazy" width="1600" height="1200" alt="Bolsa con el patrón de peces"><figcaption>1 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v2-mk-bolsa.webp" loading="lazy" width="1600" height="1200" alt="Bolsa con el patrón de espirales"><figcaption>2 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v3-mk-bolsa.webp" loading="lazy" width="1600" height="1200" alt="Bolsa con el patrón de makis"><figcaption>3 · Simulación</figcaption></figure>
+      </div>
+      <p class="fila-t">Cajas</p>
+      <div class="tres">
+        <figure class="foto"><img src="a/v1-mk-caja.webp" loading="lazy" width="1600" height="1200" alt="Cajas con la faja de la propuesta 1"><figcaption>1 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v2-mk-caja.webp" loading="lazy" width="1600" height="1200" alt="Cajas con la faja de la propuesta 2"><figcaption>2 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v3-mk-caja.webp" loading="lazy" width="1600" height="1200" alt="Cajas con la faja de la propuesta 3"><figcaption>3 · Simulación</figcaption></figure>
+      </div>
+      <p class="fila-t">Tarjeta Tanni Lovers</p>
+      <div class="tres">
+        <figure class="foto"><img src="a/v1-mk-tarjeta.webp" loading="lazy" width="1600" height="1200" alt="Tarjeta Lovers de la propuesta 1 en la mano"><figcaption>1 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v2-mk-tarjeta.webp" loading="lazy" width="1600" height="1200" alt="Tarjeta Lovers de la propuesta 2 en la mano"><figcaption>2 · Simulación</figcaption></figure>
+        <figure class="foto"><img src="a/v3-mk-tarjeta.webp" loading="lazy" width="1600" height="1200" alt="Tarjeta Lovers de la propuesta 3 en la mano"><figcaption>3 · Simulación</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LO MEJOR -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">05</span><h2>Lo mejor de cada una</h2></div>
+    <div class="tres">
+      <article class="mejor m1"><img src="a/v1-mejor.jpg" loading="lazy" width="1600" height="1000" alt="Patrón de peces con la tarjeta de la propuesta 1"><div><div class="eti e1"><i>1</i>El pez</div><h3>La más elegante</h3><ul>
+        <li>Un pez de un solo trazo: sencillo y fácil de recordar.</li>
+        <li>Negro y rojo, el contraste con más fuerza de las tres.</li>
+        <li>El patrón de peces queda fino en cajas, bolsas y paredes.</li></ul></div></article>
+      <article class="mejor m2"><img src="a/v2-mejor.jpg" loading="lazy" width="1600" height="1000" alt="Patrón de espirales con la tarjeta de la propuesta 2"><div><div class="eti e2"><i>2</i>La espiral</div><h3>La más cercana</h3><ul>
+        <li>La firma «Tanni» a pincel: la más artesanal.</li>
+        <li>Naranja y carbón: cálida y con mucha presencia.</li>
+        <li>Los gatos de sus pegatinas, como mascota.</li></ul></div></article>
+      <article class="mejor m3"><img src="a/v3-mejor.jpg" loading="lazy" width="1600" height="1000" alt="Patrón de makis y palillos con el logo de la propuesta 3"><div><div class="eti e3"><i>3</i>Maki y palillos</div><h3>La más directa</h3><ul>
+        <li>Se ve que es sushi al primer vistazo.</li>
+        <li>Las dos N unidas y el punto naranja: un logo con carácter.</li>
+        <li>El pulpo-maki como mascota, también en 3D.</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- MOVIMIENTO -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">06</span><h2>En movimiento</h2><p>El logo animado, un vídeo vertical para redes y un fondo para pantallas.</p></div>
+    <div class="anim-v">
+      <div><div class="eti e1"><i>1</i>El pez se dibuja de un trazo</div><div class="anim">
+        <video class="a1" src="a/v1-logo.mp4" poster="a/v1-logo.jpg" muted loop playsinline preload="none" width="720" height="720"></video>
+        <video class="a2" src="a/v1-vertical.mp4" poster="a/v1-vertical.jpg" muted loop playsinline preload="none" width="540" height="960"></video>
+        <video class="a3" src="a/v1-fondo.mp4" poster="a/v1-fondo.jpg" muted loop playsinline preload="none" width="1280" height="720"></video></div></div>
+      <div><div class="eti e2"><i>2</i>La espiral se dibuja</div><div class="anim">
+        <video class="a1" src="a/v2-logo.mp4" poster="a/v2-logo.jpg" muted loop playsinline preload="none" width="720" height="720"></video>
+        <video class="a2" src="a/v2-vertical.mp4" poster="a/v2-vertical.jpg" muted loop playsinline preload="none" width="540" height="960"></video>
+        <video class="a3" src="a/v2-fondo.mp4" poster="a/v2-fondo.jpg" muted loop playsinline preload="none" width="1280" height="720"></video></div></div>
+      <div><div class="eti e3"><i>3</i>El maki, los palillos y el nombre</div><div class="anim">
+        <video class="a1" src="a/v3-logo.mp4" poster="a/v3-logo.jpg" muted loop playsinline preload="none" width="720" height="720"></video>
+        <video class="a2" src="a/v3-vertical.mp4" poster="a/v3-vertical.jpg" muted loop playsinline preload="none" width="540" height="960"></video>
+        <video class="a3" src="a/v3-fondo.mp4" poster="a/v3-fondo.jpg" muted loop playsinline preload="none" width="1280" height="720"></video></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PULPO 3D -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">07</span><h2>El pulpo, en 3D</h2><p>La mascota de la propuesta 3.</p></div>
+    <div class="pulpo">
+      <model-viewer src="a/tanni-pulpo.glb" poster="a/pulpo-poster.webp" alt="El pulpo-maki de Tanni en 3D" camera-controls auto-rotate auto-rotate-delay="800" rotation-per-second="24deg" disable-zoom touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1.05" environment-image="neutral" camera-orbit="20deg 70deg auto" interaction-prompt="auto"></model-viewer>
+      <div class="txt"><div class="eti e3"><i>3</i>Maki y palillos</div><b>Gíralo con el dedo.</b><p>Un maki con tentáculos. En la web 3 ya da vueltas en la portada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBS -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">08</span><h2>Las tres webs</h2><p>Funcionan igual: carta, pedido al WhatsApp del local, tarjeta Lovers y «Crea tu poke». Cambia la marca.</p></div>
+    <div class="tres">
+      <div class="web"><div class="eti e1"><i>1</i>El pez</div>
+        <div class="nav"><img src="a/web-v1-ordenador-portada.webp" loading="lazy" width="1440" height="900" alt="Web 1 en el ordenador"></div>
+        <div class="dos"><div class="movil"><img src="a/web-v1-movil-portada.webp" loading="lazy" width="786" height="1318" alt="Web 1 en el móvil"></div>
+          <div class="btns" style="flex-direction:column"><a class="btn" href="../" target="_blank" rel="noopener">Abrir la web 1</a><a class="btn claro" href="../blanca/" target="_blank" rel="noopener">También en blanco</a></div></div></div>
+      <div class="web"><div class="eti e2"><i>2</i>La espiral</div>
+        <div class="nav"><img src="a/web-v2-ordenador-portada.webp" loading="lazy" width="1440" height="900" alt="Web 2 en el ordenador"></div>
+        <div class="dos"><div class="movil"><img src="a/web-v2-movil-portada.webp" loading="lazy" width="786" height="1318" alt="Web 2 en el móvil"></div>
+          <div class="btns" style="flex-direction:column"><a class="btn" href="../v2/" target="_blank" rel="noopener">Abrir la web 2</a></div></div></div>
+      <div class="web"><div class="eti e3"><i>3</i>Maki y palillos</div>
+        <div class="nav"><img src="a/web-v3-ordenador-portada.webp" loading="lazy" width="1440" height="900" alt="Web 3 en el ordenador"></div>
+        <div class="dos"><div class="movil"><img src="a/web-v3-movil-portada.webp" loading="lazy" width="786" height="1318" alt="Web 3 en el móvil"></div>
+          <div class="btns" style="flex-direction:column"><a class="btn" href="../v3/" target="_blank" rel="noopener">Abrir la web 3</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREA TU POKE -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">09</span><h2>«Crea tu poke»</h2><p>El mismo poke, «Como el de salmón», montado en cada web.</p></div>
+    <div class="poke3">
+      <div><div class="eti e1"><i>1</i>El pez</div><div class="movil"><img src="a/web-v1-movil-poke.webp" loading="lazy" width="786" height="1318" alt="Crea tu poke en la web 1"></div><div class="btns"><a class="btn" href="../#poke" target="_blank" rel="noopener">Probarlo</a></div></div>
+      <div><div class="eti e2"><i>2</i>La espiral</div><div class="movil"><img src="a/web-v2-movil-poke.webp" loading="lazy" width="786" height="1318" alt="Crea tu poke en la web 2"></div><div class="btns"><a class="btn" href="../v2/#poke" target="_blank" rel="noopener">Probarlo</a></div></div>
+      <div><div class="eti e3"><i>3</i>Maki y palillos</div><div class="movil"><img src="a/web-v3-movil-poke.webp" loading="lazy" width="786" height="1318" alt="Crea tu poke en la web 3"></div><div class="btns"><a class="btn" href="../v3/#poke" target="_blank" rel="noopener">Probarlo</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DE UN VISTAZO -->
+<section class="lam">
+  <div class="in">
+    <div class="cab"><span class="n">10</span><h2>De un vistazo</h2></div>
+    <table class="tabla">
+      <thead><tr><th></th><th><span class="eti e1"><i>1</i>El pez</span></th><th><span class="eti e2"><i>2</i>La espiral</span></th><th><span class="eti e3"><i>3</i>Maki y palillos</span></th></tr></thead>
+      <tbody>
+        <tr><th>Carácter</th><td data-v="1">Elegante</td><td data-v="2">Cercana y artesanal</td><td data-v="3">Directa y divertida</td></tr>
+        <tr><th>Colores</th><td data-v="1">Negro, rojo y blanco</td><td data-v="2">Naranja, carbón y blanco roto</td><td data-v="3">Naranja, negro, carbón y gris</td></tr>
+        <tr><th>El símbolo</th><td data-v="1">Un pez de un solo trazo</td><td data-v="2">La espiral naranja</td><td data-v="3">Un maki con palillos</td></tr>
+        <tr><th>Las letras</th><td data-v="1">«Tanni» redonda</td><td data-v="2">«Tanni» a pincel</td><td data-v="3">«TANNI» con las dos N unidas</td></tr>
+        <tr><th>Mascota</th><td data-v="1">Sin mascota</td><td data-v="2">Los gatos</td><td data-v="3">El pulpo-maki, también en 3D</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="lam cierre">
+  <div class="in">
+    <div class="cab"><span class="n">11</span><h2>¿Con cuál os quedáis?</h2><p>Cada una tiene su presentación completa, con los bocetos, todas las piezas y la guía de uso.</p></div>
+    <div class="tres">
+      <div class="elige"><div class="logo-caja f-negro"><img src="a/v1-logo-blanco.svg" width="769" height="307" alt="Propuesta 1, el pez"></div><div class="btns"><a class="btn" href="../branding-pez/" target="_blank" rel="noopener">Ver la marca 1</a><a class="btn claro" href="../" target="_blank" rel="noopener">Web 1</a></div></div>
+      <div class="elige"><div class="logo-caja f-crema" style="color:#000"><div class="l2"><img class="s" src="a/v2-simbolo.webp" width="256" height="256" alt=""><div class="t"><img src="a/v2-firma.webp" width="596" height="186" alt="Propuesta 2, la espiral"><small>SUSHI &amp; POKE</small></div></div></div><div class="btns"><a class="btn" href="../branding-v2/" target="_blank" rel="noopener">Ver la marca 2</a><a class="btn claro" href="../v2/" target="_blank" rel="noopener">Web 2</a></div></div>
+      <div class="elige"><div class="logo-caja f-naranja3"><img src="a/v3-logo-naranja.svg" width="1200" height="567" alt="Propuesta 3, maki y palillos"></div><div class="btns"><a class="btn" href="../branding-v3/" target="_blank" rel="noopener">Ver la marca 3</a><a class="btn claro" href="../v3/" target="_blank" rel="noopener">Web 3</a></div></div>
+    </div>
+  </div>
+</section>
+<footer class="pie">Propuestas preparadas por Innovarte para Tanni Sushi. Las fotos de bolsas, cajas y tarjetas son simulaciones; las webs son maquetas de demostración.</footer>
+
+<div class="arriba"><button type="button" aria-label="Lámina anterior" data-ir="-1">↑</button><button type="button" aria-label="Lámina siguiente" data-ir="1">↓</button></div>
+<script>
+// los vídeos solo se reproducen cuando se ven
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
+// botones ↑ ↓: a la lámina anterior o siguiente (el scroll normal sigue funcionando)
+const lams=[...document.querySelectorAll('.lam')];
+document.querySelectorAll('[data-ir]').forEach(b=>b.addEventListener('click',()=>{const y=scrollY+2,d=+b.dataset.ir;
+  const t=d>0?lams.find(l=>l.offsetTop>y+8):[...lams].reverse().find(l=>l.offsetTop<y-8);if(t)scrollTo({top:t.offsetTop,behavior:'smooth'});else if(d<0)scrollTo({top:0,behavior:'smooth'})}));
+</script>
+</body>
+</html>
