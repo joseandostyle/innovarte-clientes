@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea tu poke · tres formas · Prueba · Tanni Sushi &amp; Poke</title>
+<meta name="description" content="Prueba del montador de pokes de Tanni Sushi &amp; Poke: foto hecha con IA, 3D y el actual, para comparar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="../marca/tanni-simbolo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="capas-gemini/base.webp">
+<style>
+:root{
+  --fondo:#F6F4EF; --tinta:#262626; --naranja:#F36B1C; --acento:#B5430B; --hondo:#ECE9E3;
+  --suave:#5E5A55; --linea:#DCD7CF;
+  --titular:"Bricolage Grotesque",system-ui,sans-serif; --texto:"Instrument Sans",system-ui,sans-serif;
+  --muelle:cubic-bezier(.34,1.45,.55,1);
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);font:16px/1.5 var(--texto);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,env(safe-area-inset-left)) 14px max(20px,env(safe-area-inset-right));border-bottom:1px solid var(--linea)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.marca-s{width:38px;height:38px}
+.marca-f{height:26px;width:auto}
+.marca small{display:block;font:700 9px/1 var(--texto);letter-spacing:.28em;text-transform:uppercase;margin-top:3px}
+.aviso-prueba{font:700 11px/1 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--acento);border:1px solid currentColor;border-radius:999px;padding:7px 11px;white-space:nowrap}
+
+.intro{max-width:1180px;margin:0 auto;padding:24px 20px 0}
+.etiqueta{font:700 12px/1 var(--texto);letter-spacing:.24em;text-transform:uppercase;color:var(--acento)}
+h1{font:800 clamp(34px,7vw,64px)/.98 var(--titular);letter-spacing:-.03em;margin:10px 0 10px}
+h1 .punto,h2 .punto{color:var(--naranja)}
+.entrada{color:var(--suave);max-width:58ch}
+
+/* pestañas */
+.pestanas{position:sticky;top:0;z-index:20;background:var(--fondo);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:1180px;margin:18px auto 0;padding:10px 20px;border-bottom:1px solid var(--linea)}
+.pes{border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:9px 6px;min-height:58px;text-align:center;line-height:1.15}
+.pes b{display:block;font:800 18px/1 var(--titular)}
+.pes span{display:block;font-size:12px;color:var(--suave);margin-top:4px}
+.pes[aria-selected="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}
+.pes[aria-selected="true"] span{color:#D9D3CA}
+
+main{max-width:1180px;margin:0 auto;padding:22px 20px 56px}
+.panel[hidden]{display:none}
+.montador{display:grid;gap:26px}
+@media (min-width:900px){.montador{grid-template-columns:1.1fr .9fr;align-items:start;gap:48px}}
+.que-es{font-size:14px;color:var(--suave);margin:0 0 12px}
+.que-es b{color:var(--tinta)}
+
+/* escenario */
+.escena{position:relative}
+@media (min-width:900px){.escena{position:sticky;top:96px}}
+.mesa{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--hondo)}
+.mesa.b{background:radial-gradient(60% 55% at 50% 52%,#fff 0%,var(--hondo) 70%,#E3DED6 100%)}
+.cuenco{position:absolute;inset:0}
+.mesa.b .cuenco{inset:-13% -9% -5% -9%}
+.mesa.b .cuenco::before{content:"";position:absolute;left:19%;right:17%;top:62%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(38,38,38,.28),rgba(38,38,38,0));filter:blur(6px)}
+.capa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.ing{opacity:0;transform:translateY(-22%) scale(1.02)}
+.ing.dentro{animation:cae .62s var(--muelle) forwards}
+.ing.fuera{animation:sale .34s ease-in forwards}
+@keyframes cae{0%{opacity:0;transform:translateY(-22%) scale(1.03)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes sale{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12%) scale(1.02)}}
+.cuenco.bote{animation:bote .42s var(--muelle)}
+@keyframes bote{0%{transform:none}30%{transform:translateY(1%) scaleY(.988)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ing.dentro,.ing.fuera,.cuenco.bote{animation-duration:.01s}}
+
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.lleva{font:500 14px/1.35 var(--texto);color:var(--suave)}
+.lleva b{color:var(--tinta)}
+.precio{font:800 28px/1 var(--titular);letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.precio small{display:block;font:500 10px/1.2 var(--texto);letter-spacing:.06em;color:var(--suave);margin-top:4px}
+.botones{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:14px 18px;font-weight:700;min-height:48px}
+.btn-principal{background:var(--naranja);color:var(--tinta)}
+.btn-sec{background:transparent;border:1.5px solid var(--tinta)}
+.btn:active{transform:translateY(1px)}
+
+/* lista */
+.paso{border-top:1px solid var(--linea);padding:16px 0}
+.paso-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+h2{font:800 24px/1.1 var(--titular);letter-spacing:-.02em}
+.regla{font-size:13px;color:var(--suave)}
+.opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.op{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:8px 12px 8px 8px;min-height:64px;transition:border-color .15s,background .15s}
+.op img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:var(--hondo)}
+.op span{font-weight:700;line-height:1.2}
+.op small{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+.op[aria-pressed="true"]{border-color:var(--tinta);background:#FFF6EF;box-shadow:inset 0 0 0 1px var(--tinta)}
+.op[aria-pressed="true"] small{color:var(--acento)}
+.op.fija{cursor:default}
+.nota{font-size:13px;color:var(--suave);border-top:1px solid var(--linea);padding-top:16px}
+.nota b{color:var(--tinta)}
+
+/* el actual */
+.marco{width:100%;height:min(860px,calc(100dvh - 150px));border:1.5px solid var(--linea);border-radius:10px;background:#fff;display:block}
+</style>
+</head>
+<body>
+<header class="cab">
+  <a class="marca" href="#" aria-label="Tanni Sushi &amp; Poke">
+    <img class="marca-s" src="../marca/tanni-simbolo.webp" width="256" height="256" alt="">
+    <span><img class="marca-f" src="../marca/tanni-firma-oscura.webp" width="596" height="186" alt=""><small>Sushi &amp; Poke</small></span>
+  </a>
+  <span class="aviso-prueba">Prueba</span>
+</header>
+
+<div class="intro">
+  <p class="etiqueta">Crea tu poke · tres formas</p>
+  <h1>¿Cuál te gusta más<span class="punto">?</span></h1>
+  <p class="entrada">El mismo montador, hecho de tres maneras. En A y B toca un ingrediente y cae en su sitio del cuenco; tócalo otra vez y sale. C es el que llevan hoy las webs de Tanni.</p>
+</div>
+
+<nav class="pestanas" role="tablist" aria-label="Formas de hacerlo">
+  <button class="pes" role="tab" id="t-a" aria-controls="p-a" aria-selected="true"><b>A</b><span>Foto con IA</span></button>
+  <button class="pes" role="tab" id="t-b" aria-controls="p-b" aria-selected="false"><b>B</b><span>3D</span></button>
+  <button class="pes" role="tab" id="t-c" aria-controls="p-c" aria-selected="false"><b>C</b><span>El actual</span></button>
+</nav>
+
+<main>
+  <div class="montador" id="montador">
+    <section class="escena" aria-label="Tu poke">
+      <p class="que-es" id="que-es"></p>
+      <div class="mesa a" id="mesa-a" data-forma="a">
+        <div class="cuenco">
+          <img class="capa" src="capas-gemini/base.webp" width="1000" height="1000" alt="Cuenco de Tanni con arroz">
+          <img class="capa ing" data-capa="mango" src="capas-gemini/mango.webp" width="1000" height="1000" alt="" style="z-index:3">
+          <img class="capa ing" data-capa="aguacate" src="capas-gemini/aguacate.webp" width="1000" height="1000" alt="" style="z-index:4">
+          <img class="capa ing" data-capa="edamame" src="capas-gemini/edamame.webp" width="1000" height="1000" alt="" style="z-index:5">
+          <img class="capa ing" data-capa="salmon" src="capas-gemini/salmon.webp" width="1000" height="1000" alt="" style="z-index:6">
+        </div>
+      </div>
+      <div class="mesa b" id="mesa-b" data-forma="b" hidden>
+        <div class="cuenco">
+          <img class="capa" src="capas/cuenco.webp" width="1000" height="1000" alt="Cuenco de Tanni con su espiral" loading="lazy">
+          <img class="capa ing" data-capa="arroz" src="capas/arroz.webp" width="1000" height="1000" alt="" style="z-index:2" loading="lazy">
+          <img class="capa ing" data-capa="mango" src="capas/mango.webp" width="1000" height="1000" alt="" style="z-index:3" loading="lazy">
+          <img class="capa ing" data-capa="edamame" src="capas/edamame.webp" width="1000" height="1000" alt="" style="z-index:4" loading="lazy">
+          <img class="capa ing" data-capa="aguacate" src="capas/aguacate.webp" width="1000" height="1000" alt="" style="z-index:5" loading="lazy">
+          <img class="capa ing" data-capa="salmon" src="capas/salmon.webp" width="1000" height="1000" alt="" style="z-index:6" loading="lazy">
+        </div>
+      </div>
+      <div class="ticket">
+        <p class="lleva" id="lleva" aria-live="polite"></p>
+        <p class="precio">9,50 €<small>precio de ejemplo</small></p>
+      </div>
+      <div class="botones">
+        <button class="btn btn-principal" id="casa" type="button">Montar el poke de la casa</button>
+        <button class="btn btn-sec" id="vaciar" type="button">Vaciar</button>
+      </div>
+    </section>
+
+    <section aria-label="Ingredientes">
+      <div class="paso">
+        <div class="paso-cab"><h2>Base<span class="punto">.</span></h2><span class="regla">Elige 1</span></div>
+        <div class="opciones">
+          <button class="op fija" type="button" aria-pressed="true" aria-disabled="true"><img data-mini="arroz" alt="" width="96" height="96"><span>Arroz de sushi<small>Incluido</small></span></button>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-cab"><h2>Proteína<span class="punto">.</span></h2><span class="regla">Elige 1</span></div>
+        <div class="opciones">
+          <button class="op" type="button" data-ing="salmon" aria-pressed="false"><img data-mini="salmon" alt="" width="96" height="96"><span>Salmón<small>Incluido</small></span></button>
+        </div>
+      </div>
+      <div class="paso">
+        <div class="paso-cab"><h2>Complementos<span class="punto">.</span></h2><span class="regla">Hasta 5</span></div>
+        <div class="opciones">
+          <button class="op" type="button" data-ing="aguacate" aria-pressed="false"><img data-mini="aguacate" alt="" width="96" height="96"><span>Aguacate<small>Incluido</small></span></button>
+          <button class="op" type="button" data-ing="edamame" aria-pressed="false"><img data-mini="edamame" alt="" width="96" height="96"><span>Edamame<small>Incluido</small></span></button>
+          <button class="op" type="button" data-ing="mango" aria-pressed="false"><img data-mini="mango" alt="" width="96" height="96"><span>Mango<small>Incluido</small></span></button>
+        </div>
+      </div>
+      <p class="nota"><b>Prueba con 5 ingredientes.</b> Ni A ni B son fotos de Tanni: A está hecha con IA y B, en 3D por ordenador. El sello del cuenco es el logo de la marca, puesto tal cual. Con la forma que elijas se hacen el resto de ingredientes de la carta.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="p-c" role="tabpanel" aria-labelledby="t-c" hidden>
+    <p class="que-es"><b>C · El actual.</b> El «Crea tu poke» que llevan hoy las webs de Tanni (la v2), tal cual: cada ingrediente es una foto suelta vista desde arriba.</p>
+    <iframe class="marco" id="marco" title="Crea tu poke actual de la web v2" loading="lazy"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const TEXTOS = {
+    a: "<b>A · Foto con IA.</b> Una foto del cuenco hecha con Gemini y cada ingrediente añadido sobre esa misma foto. Se ve como una foto de verdad.",
+    b: "<b>B · 3D.</b> Cuenco e ingredientes modelados en Blender y fotografiados con la misma cámara."
+  };
+  const NOMBRES = {salmon:"salmón", aguacate:"aguacate", edamame:"edamame", mango:"mango"};
+  const ORDEN = ["salmon","aguacate","edamame","mango"];
+  const mesas = {a: document.getElementById("mesa-a"), b: document.getElementById("mesa-b")};
+  const botones = {}; document.querySelectorAll(".op[data-ing]").forEach(b => botones[b.dataset.ing] = b);
+  const lleva = document.getElementById("lleva"), queEs = document.getElementById("que-es");
+  const puesto = new Set();
+  let forma = "a", cola = [];
+
+  const capa = (f, id) => mesas[f].querySelector(`[data-capa="${id}"]`);
+  function bote(){ const c = mesas[forma].querySelector(".cuenco"); c.classList.remove("bote"); void c.offsetWidth; c.classList.add("bote"); }
+  function animar(id, clase){ const c = capa(forma, id); if (!c) return; c.classList.remove("dentro","fuera"); void c.offsetWidth; c.classList.add(clase); }
+  function fijar(f){ // pinta sin animar el estado actual en la mesa f
+    mesas[f].querySelectorAll(".ing").forEach(c => { c.classList.remove("fuera"); c.classList.toggle("dentro", c.dataset.capa === "arroz" || puesto.has(c.dataset.capa)); c.style.animationDuration = "0s"; });
+    requestAnimationFrame(() => mesas[f].querySelectorAll(".ing").forEach(c => c.style.animationDuration = ""));
+  }
+  function poner(id){ if (puesto.has(id)) return; puesto.add(id); animar(id, "dentro"); setTimeout(bote, 330); pintar(); }
+  function quitar(id){ if (!puesto.has(id)) return; puesto.delete(id); animar(id, "fuera"); pintar(); }
+  function pintar(){
+    for (const id in botones) botones[id].setAttribute("aria-pressed", puesto.has(id));
+    const lista = ["arroz de sushi"].concat(ORDEN.filter(i => puesto.has(i)).map(i => NOMBRES[i]));
+    lleva.innerHTML = "<b>Tu poke lleva:</b> " + lista.join(", ");
+  }
+  function parar(){ cola.forEach(clearTimeout); cola = []; }
+
+  for (const id in botones) botones[id].addEventListener("click", () => { parar(); puesto.has(id) ? quitar(id) : poner(id); });
+  document.getElementById("vaciar").addEventListener("click", () => { parar(); [...puesto].reverse().forEach((id,i) => cola.push(setTimeout(() => quitar(id), i*90))); });
+  document.getElementById("casa").addEventListener("click", () => {
+    parar(); const tenia = [...puesto]; tenia.forEach(quitar);
+    const orden = ["mango","edamame","aguacate","salmon"];
+    cola.push(setTimeout(() => orden.forEach((id,i) => cola.push(setTimeout(() => poner(id), i*520))), tenia.length ? 380 : 0));
+  });
+
+  // miniaturas de la forma que se ve
+  function minis(){ document.querySelectorAll("[data-mini]").forEach(i => i.src = (forma === "a" ? "capas-gemini/mini-" : "capas/mini-") + i.dataset.mini + ".webp"); }
+
+  // pestañas
+  const pes = {a: document.getElementById("t-a"), b: document.getElementById("t-b"), c: document.getElementById("t-c")};
+  const montador = document.getElementById("montador"), pc = document.getElementById("p-c"), marco = document.getElementById("marco");
+  function elegir(f){
+    parar();
+    for (const k in pes) pes[k].setAttribute("aria-selected", k === f);
+    montador.hidden = f === "c"; pc.hidden = f !== "c";
+    if (f === "c") {
+      if (!marco.src) marco.src = location.protocol === "file:" ? "../tanni-sushi-maqueta-v2-noviembre.html#poke" : "../v2/#poke";
+    } else {
+      forma = f;
+      mesas.a.hidden = f !== "a"; mesas.b.hidden = f !== "b";
+      queEs.innerHTML = TEXTOS[f]; minis(); fijar(f);
+    }
+    try { history.replaceState(null, "", "#" + f); } catch (_) {}
+  }
+  for (const k in pes) pes[k].addEventListener("click", () => elegir(k));
+
+  elegir(["a","b","c"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "a");
+  pintar();
+})();
+</script>
+</body>
+</html>
