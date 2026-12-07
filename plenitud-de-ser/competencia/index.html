@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plenitud de Ser · Lo que hacen las mejores webs de retiros</title>
+<meta name="description" content="Análisis breve de cuatro webs de retiros de referencia y de cómo lo mejor de cada una está en la web de Plenitud de Ser.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Plenitud de Ser · Lo que hacen las mejores webs de retiros">
+<meta property="og:image" content="https://clientes.innovarteweb.com/plenitud-de-ser/competencia/capturas/plenitud-v1.jpg">
+<style>
+@font-face{font-family:'Eczar';font-weight:400 800;font-display:swap;src:url(../letra/eczar-latin.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url(../letra/mukta-400.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url(../letra/mukta-600.woff2) format('woff2')}
+:root{--cielo:#EEF3F5;--mar:#0E2C37;--agua:#A9C7D0;--espuma:#D7E4E8;--bug:#A3246E;--bug-hondo:#7E1A54;--bug-tinta:#F6E3EE;--rud:#6E4128;--gris:#4A6570}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Mukta',system-ui,sans-serif;color:var(--mar);background:var(--cielo);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:'Eczar',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+.lam{min-height:100vh;padding:clamp(28px,6vw,80px) clamp(20px,6vw,96px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.ant{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bug);margin-bottom:14px}
+.lam h2{font-size:clamp(30px,4.2vw,52px);max-width:22ch;margin-bottom:12px}
+.ent{color:var(--gris);max-width:58ch;font-size:clamp(16px,1.4vw,19px);margin-bottom:clamp(24px,3vw,40px)}
+.num{position:absolute;top:clamp(18px,3vw,32px);right:clamp(20px,6vw,96px);font-family:'Eczar',serif;color:var(--agua);font-size:15px}
+
+/* Portada */
+.port{background:linear-gradient(180deg,var(--cielo) 0 58%,var(--espuma) 58% 100%);overflow:hidden}
+.port h1{font-size:clamp(44px,8.5vw,118px);max-width:12ch}
+.port h1 em{font-style:normal;color:var(--bug)}
+.port .sub{margin-top:22px;font-size:clamp(17px,1.7vw,22px);max-width:46ch;color:var(--gris)}
+.port .pie{margin-top:clamp(36px,6vw,72px);display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--gris)}
+.port .pie b{display:block;color:var(--mar);font-size:16px}
+.cuentas{position:absolute;right:-60px;top:12%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;border:2px dotted var(--rud);opacity:.35;pointer-events:none}
+.cuentas::after{content:"";position:absolute;left:50%;bottom:-12px;width:18px;height:18px;border-radius:50%;background:var(--bug);transform:translateX(-50%)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--bug);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:2px}
+.btn:hover{background:var(--bug-hondo)}
+.btn.sec{background:transparent;color:var(--mar);border:1.5px solid var(--mar)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* Referencias */
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,32px)}
+.ref{background:#fff;border:1px solid var(--espuma)}
+.ref img{aspect-ratio:16/9;object-fit:cover;object-position:top;width:100%;border-bottom:1px solid var(--espuma)}
+.ref .t{padding:18px 20px 20px}
+.ref h3{font-size:24px}
+.ref .que{font-size:14px;color:var(--gris);margin:2px 0 10px}
+.ref .bien{font-size:15.5px}
+.ref .bien b{color:var(--bug)}
+
+/* Mapa de ideas */
+.mapa{width:100%;border-collapse:collapse;background:#fff;font-size:15.5px}
+.mapa th,.mapa td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--espuma);vertical-align:top}
+.mapa thead th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:600;background:var(--cielo)}
+.mapa td:first-child{font-weight:600;width:30%}
+.mapa td.de{color:var(--gris);width:22%}
+.mapa td.en{color:var(--mar)}
+.mapa td.en::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bug);margin-right:9px;vertical-align:1px}
+.extra td:first-child{color:var(--bug-hondo)}
+
+/* Precio */
+.precio{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.barras{display:grid;gap:16px}
+.barra .et{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.barra .et b{font-family:'Eczar',serif;font-size:20px}
+.barra .linea{height:14px;background:var(--espuma);position:relative}
+.barra .linea span{position:absolute;top:0;bottom:0;left:0;background:var(--agua)}
+.barra.yo .linea span{background:var(--bug)}
+.barra small{display:block;color:var(--gris);font-size:13.5px;margin-top:4px}
+.nota{background:#fff;border-left:3px solid var(--bug);padding:22px 24px;font-size:16.5px}
+.nota h3{font-size:24px;margin-bottom:8px}
+
+/* Versiones */
+.vers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px)}
+.ver{background:#fff;border:1px solid var(--espuma)}
+.ver img{aspect-ratio:16/9;object-fit:cover;object-position:top;width:100%}
+.ver .t{padding:20px}
+.ver h3{font-size:26px;margin-bottom:6px}
+.ver ul{list-style:none;margin:10px 0 16px;font-size:15.5px}
+.ver li{padding-left:18px;position:relative;margin-bottom:4px}
+.ver li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--rud)}
+.ver a{color:var(--bug);font-weight:600}
+.cierre{background:var(--mar);color:var(--cielo)}
+.cierre h2{color:#fff}
+.cierre .ent{color:var(--agua)}
+.cierre .btn.sec{color:#fff;border-color:var(--agua)}
+.firma{margin-top:clamp(28px,4vw,48px);font-size:14px;color:var(--agua)}
+
+@media screen and (max-width:820px){
+  .refs,.vers,.precio{grid-template-columns:1fr}
+  .lam{min-height:auto}
+  .port{min-height:92vh}
+  .cuentas{width:80vw;right:-30vw;top:auto;bottom:6%}
+  .mapa thead{display:none}
+  .mapa,.mapa tbody,.mapa tr,.mapa td{display:block;width:100%!important}
+  .mapa tr{padding:12px 16px;border-bottom:1px solid var(--espuma)}
+  .mapa td{padding:2px 0;border:0}
+  .mapa td.de{font-size:14px}
+}
+@media print{
+  @page{size:1280px 800px;margin:0}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .lam{height:800px;min-height:0;page-break-after:always;break-after:page;overflow:hidden;padding:48px 72px}
+  .no-pdf{display:none!important}
+  .refs{grid-template-columns:repeat(4,1fr);gap:16px}
+  .ref .t{padding:12px 14px}.ref h3{font-size:20px}.ref .bien{font-size:13.5px}
+  .mapa{font-size:13.5px}.mapa th,.mapa td{padding:8px 12px}
+  .vers{grid-template-columns:1fr 1fr}
+  .ver img{aspect-ratio:16/8}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="lam port">
+  <div class="cuentas" aria-hidden="true"></div>
+  <p class="ant">Plenitud de Ser · Diciembre 2026</p>
+  <h1>Lo que hacen las mejores webs de <em>retiros</em></h1>
+  <p class="sub">Antes de diseñar tu web estudiamos cuatro webs de retiros que funcionan bien. Aquí tienes, en pocas láminas, qué hace bien cada una y cómo lo mejor de todas está ya en la tuya.</p>
+  <div class="pie">
+    <div><b>4 webs</b>analizadas</div>
+    <div><b>2 versiones</b>de tu web</div>
+    <div><b>Innovarte</b>innovarteweb.com</div>
+  </div>
+  <div class="btns no-pdf">
+    <a class="btn" href="plenitud-de-ser-analisis-competencia.pdf" download>Descargar en PDF</a>
+  </div>
+</section>
+
+<!-- 2. Las cuatro referencias -->
+<section class="lam">
+  <span class="num">01</span>
+  <p class="ant">Las referencias</p>
+  <h2>Cuatro webs, cuatro cosas que hacen bien</h2>
+  <p class="ent">Un portal de retiros, un centro de yoga, unos cursos de meditación de fin de semana y un hotel de bienestar. Público parecido al tuyo y webs pensadas para que la gente reserve.</p>
+  <div class="refs">
+    <article class="ref">
+      <img src="capturas/inspyria.jpg" alt="Web de Inspyria, retiros en Alicante" loading="lazy">
+      <div class="t"><h3>Inspyria</h3><p class="que">Portal de retiros · 13 retiros en Alicante</p>
+      <p class="bien"><b>Lo mejor:</b> cada retiro en una tarjeta con su fecha, su precio y opiniones, todo a la vista sin entrar.</p></div>
+    </article>
+    <article class="ref">
+      <img src="capturas/samandi.jpg" alt="Web de Samandi Yoga" loading="lazy">
+      <div class="t"><h3>Samandi Yoga</h3><p class="que">Retiros de yoga de fin de semana · Alicante</p>
+      <p class="bien"><b>Lo mejor:</b> un botón de «Reserva tu plaza» claro desde la portada y el programa explicado por partes.</p></div>
+    </article>
+    <article class="ref">
+      <img src="capturas/serfelicidad.jpg" alt="Web de Ser Felicidad" loading="lazy">
+      <div class="t"><h3>Ser Felicidad</h3><p class="que">Meditación de fin de semana · Cartagena</p>
+      <p class="bien"><b>Lo mejor:</b> la próxima fecha arriba del todo, precios muy claros, horario del fin de semana y preguntas frecuentes.</p></div>
+    </article>
+    <article class="ref">
+      <img src="capturas/masqi.jpg" alt="Web de MasQi, The Energy House" loading="lazy">
+      <div class="t"><h3>MasQi</h3><p class="que">Hotel de yoga y bienestar · Sierra de Mariola</p>
+      <p class="bien"><b>Lo mejor:</b> se reserva desde la misma portada (fecha, noches y personas) y premia reservar con antelación.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- 3. De dónde sale cada parte de tu web -->
+<section class="lam">
+  <span class="num">02</span>
+  <p class="ant">Lo que hemos tomado</p>
+  <h2>De dónde sale cada parte de tu web</h2>
+  <p class="ent">Nada está puesto por adornar: cada parte responde a algo que funciona en estas webs, adaptado a tus siete retiros y a tu forma de enseñar.</p>
+  <table class="mapa">
+    <thead><tr><th>Lo que hacen bien</th><th>Dónde lo vimos</th><th>Cómo está en tu web</th></tr></thead>
+    <tbody>
+      <tr><td>Fecha y precio a la vista</td><td class="de">Inspyria · Ser Felicidad</td><td class="en">Cada uno de los 7 retiros con su fecha y sus 230 €, y el próximo (18-20 dic) en la portada</td></tr>
+      <tr><td>Reservar sin dar vueltas</td><td class="de">Samandi · MasQi</td><td class="en">«Reservar plaza» siempre arriba y una calculadora que te dice el total al momento</td></tr>
+      <tr><td>Premiar al que reserva antes</td><td class="de">MasQi</td><td class="en">Oferta de Navidad: los retiros 1 y 2 juntos por 420 € en vez de 460 €</td></tr>
+      <tr><td>Contar cómo es el fin de semana</td><td class="de">Samandi · Ser Felicidad</td><td class="en">«Cómo es un fin de semana», paso a paso, con el lugar: Casa San Juan de Ribera</td></tr>
+      <tr><td>Ayudar a elegir</td><td class="de">Inspyria</td><td class="en">«¿Qué retiro es para ti?»: guía a cada persona a su retiro</td></tr>
+      <tr><td>Resolver dudas antes de que pregunten</td><td class="de">Ser Felicidad · MasQi</td><td class="en">Preguntas frecuentes y un asistente que contesta fechas, precios y el lugar a cualquier hora</td></tr>
+      <tr><td>Hablar con una persona</td><td class="de">Las cuatro</td><td class="en">Botón de WhatsApp directo contigo</td></tr>
+      <tr class="extra"><td>Lo que ninguna tiene</td><td class="de">—</td><td class="en">Tu voz: el vídeo «Escucha a David», tu enseñanza y el camino completo de los 7 retiros, en Alzira y online</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4. Precio -->
+<section class="lam">
+  <span class="num">03</span>
+  <p class="ant">El precio</p>
+  <h2 style="margin-bottom:32px">Tu precio está en la franja justa</h2>
+  <div class="precio">
+    <div class="barras">
+      <div class="barra"><div class="et"><span>Inspyria · retiros en Alicante</span><b>140 – 1.695 €</b></div><div class="linea"><span style="left:35%;right:0;width:auto"></span></div><small>Desde 140 € por 3 días; los más largos llegan a 1.695 €</small></div>
+      <div class="barra"><div class="et"><span>Ser Felicidad · fin de semana</span><b>215 €</b></div><div class="linea"><span style="width:54%"></span></div><small>Habitación individual y todas las comidas, en Cartagena</small></div>
+      <div class="barra yo"><div class="et"><span>Plenitud de Ser · fin de semana</span><b>230 €</b></div><div class="linea"><span style="width:57.5%"></span></div><small>Habitación individual, desayuno y comida, en Alzira</small></div>
+    </div>
+    <div class="nota">
+      <h3>Lo que te diferencia no es el precio</h3>
+      <p>En lo mismo que cuesta un fin de semana parecido, tu web cuenta algo que las demás no: un camino de siete retiros con una misma persona. Por eso la web lo enseña como un camino, con su línea de diciembre a junio, y no como un evento suelto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Las dos versiones -->
+<section class="lam cierre">
+  <span class="num">04</span>
+  <p class="ant" style="color:var(--bug-tinta)">Tu web</p>
+  <h2>Dos versiones, la misma web por dentro</h2>
+  <p class="ent">Las dos llevan todo lo anterior. Cambia la forma de contarlo: una más tranquila y otra que se va descubriendo al bajar, con el mala en 3D.</p>
+  <div class="vers">
+    <article class="ver">
+      <img src="capturas/plenitud-v1.jpg" alt="Versión clásica de la web de Plenitud de Ser" loading="lazy">
+      <div class="t" style="color:var(--mar)"><h3>La clásica</h3>
+      <ul><li>Calma: foto de horizonte y mucho aire</li><li>Rápida y muy clara en el móvil</li><li>«El camino»: los 7 retiros de un vistazo</li></ul>
+      <a href="https://clientes.innovarteweb.com/plenitud-de-ser/">clientes.innovarteweb.com/plenitud-de-ser</a></div>
+    </article>
+    <article class="ver">
+      <img src="capturas/plenitud-scroll.jpg" alt="Versión con animaciones de la web de Plenitud de Ser" loading="lazy">
+      <div class="t" style="color:var(--mar)"><h3>La que se cuenta bajando</h3>
+      <ul><li>El mala de cuentas en 3D que gira al bajar</li><li>Cada parte aparece a su ritmo, como una meditación</li><li>Más memorable; ninguna de las cuatro lo tiene</li></ul>
+      <a href="https://clientes.innovarteweb.com/plenitud-de-ser/prueba-scroll/">…/plenitud-de-ser/prueba-scroll</a></div>
+    </article>
+  </div>
+  <p class="firma">Innovarte · innovarteweb.com · Análisis hecho el 7 de diciembre de 2026 con las webs tal y como estaban ese día.</p>
+</section>
+
+</body>
+</html>
