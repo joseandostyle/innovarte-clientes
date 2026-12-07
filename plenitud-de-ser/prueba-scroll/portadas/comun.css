@@ -16,3 +16,4 @@ body{font-family:'Mukta',system-ui,sans-serif;color:var(--mar);background:var(--
 h1{font-family:'Eczar',serif;font-weight:600;line-height:.92;letter-spacing:-.02em}
 .etiqueta{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#000c;color:#fff;font-size:13px;padding:6px 12px;border-radius:20px;z-index:9;white-space:nowrap}
 @media (max-width:900px){.cab nav a:not(.btn){display:none}.hamb{display:block}.cab nav{gap:18px}.cab .btn{min-height:42px;padding:0 14px;font-size:15px}}
+.cab nav a.btn{color:#fff}
