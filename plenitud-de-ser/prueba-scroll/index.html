@@ -391,6 +391,14 @@ section{scroll-margin-top:var(--cab)}
 .pie{border-top:0}
 
 /* el lugar */
+.casa{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:clamp(8px,1vw,14px)}
+.casa figure{margin:0;position:relative;overflow:hidden;border-radius:3px;background:var(--espuma)}
+.casa img{width:100%;height:100%;object-fit:cover;display:block}
+.casa figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:14px;line-height:1.3;color:#fff;background:linear-gradient(rgba(14,44,55,0),rgba(14,44,55,.72))}
+.casa .c-fachada{grid-column:span 2;grid-row:span 2}
+.casa .c-galeria{grid-row:span 2}
+.casa .c-porche,.casa .c-terraza,.casa .c-patio,.casa .c-habitacion{grid-column:span 2}
+@media (max-width:760px){.casa{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.casa .c-porche,.casa .c-terraza,.casa .c-patio,.casa .c-habitacion{grid-column:auto}.casa figcaption{font-size:13px;padding:22px 10px 8px}}
 .lugar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:stretch}
 .lugar dl{margin:22px 0 0;display:grid;gap:14px}
 .lugar dt{font-weight:700}
@@ -865,6 +873,16 @@ section{scroll-margin-top:var(--cab)}
         </div>
       </div>
       <div class="mapa"><iframe title="Mapa de Casa San Juan de Ribera" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Casa+San+Juan+de+Ribera,+La+Barraca+d%27Aig%C3%BCes+Vives,+Valencia&amp;z=13&amp;output=embed"></iframe></div>
+    </div>
+    <div class="casa" aria-label="Fotos de la Casa San Juan de Ribera">
+      <figure class="c-fachada"><img src="fotos/casa-fachada.webp" width="943" height="679" loading="lazy" alt="Fachada amarilla de la Casa San Juan de Ribera entre palmeras y flores rojas"><figcaption>La casa, entre palmeras</figcaption></figure>
+      <figure class="c-galeria"><img src="fotos/casa-galeria.webp" width="506" height="656" loading="lazy" alt="Galería con arcos, una mesa y dos sillas, mirando al jardín de palmeras"><figcaption>La galería de los arcos</figcaption></figure>
+      <figure class="c-vistas"><img src="fotos/casa-vistas.webp" width="1024" height="768" loading="lazy" alt="La casa vista desde arriba, rodeada de naranjos y pinos, con el valle y las montañas al fondo"><figcaption>El valle de Aguas Vivas</figcaption></figure>
+      <figure class="c-camino"><img src="fotos/casa-camino.webp" width="925" height="695" loading="lazy" alt="Camino de entrada bordeado de palmeras, con las montañas al fondo"><figcaption>El camino de entrada</figcaption></figure>
+      <figure class="c-porche"><img src="fotos/casa-porche.webp" width="936" height="682" loading="lazy" alt="Porche de arcos de la entrada principal"><figcaption>La entrada</figcaption></figure>
+      <figure class="c-terraza"><img src="fotos/casa-terraza.webp" width="913" height="411" loading="lazy" alt="Terraza con mesas y sillas entre cipreses y palmeras"><figcaption>La terraza</figcaption></figure>
+      <figure class="c-patio"><img src="fotos/casa-patio.webp" width="875" height="434" loading="lazy" alt="Rincón con azulejos de colores, sillón de mimbre y plantas"><figcaption>Un rincón del patio</figcaption></figure>
+      <figure class="c-habitacion"><img src="fotos/casa-habitacion.webp" width="742" height="432" loading="lazy" alt="Habitación individual con ventana a los árboles"><figcaption>Habitación individual</figcaption></figure>
     </div>
   </section>
 
