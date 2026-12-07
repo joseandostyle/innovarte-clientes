@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Portada C · El arco y el camino</title><link rel="stylesheet" href="comun.css">
+<style>
+.p{min-height:100svh;padding:calc(var(--cab) + 16px) clamp(18px,6vw,96px) 28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;background:linear-gradient(180deg,var(--cielo) 0 70%,var(--espuma) 70%)}
+.p .lema{font-size:clamp(16px,1.6vw,20px);margin-bottom:8px}
+.p h1{font-size:clamp(60px,9vw,136px)}
+.p .sub{font-size:clamp(17px,1.5vw,20px);margin:18px 0 22px;max-width:30ch}
+.p .bot{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.arco{position:relative;justify-self:center;width:min(100%,460px)}
+.arco .marco{aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(14,44,55,.5)}
+.arco .marco img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.arco .mala{position:absolute;left:50%;bottom:-6%;width:128%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));pointer-events:none}
+.camino{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--mar);color:var(--cielo);padding:16px 22px;border-radius:3px}
+.camino .t b{font-family:'Eczar',serif;font-size:20px;display:block}
+.camino .t span{font-size:14px;color:var(--agua)}
+.hilo{display:flex;justify-content:space-between;position:relative}
+.hilo::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--agua)}
+.hilo div{position:relative;text-align:center;font-size:13px;color:var(--agua)}
+.hilo i{display:block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a8643e,var(--rud));margin:0 auto 4px}
+.hilo div:nth-child(-n+2) i{background:radial-gradient(circle at 35% 35%,#d24c98,var(--bug))}
+.hilo div:first-child{color:#fff;font-weight:600}
+.camino .pr{text-align:right}.camino .pr b{font-family:'Eczar',serif;font-size:22px;color:#fff;display:block}.camino .pr span{font-size:13px;color:var(--bug-t)}
+@media (max-width:800px){.p{grid-template-columns:minmax(0,1fr);gap:18px;background:linear-gradient(180deg,var(--cielo) 0 62%,var(--espuma) 62%)}
+.p h1{font-size:64px}.p .sub{margin:12px 0 16px}.arco{width:78%;order:-1;margin-top:6px}.arco .marco{aspect-ratio:4/4.4}
+.camino{grid-template-columns:1fr;gap:12px}.camino .pr{text-align:left}}
+</style></head><body>
+<header class="cab"><a class="marca" href="#"><i></i>Plenitud de Ser</a><nav><a href="#">Los retiros</a><a href="#">Cómo es</a><a href="#">David</a><a href="#">El lugar</a><a class="btn" href="#">Reservar</a><span class="hamb"></span></nav></header>
+<section class="p">
+  <div>
+    <p class="lema">La realización natural de Vivir Ser Verdad</p>
+    <h1>Plenitud<br>de Ser</h1>
+    <p class="sub">Siete retiros de fin de semana con David Rodrigo, en Alzira y online.</p>
+    <div class="bot"><a class="btn" href="#">Reservar plaza</a><a class="enlace" href="#">Ver los 7 retiros →</a></div>
+  </div>
+  <div class="arco"><div class="marco"><img src="../fotos/meditando-muro.webp" alt="David Rodrigo meditando sentado en la hierba, delante de un muro de piedra"></div><img class="mala" src="mala.png" alt=""></div>
+  <div class="camino">
+    <div class="t"><b>El camino</b><span>7 retiros, de diciembre a junio</span></div>
+    <div class="hilo"><div><i></i>dic</div><div><i></i>ene</div><div><i></i>feb</div><div><i></i>mar</div><div><i></i>abr</div><div><i></i>may</div><div><i></i>jun</div></div>
+    <div class="pr"><b>230 € · 18-20 dic</b><span>Navidad: el 1 y el 2 por 420 €</span></div>
+  </div>
+</section>
+<p class="etiqueta">Opción C · El arco y el camino</p>
+</body></html>

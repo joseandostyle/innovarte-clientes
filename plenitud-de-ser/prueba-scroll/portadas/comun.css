@@ -1,0 +1,18 @@
+@font-face{font-family:'Eczar';font-weight:400 800;font-display:swap;src:url(../letra/eczar-latin.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:400;src:url(../letra/mukta-400.woff2) format('woff2')}
+@font-face{font-family:'Mukta';font-weight:600;src:url(../letra/mukta-600.woff2) format('woff2')}
+:root{--cielo:#EEF3F5;--mar:#0E2C37;--agua:#A9C7D0;--espuma:#D7E4E8;--bug:#A3246E;--bug-h:#7E1A54;--bug-t:#F6E3EE;--rud:#6E4128;--cab:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mukta',system-ui,sans-serif;color:var(--mar);background:var(--cielo);font-size:17px;line-height:1.5}
+.cab{position:fixed;inset:0 0 auto 0;height:var(--cab);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,60px);z-index:5}
+.marca{display:flex;align-items:center;gap:10px;font-family:'Eczar',serif;font-weight:600;font-size:21px;color:inherit;text-decoration:none}
+.marca i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--bug);box-shadow:-12px 0 0 -4px var(--rud),12px 0 0 -4px var(--rud)}
+.cab nav{display:flex;align-items:center;gap:26px;font-size:16px}
+.cab nav a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--bug);color:#fff;text-decoration:none;font-weight:600;border-radius:3px}
+.enlace{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.hamb{display:none;width:24px;height:16px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
+.hamb::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px solid currentColor}
+h1{font-family:'Eczar',serif;font-weight:600;line-height:.92;letter-spacing:-.02em}
+.etiqueta{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#000c;color:#fff;font-size:13px;padding:6px 12px;border-radius:20px;z-index:9;white-space:nowrap}
+@media (max-width:900px){.cab nav a:not(.btn){display:none}.hamb{display:block}.cab nav{gap:18px}.cab .btn{min-height:42px;padding:0 14px;font-size:15px}}
