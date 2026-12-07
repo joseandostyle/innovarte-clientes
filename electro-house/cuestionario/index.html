@@ -294,6 +294,9 @@ else {
     btn.disabled = true; btn.textContent = "Enviando…";
     const d = leer();
     const texto = textoRespuestas(d);
+    // Copia al centro de mando de Innovarte: avisa al móvil a los socios (Jose, 07/12/2026). No frena ni cambia el envío al correo.
+    try { fetch("https://centro-de-mando-innovarte.centro-de-mando-innovarte.workers.dev/api/formulario", { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ cliente:"electro-house", formulario:"Cuestionario Electro House", nombre: d.nombre||"", respuestas: texto, pagina: location.href }) }).catch(() => {}); } catch(e) {}
     try {
       const r = await fetch("https://api.web3forms.com/submit", {
         method:"POST",

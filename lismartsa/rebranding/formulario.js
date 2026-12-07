@@ -134,6 +134,9 @@ window.montarFormulario = function(cfg){
     if (form.elements.botcheck.checked) return;
     btn.disabled = true; btn.textContent = "Enviando…";
     const d = leer(form), t = texto(d);
+    // Copia al centro de mando de Innovarte: avisa al móvil a los socios (Jose, 07/12/2026). No frena ni cambia el envío al correo.
+    try { fetch("https://centro-de-mando-innovarte.centro-de-mando-innovarte.workers.dev/api/formulario", { method:"POST", keepalive:true, headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ cliente:"lismartsa", formulario:cfg.deQuien, nombre: d.nombre||"", respuestas: t, pagina: location.href }) }).catch(() => {}); } catch(e) {}
     try {
       const r = await fetch("https://api.web3forms.com/submit", { method:"POST",
         headers:{ "Content-Type":"application/json", "Accept":"application/json" },
