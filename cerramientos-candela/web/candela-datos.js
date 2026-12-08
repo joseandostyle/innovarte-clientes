@@ -5,7 +5,7 @@ window.CANDELA_BASE = {
   empresa: {
     nombre: 'Cerramientos Candela',
     telefono: '966 61 53 70',
-    whatsapp: '34966615370',
+    whatsapp: '34627785970',
     correo: 'candela@cerramientoscandela.com',
     direccion: 'Partida Altabix, 55',
     cp: '03207 Elche (Alicante)',
