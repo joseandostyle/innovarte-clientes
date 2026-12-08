@@ -113,9 +113,14 @@ p{margin:0}
 .hero-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .hero-3d .respaldo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .sin3d .hero-3d .respaldo{display:block}
-.lamas-pie{position:absolute;right:var(--pad);bottom:28px;z-index:2;font-size:14.5px;color:var(--gris);max-width:36ch;display:none;gap:12px;align-items:flex-start}
+.lamas-pie{position:absolute;right:var(--pad);top:60px;z-index:2;font-size:14.5px;color:var(--gris);max-width:36ch;display:none;gap:12px;align-items:flex-start}
 .lamas-pie svg{flex:none;margin-top:3px}
 .giro{display:none}
+.obra-real{position:absolute;left:calc(var(--pad) * 2);bottom:12px;z-index:2;margin:0;width:min(40%,156px);background:#fff;padding:5px 5px 6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.obra-real img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.obra-real figcaption{font-size:12.5px;line-height:1.3;margin-top:5px;color:var(--gris)}
+.sin3d .obra-real{display:none}
+@media (min-width:900px){.obra-real{left:auto;right:var(--pad);bottom:28px;width:300px;padding:7px 7px 9px}.obra-real figcaption{font-size:14px}}
 @media (min-width:900px){
   .hero .envoltura{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding-top:0}
   .hero-3d{position:absolute;inset:0 0 0 34%;margin:0}
@@ -123,7 +128,8 @@ p{margin:0}
   .lamas-pie{display:flex}
   .hero h1{font-size:clamp(56px,5.7vw,92px)}
   .hero .botones{display:flex}.hero .botones .btn{padding:0 24px;font-size:16px}
-  .giro{display:flex;position:absolute;right:var(--pad);top:28px;z-index:2;gap:6px;align-items:center;font-size:14px;color:var(--gris)}
+  .giro{display:flex;position:absolute;right:var(--pad);top:28px;z-index:2;gap:6px;align-items:center;font-size:15px;font-weight:600;color:var(--texto)}
+  .giro svg{color:var(--granate)}
 }
 @media (max-width:899px) and (max-height:700px){.hero h1{font-size:38px}.hero .frase{margin-top:10px;font-size:16px}.hero .botones{margin-top:14px}.hoy{display:none}}
 
@@ -430,6 +436,7 @@ section{position:relative}
     <div class="hero-3d" id="hero-3d">
       <img class="respaldo" src="web/fotos/obra-pergola-lamas.webp" alt="Pérgola de lamas antracita montada por Cerramientos Candela" width="1200" height="630">
       <p class="giro" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v13m0 0-5-5m5 5 5-5" stroke="currentColor" stroke-width="1.8"/></svg>Baja y las lamas se abren</p>
+      <figure class="obra-real"><img src="web/fotos/obra-pergola-lamas.webp" alt="Pérgola de lamas antracita con estores, una obra de Cerramientos Candela" width="1200" height="630"><figcaption>Así queda de verdad: una obra nuestra</figcaption></figure>
       <p class="lamas-pie" id="lamas-pie"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 3h20M1 7h20M1 11h20" stroke="#851E31" stroke-width="2"/></svg><span></span></p>
     </div>
   </section>
@@ -937,7 +944,6 @@ function montarPergola(caja) {
   caja3(gr, vig, P, alu).position.set(-W / 2, H + vig / 2 - .02, 0);
   caja3(gr, vig, P, alu).position.set(W / 2, H + vig / 2 - .02, 0);
   // la viga que sale hacia la derecha, como la línea del logo
-  caja3(1.5, .08, .08, alu).position.set(W / 2 + .75, H + .24, -P / 2);
   // lamas
   const N = 17, paso = (W - .1) / N, lamas = [];
   const geoL = new T.BoxGeometry(paso * 1.08, .035, P - .1);
@@ -950,10 +956,10 @@ function montarPergola(caja) {
   // luz de Elche
   escena.add(new T.HemisphereLight(col('#FFFFFF'), col('#B98A6A'), .62));
   const sol = new T.DirectionalLight(col('#FFF4E2'), 3.3);
-  sol.position.set(-3.2, 9, 4.6); sol.castShadow = true;
-  sol.shadow.mapSize.set(2048, 2048); sol.shadow.camera.left = -6; sol.shadow.camera.right = 6; sol.shadow.camera.top = 6; sol.shadow.camera.bottom = -6; sol.shadow.bias = -.0006; sol.shadow.normalBias = .02; sol.shadow.radius = 2.5;
+  sol.position.set(-1.6, 10, 2.2); sol.castShadow = true;
+  sol.shadow.mapSize.set(2048, 2048); sol.shadow.camera.left = -5; sol.shadow.camera.right = 5; sol.shadow.camera.top = 5; sol.shadow.camera.bottom = -5; sol.shadow.bias = -.0006; sol.shadow.normalBias = .02; sol.shadow.radius = 2.5;
   escena.add(sol);
-  let ang = 0, objetivo = .12, mx = 0, my = 0, w = 0, h = 0, sucio = true, raf = 0;
+  let ang = 0, objetivo = 0, mx = 0, my = 0, w = 0, h = 0, sucio = true, raf = 0;
   function tamano() {
     const b = caja.getBoundingClientRect(); w = b.width; h = b.height; if (!w || !h) return;
     r.setSize(w, h, false); cam.aspect = w / h;
@@ -963,12 +969,12 @@ function montarPergola(caja) {
   }
   function pintar() {
     raf = 0;
-    ang += (objetivo - ang) * (reducido ? 1 : .09);
-    lamas.forEach((l, i) => { l.rotation.z = ang * 1.35; });
+    ang += (objetivo - ang) * (reducido ? 1 : .045);
+    lamas.forEach(l => { l.rotation.z = -ang * 1.45; });
     const ancho = innerWidth >= 900;
-    const k = ancho ? 1.28 : (w / h < 1.25 ? 1.2 : 1.1);
+    const k = ancho ? 1.36 : (w / h < 1.25 ? 1.2 : 1.1);
     cam.position.set((7.2 + mx * .8) * k, (5.4 - my * .4) * k, 9.4 * k);
-    cam.lookAt(.2, ancho ? .7 : .8, 0);
+    cam.lookAt(ancho ? .6 : .2, ancho ? .6 : .8, 0);
     r.render(escena, cam);
     if (Math.abs(objetivo - ang) > .001) pedir();
   }
@@ -976,9 +982,9 @@ function montarPergola(caja) {
   tamano(); new ResizeObserver(() => { tamano(); pedir(); }).observe(caja);
   if (matchMedia('(pointer:fine)').matches && !reducido) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; pedir(); }, { passive: true });
   // al entrar, las lamas se entreabren solas
-  setTimeout(() => { objetivo = reducido ? .85 : .42; pedir(); }, 250);
+  setTimeout(() => { objetivo = reducido ? .85 : .5; pedir(); }, 900);
   pedir();
-  return { abrir(p) { objetivo = .42 + p * .75; pedir(); } };
+  return { abrir(p) { objetivo = .5 + p * .55; pedir(); } };
 }
 
 /* ---------- animaciones con el scroll ---------- */
