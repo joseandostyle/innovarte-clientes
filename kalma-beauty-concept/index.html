@@ -270,6 +270,26 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 .chat input{flex:1;min-width:0;font-size:16px;border:1px solid #cfc7c0;border-radius:2px;padding:0 12px;min-height:44px}
 .chat form button{min-height:44px;padding:0 14px;border:0;background:var(--negro);color:#fff;border-radius:2px;font-weight:700}
 
+/* la marca en la web: red modular con piezas (08/12/2026) */
+.detalles .cabeza{margin-bottom:34px}
+.red{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;aspect-ratio:4/3}
+.red>*{position:relative;overflow:hidden;margin:0;min-height:0}
+.red img{width:100%;height:100%;object-fit:cover;display:block}
+.red .grande{grid-column:span 2;grid-row:span 2}.red .doble{grid-column:span 2}
+.red .ficha-luna{display:flex;align-items:center;justify-content:center}
+.red .ficha-luna svg{width:62%;height:auto}
+.red .ficha-luna.mitad svg{width:78%}
+.red .banda{background:#010001 url(web/marca/kalma-patron-negro-luna.svg) 0 0/120px;display:flex;align-items:center;justify-content:center}
+.red .banda span{background:#010001;padding:18px 28px;display:flex}
+.red .banda img{width:clamp(120px,16vw,210px);height:auto}
+.red figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:13px;padding:4px 9px;color:var(--negro)}
+.red .ej{position:absolute;right:8px;top:8px;font-size:11px;background:rgba(1,0,1,.55);color:#fff;padding:2px 7px}
+@media (max-width:760px){.red{grid-template-columns:repeat(2,minmax(0,1fr));aspect-ratio:auto;grid-auto-rows:42vw}.red .grande{grid-column:span 2;grid-row:span 2}}
+.vale-real{width:100%;height:auto;box-shadow:0 30px 60px -32px rgba(40,30,20,.5)}
+.final{background:var(--negro) url(web/marca/kalma-patron-negro-luna.svg) 0 0/240px}
+.final .envoltura .panel{background:var(--negro);padding:clamp(26px,4vw,52px);max-width:620px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pie .logo-pie{display:block;height:40px;width:auto;margin-bottom:12px}
+
 /* aparecer (solo si el código ya funciona) */
 .js .aparece{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .aparece.visto{opacity:1;transform:none}
@@ -279,7 +299,7 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 <body>
 <header class="cabecera">
   <div class="envoltura">
-    <a class="marca" href="#" aria-label="Kalma Beauty Concept, inicio"><img src="web/marca/kalma-logo.svg" alt="kalma beauty concept" width="91" height="42"></a>
+    <a class="marca" href="#" aria-label="Kalma Beauty Concept, inicio"><img src="web/marca/kalma-horizontal.svg" alt="kalma beauty concept" width="123" height="42"></a>
     <nav class="menu" aria-label="Principal">
       <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#eli">Eli</a><a href="#vales">Vales regalo</a><a href="#donde">Horario</a>
     </nav>
@@ -349,13 +369,25 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
     </div>
   </section>
 
+  <section class="bloque detalles" id="marca">
+    <div class="envoltura">
+      <div class="cabeza aparece"><h2>Kalma, en cada detalle</h2><p>La luna de Kalma, partida por un mechón de pelo: en la pared del salón, en la tarjeta de tu próxima cita, en la bolsa y en la caja de tu vale regalo.</p></div>
+      <div class="red aparece">
+        <figure class="grande"><img src="web/marca/piezas/pared-patron.webp" alt="Zona de lavado con la pared de medias lunas de Kalma" width="1376" height="768" loading="lazy"><span class="ej">Imagen de ejemplo</span></figure>
+        <div class="ficha-luna" style="background:#010001"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw1"><circle cx="128" cy="128" r="110"/></clipPath></defs><g clip-path="url(#lw1)" fill="#C6CFCD"><path d="M0,0 L256,0 L256,145.9 C164,187.25 82,45.25 0,105.9 Z"/><path d="M0,256 L256,256 L256,150.1 C164,204.75 82,62.75 0,110.1 Z"/></g></svg></div>
+        <figure><img src="web/marca/piezas/bolsa-patron.webp" alt="Bolsa negra de Kalma con el patrón" width="800" height="993" loading="lazy"><figcaption>La bolsa</figcaption></figure>
+        <div class="ficha-luna mitad" style="background:#D6C7BD"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw2"><circle cx="128" cy="128" r="110"/></clipPath></defs><path clip-path="url(#lw2)" fill="#fff" d="M0,0 L256,0 L256,145.9 C164,187.25 82,45.25 0,105.9 Z"/></svg></div>
+        <figure><img src="web/marca/piezas/tarjeta.webp" alt="Tarjeta de Kalma en la mano" width="800" height="993" loading="lazy"><figcaption>Tu próxima cita</figcaption></figure>
+        <figure><img src="web/marca/piezas/caja-patron.webp" alt="Caja del vale regalo de Kalma" width="800" height="993" loading="lazy"><figcaption>La caja del vale</figcaption></figure>
+        <div class="ficha-luna mitad" style="background:#C6CFCD"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw3"><circle cx="128" cy="128" r="110"/></clipPath></defs><path clip-path="url(#lw3)" fill="#010001" d="M0,256 L256,256 L256,150.1 C164,204.75 82,62.75 0,110.1 Z"/></svg></div>
+        <div class="banda doble"><span><img src="web/marca/kalma-logo-blanco.svg" alt="kalma beauty concept" width="210" height="97" loading="lazy"></span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="bloque niebla" id="vales">
     <div class="envoltura vales">
-      <div class="vale aparece" aria-hidden="true">
-        <img class="luna-vale" src="web/marca/kalma-simbolo.svg" alt="" width="330" height="330" style="filter:brightness(1.3)">
-        <img class="logo-vale" src="web/marca/kalma-logo.svg" alt="" width="200" height="93">
-        <div class="t">Vale regalo</div><div class="s">Una cita en calma, para quien tú quieras.</div>
-      </div>
+      <div class="aparece"><img class="vale-real" src="web/marca/piezas/vale-regalo.webp" alt="Vale regalo de Kalma: «Una cita en calma, para quien tú quieras»" width="1200" height="571" loading="lazy"></div>
       <div class="aparece">
         <h2>Regala una cita</h2>
         <p class="suave" style="margin-top:18px">Esta Navidad, la tarjeta regalo de 100 € lleva 15 € más de regalo. Se canjea en los servicios del salón, con cita.</p>
@@ -386,19 +418,18 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
   </section>
 
   <section class="final">
-    <img class="lunagrande" src="web/marca/kalma-simbolo.svg" alt="" width="330" height="330" loading="lazy">
-    <div class="envoltura">
+    <div class="envoltura"><div class="panel">
       <h2>Reserva en un minuto</h2>
       <p style="margin:18px 0 28px">Eliges servicio, con quién y la hora que te va bien. Si te surge algo, la cambias tú desde tu enlace, sin llamar.</p>
       <a class="boton claro" href="#reservar">Pedir cita</a>
-    </div>
+    </div></div>
   </section>
 </main>
 
 <section id="ficha" class="ficha" hidden></section>
 
 <footer class="pie">
-  <div class="envoltura"><span>Kalma Beauty Concept<br>Calle Martín de Torres, 4, Elche</span><span><a href="tel:+34614581077">614 58 10 77</a><br><a href="mailto:kalmabeautyconcept@gmail.com">kalmabeautyconcept@gmail.com</a></span></div>
+  <div class="envoltura"><span><img class="logo-pie" src="web/marca/kalma-horizontal.svg" alt="" width="117" height="40" loading="lazy">Kalma Beauty Concept<br>Calle Martín de Torres, 4, Elche</span><span><a href="tel:+34614581077">614 58 10 77</a><br><a href="mailto:kalmabeautyconcept@gmail.com">kalmabeautyconcept@gmail.com</a></span></div>
 </footer>
 
 <div class="capa" id="capa" hidden>
