@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel del salón · Kalma Beauty Concept</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#010001">
+<link rel="icon" href="../web/marca/kalma-icono-512.png">
+<style>
+@font-face{font-family:Gilda;src:url(../web/letra/GildaDisplay-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(../web/letra/NunitoSans-var.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--negro:#010001;--luna:#C6CFCD;--arena:#B5A794;--piedra:#D6C7BD;--niebla:#F3F0EE;--gris:#5c5652;--raya:#E2DBD5;--ok:#3f8f5a;--mal:#9b2c1f;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--niebla);color:var(--negro);font:400 15.5px/1.5 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--negro);outline-offset:2px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100svh}
+.lado{background:var(--negro);color:#fff;padding:22px 16px;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;gap:4px}
+.lado .logo{height:40px;width:auto;margin:0 8px 6px}
+.lado .quien{font-size:12.5px;color:#a9a19b;margin:0 8px 22px}
+.lado nav{display:grid;gap:2px}
+.lado nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#cfc9c5;padding:11px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.lado nav button svg{width:20px;height:20px;flex:none;opacity:.8}
+.lado nav button[aria-current="page"]{background:#fff;color:var(--negro)}
+.lado nav button .n{margin-left:auto;background:var(--luna);color:var(--negro);font-size:12px;border-radius:99px;padding:1px 8px}
+.lado .abajo{margin-top:auto;display:grid;gap:8px;font-size:13.5px}
+.lado .abajo a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:10px 14px;text-align:center;font-weight:700}
+.principal{padding:28px clamp(16px,3vw,44px) 120px;min-width:0}
+.demo{background:#fff;border:1px dashed var(--arena);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--gris);margin-bottom:24px;display:flex;gap:12px;align-items:center}
+.demo b{color:var(--negro)}
+.titulo{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.titulo h1{font-size:clamp(32px,4vw,44px);line-height:1}
+.titulo p{margin:6px 0 0;color:var(--gris)}
+.tarjeta{background:#fff;border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-bottom:16px;box-shadow:0 1px 0 var(--raya)}
+.tarjeta h2{font-size:24px;margin-bottom:4px}
+.tarjeta .ayuda{color:var(--gris);font-size:14px;margin:0 0 16px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 16px}
+.campo{display:grid;gap:5px;min-width:0}
+.campo.ancho{grid-column:1/-1}
+.campo label,.campo .et{font-weight:800;font-size:13px;letter-spacing:.02em}
+.campo small{color:var(--gris);font-size:12.5px}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;min-height:46px;border:1px solid #d6cdc6;border-radius:10px;padding:0 12px;background:#fff;font-size:16px}
+textarea{padding:10px 12px;min-height:96px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--negro);outline-offset:0;border-color:var(--negro)}
+.interruptor{display:inline-flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.interruptor input{appearance:none;width:46px;height:28px;border-radius:99px;background:#d6cdc6;position:relative;transition:background-color .2s;margin:0;flex:none;cursor:pointer}
+.interruptor input:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.interruptor input:checked{background:var(--ok)}
+.interruptor input:checked:after{transform:translateX(18px)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--negro);color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.boton.claro{background:#fff;color:var(--negro);box-shadow:inset 0 0 0 1px #d6cdc6}
+.boton.peligro{background:#fff;color:var(--mal);box-shadow:inset 0 0 0 1px #e7c3bd}
+.boton.pequeno{min-height:36px;padding:0 12px;font-size:13.5px}
+.icono{width:38px;height:38px;border-radius:50%;border:0;background:var(--niebla);display:grid;place-items:center;flex:none}
+.icono:disabled{opacity:.35;cursor:default}
+.icono svg{width:16px;height:16px}
+.fila-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* listas editables */
+.item{border:1px solid var(--raya);border-radius:14px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:start;margin-bottom:10px;background:#fff}
+.item.sin-foto{grid-template-columns:minmax(0,1fr) auto}
+.foto-campo{position:relative;width:96px}
+.foto-campo .marco{width:96px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--niebla);display:grid;place-items:center}
+.foto-campo.redonda .marco{aspect-ratio:1;border-radius:50%}
+.foto-campo .marco img{width:100%;height:100%;object-fit:cover}
+.foto-campo.contener .marco img{object-fit:contain;padding:6px}
+.foto-campo label{display:block;margin-top:6px;text-align:center;font-size:12.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.foto-campo input{position:absolute;width:1px;height:1px;opacity:0}
+.lado-item{display:grid;gap:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{border:1px solid #d6cdc6;background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.chips button[aria-pressed="true"]{background:var(--negro);color:#fff;border-color:var(--negro)}
+details.serv{border:1px solid var(--raya);border-radius:14px;margin-bottom:8px;background:#fff}
+details.serv summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:56px}
+details.serv summary::-webkit-details-marker{display:none}
+details.serv summary b{font-weight:800}
+details.serv summary .p{font-family:Gilda;font-size:19px;white-space:nowrap}
+details.serv summary .oculto{font-size:12px;color:var(--mal);font-weight:800;margin-left:8px}
+details.serv summary:after{content:"";width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);justify-self:center;transition:transform .25s}
+details.serv[open] summary:after{transform:rotate(-135deg)}
+details.serv .dentro{padding:0 16px 16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}
+/* citas */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cifra{background:#fff;border-radius:16px;padding:16px 18px}
+.cifra b{display:block;font-family:Gilda;font-weight:400;font-size:36px;line-height:1}
+.cifra span{font-size:13px;color:var(--gris);font-weight:700}
+.dia-citas{margin-bottom:18px}
+.dia-citas h3{font-size:20px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.dia-citas h3 small{font:700 13px Nunito,sans-serif;color:var(--gris)}
+.cita{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:8px;border-left:4px solid var(--luna)}
+.cita.nueva{border-left-color:var(--ok)}
+.cita.cancelada{opacity:.55;border-left-color:var(--mal)}
+.cita.cancelada .que{text-decoration:line-through}
+.cita .hora{font-family:Gilda;font-size:24px;line-height:1}
+.cita .hora small{display:block;font:700 12px Nunito,sans-serif;color:var(--gris);margin-top:4px}
+.cita .que{font-weight:800}
+.cita .cli{font-size:14px;color:var(--gris)}
+.cita .cli a{color:var(--negro);font-weight:700}
+.etiqueta{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--niebla);margin-left:6px;vertical-align:1px}
+.etiqueta.web{background:#e4f1e8;color:#2c6a41}
+.vacio{text-align:center;padding:40px 16px;color:var(--gris)}
+.vacio img{width:64px;margin:0 auto 14px;opacity:.7}
+.horario-fila{display:grid;grid-template-columns:120px auto 1fr 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--raya)}
+.horario-fila:last-child{border-bottom:0}
+.fechas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fechas span{display:inline-flex;align-items:center;gap:6px;background:var(--niebla);border-radius:99px;padding:6px 6px 6px 12px;font-weight:700;font-size:14px}
+.fechas button{width:26px;height:26px;border-radius:50%;border:0;background:#fff;line-height:1}
+/* barra de guardar */
+.guardar{position:fixed;left:calc(250px + 50%);transform:translate(-50%,calc(100% + 140px));visibility:hidden;bottom:18px;z-index:20;background:var(--negro);color:#fff;border-radius:99px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:transform .4s var(--ease),visibility .4s;font-weight:700;font-size:14.5px;max-width:calc(100% - 32px)}
+.guardar.ver{transform:translate(-50%,0);visibility:visible}
+.guardar .boton{background:#fff;color:var(--negro)}
+.guardar .boton.claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.aviso-ok{position:fixed;left:50%;top:18px;transform:translate(-50%,-200%);visibility:hidden;background:var(--ok);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;z-index:30;transition:transform .4s var(--ease)}
+.aviso-ok.ver{transform:translate(-50%,0);visibility:visible}
+.aviso-ok.mal{background:var(--mal)}
+.capa{position:fixed;inset:0;background:rgba(1,0,1,.45);z-index:40;display:grid;place-items:center;padding:16px}
+.capa .hoja{background:#fff;border-radius:18px;padding:22px;width:min(520px,100%);max-height:90svh;overflow:auto}
+.capa .hoja h2{font-size:28px;margin-bottom:14px}
+/* móvil */
+.cab-movil{display:none}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .lado{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:15;padding:6px 6px calc(6px + env(safe-area-inset-bottom));flex-direction:row}
+  .lado .logo,.lado .quien,.lado .abajo{display:none}
+  .lado nav{display:flex;overflow-x:auto;gap:2px;width:100%;scrollbar-width:none}
+  .lado nav::-webkit-scrollbar{display:none}
+  .lado nav button{flex-direction:column;gap:3px;font-size:11px;padding:7px 10px;min-width:70px;align-items:center;position:relative}
+  .lado nav button .n{position:absolute;top:2px;right:8px;margin:0;font-size:10px;padding:0 6px}
+  .cab-movil{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--negro);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:10}
+  .cab-movil img{height:32px}
+  .cab-movil a{color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 12px}
+  .principal{padding:18px 14px 150px}
+  .guardar{left:50%;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{grid-template-columns:80px minmax(0,1fr);}
+  .item>.lado-item{grid-column:1/-1;display:flex;justify-content:flex-end}
+  .foto-campo,.foto-campo .marco{width:80px}
+  details.serv .dentro{grid-template-columns:1fr}
+  .horario-fila{grid-template-columns:1fr auto;}
+  .horario-fila input[type=time]{grid-column:span 1}
+  .cita{grid-template-columns:62px minmax(0,1fr);}
+  .cita .fila-acciones{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header class="cab-movil"><img src="../web/marca/kalma-logo-blanco.svg" alt="kalma" width="70" height="32"><a href="../" target="_blank" rel="noopener">Ver la web</a></header>
+<div class="app">
+  <aside class="lado">
+    <img class="logo" src="../web/marca/kalma-logo-blanco.svg" alt="kalma beauty concept" width="88" height="40">
+    <div class="quien">Panel del salón</div>
+    <nav id="menu" aria-label="Secciones del panel"></nav>
+    <div class="abajo"><a href="../" target="_blank" rel="noopener">Ver la web</a></div>
+  </aside>
+  <main class="principal">
+    <div class="demo"><img src="../web/marca/kalma-simbolo.svg" alt="" width="28" height="28"><span><b>Demostración.</b> Lo que cambies se guarda en este dispositivo y lo ves en la web al momento. Instalado, se guarda en el salón y lo ve todo el mundo.</span></div>
+    <div id="vista"></div>
+  </main>
+</div>
+<div class="guardar" id="guardar" role="status"><span>Tienes cambios sin guardar</span><button class="boton claro pequeno" id="descartar">Deshacer</button><button class="boton pequeno" id="btn-guardar">Guardar</button></div>
+<div class="aviso-ok" id="aviso-ok" role="status" aria-live="polite"></div>
+<div class="capa" id="capa" hidden><div class="hoja" id="hoja" role="dialog" aria-modal="true"></div></div>
+
+<script>window.KALMA_RAIZ = '../';</script>
+<script src="../web/kalma-datos.js"></script>
+<script>
+(function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BASE = window.KALMA_BASE, foto = window.kalmaFoto;
+const copia = o => JSON.parse(JSON.stringify(o));
+let D = copia(window.KALMA), guardado = JSON.stringify(D), seccion = (location.hash.slice(1) || 'citas'), famSel = 'color';
+const I = {
+  citas: '<path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  portada: '<path d="M4 5h16v14H4z M4 15l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  servicios: '<path d="M6 4l6 8m0 0l6-8M12 12v8M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  trabajos: '<path d="M4 4h7v9H4zM13 4h7v6h-7zM13 12h7v8h-7zM4 15h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  equipo: '<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3 3 0 010 6M18 14c2 .7 3 2.8 3 6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  productos: '<path d="M9 3h6v3H9zM8 6h8l1 4v11H7V10z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  opiniones: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  vales: '<path d="M3 7h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4z M10 7v12" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  horario: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  contacto: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+};
+const SEC = [['citas', 'Citas'], ['portada', 'Portada'], ['servicios', 'Servicios y precios'], ['trabajos', 'Trabajos'], ['equipo', 'Equipo'], ['productos', 'Productos'], ['opiniones', 'Opiniones'], ['vales', 'Vales y avisos'], ['horario', 'Horario'], ['contacto', 'Contacto']];
+const ICO = { arriba: '<svg viewBox="0 0 16 16"><path d="M8 13V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>', abajo: '<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>', borrar: '<svg viewBox="0 0 16 16"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
+
+/* ---------- leer y escribir en D por ruta ('servicios.3.precio') ---------- */
+const partes = p => p.split('.').map(k => /^\d+$/.test(k) ? +k : k);
+const leer = p => partes(p).reduce((o, k) => o == null ? o : o[k], D);
+const poner = (p, v) => { const ks = partes(p), u = ks.pop(); const o = ks.reduce((o, k) => o[k], D); o[u] = v; };
+
+/* ---------- piezas de formulario ---------- */
+let uid = 0;
+const campo = (et, p, tipo = 'text', extra = {}) => {
+  const id = 'c' + (++uid), v = leer(p);
+  let control;
+  if (tipo === 'area') control = `<textarea id="${id}" data-p="${p}" rows="${extra.filas || 3}">${esc(v)}</textarea>`;
+  else if (tipo === 'select') control = `<select id="${id}" data-p="${p}">${extra.opciones.map(([val, t]) => `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  else if (tipo === 'si') return `<div class="campo ${extra.ancho ? 'ancho' : ''}"><label class="interruptor"><input type="checkbox" data-p="${p}" ${v ? 'checked' : ''}> ${esc(et)}</label>${extra.ayuda ? `<small>${esc(extra.ayuda)}</small>` : ''}</div>`;
+  else control = `<input id="${id}" type="${tipo}" data-p="${p}" value="${esc(v)}" ${tipo === 'number' ? 'inputmode="numeric" min="0"' : ''} ${extra.ph ? `placeholder="${esc(extra.ph)}"` : ''}>`;
+  return `<div class="campo ${extra.ancho ? 'ancho' : ''}"><label for="${id}">${esc(et)}</label>${control}${extra.ayuda ? `<small>${esc(extra.ayuda)}</small>` : ''}</div>`;
+};
+const campoFoto = (p, forma = '') => { const id = 'f' + (++uid), v = leer(p); return `<div class="foto-campo ${forma}"><div class="marco">${v ? `<img src="${esc(foto(v))}" alt="">` : '<img src="../web/marca/kalma-simbolo.svg" alt="" style="width:50%;height:auto;object-fit:contain">'}</div><label for="${id}">${v ? 'Cambiar' : 'Subir foto'}</label><input id="${id}" type="file" accept="image/*" data-foto="${p}"></div>`; };
+const botonesLista = (lista, i, n) => `<div class="lado-item"><button class="icono" data-a="subir" data-l="${lista}" data-i="${i}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${ICO.arriba}</button><button class="icono" data-a="bajar" data-l="${lista}" data-i="${i}" aria-label="Bajar" ${i === n - 1 ? 'disabled' : ''}>${ICO.abajo}</button><button class="icono" data-a="borrar" data-l="${lista}" data-i="${i}" aria-label="Borrar">${ICO.borrar}</button></div>`;
+const tarjeta = (titulo, ayuda, cuerpo) => `<section class="tarjeta">${titulo ? `<h2>${esc(titulo)}</h2>` : ''}${ayuda ? `<p class="ayuda">${esc(ayuda)}</p>` : ''}${cuerpo}</section>`;
+const cabecera = (t, p, extra = '') => `<div class="titulo"><div><h1>${esc(t)}</h1>${p ? `<p>${esc(p)}</p>` : ''}</div>${extra}</div>`;
+
+/* ---------- citas ---------- */
+const DL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const leerCitas = () => { try { return JSON.parse(localStorage.getItem('kalma-citas') || '[]'); } catch (e) { return []; } };
+const guardarCitas = l => localStorage.setItem('kalma-citas', JSON.stringify(l));
+const fechaLarga = s => { const d = new Date(s + 'T12:00'); return DL[d.getDay()] + ' ' + d.getDate() + ' de ' + MES[d.getMonth()]; };
+const persona = id => (D.equipo.find(p => p.id === id) || {}).nombre;
+function vistaCitas() {
+  const hoy = iso(new Date()), todas = leerCitas().sort((a, b) => (a.dia + String(a.hora).padStart(4, '0')).localeCompare(b.dia + String(b.hora).padStart(4, '0')));
+  const prox = todas.filter(c => c.dia >= hoy), activas = prox.filter(c => c.estado !== 'cancelada');
+  const fin = new Date(); fin.setDate(fin.getDate() + 7); const semana = activas.filter(c => c.dia < iso(fin));
+  const nuevas = activas.filter(c => !c.vista && c.origen === 'web');
+  const dias = [...new Set(prox.map(c => c.dia))];
+  const html = cabecera('Citas', 'Las que entran desde la web aparecen aquí solas. Las que te piden por teléfono, añádelas tú.', '<button class="boton" data-a="nueva-cita">+ Nueva cita</button>') +
+    `<div class="cifras"><div class="cifra"><b>${activas.filter(c => c.dia === hoy).length}</b><span>Hoy</span></div><div class="cifra"><b>${semana.length}</b><span>Próximos 7 días</span></div><div class="cifra"><b>${nuevas.length}</b><span>Nuevas desde la web</span></div><div class="cifra"><b>${activas.length}</b><span>Pendientes en total</span></div></div>` +
+    (dias.length ? dias.map(d => `<div class="dia-citas"><h3>${d === hoy ? 'Hoy' : fechaLarga(d)}<small>${d === hoy ? fechaLarga(d) : ''}</small></h3>${prox.filter(c => c.dia === d).map(c => `<div class="cita ${c.estado === 'cancelada' ? 'cancelada' : ''} ${!c.vista && c.origen === 'web' ? 'nueva' : ''}"><div class="hora">${hm(c.hora)}<small>${c.min} min</small></div><div><div class="que">${esc(c.nombreServicio)}${c.origen === 'web' ? '<span class="etiqueta web">Web</span>' : '<span class="etiqueta">Teléfono</span>'}${c.estado === 'cancelada' ? '<span class="etiqueta">Cancelada</span>' : ''}</div><div class="cli">${esc(c.nombre)} · <a href="tel:${esc(c.tel)}">${esc(c.tel)}</a> · ${c.con ? 'con ' + esc(persona(c.con) || c.con) : 'sin preferencia'}</div></div><div class="fila-acciones"><a class="boton claro pequeno" href="https://wa.me/${esc(String(c.tel).replace(/\D/g, '').replace(/^(?!34)/, '34'))}" target="_blank" rel="noopener">WhatsApp</a>${c.estado === 'cancelada' ? `<button class="boton claro pequeno" data-a="recuperar" data-id="${c.id}">Recuperar</button>` : `<button class="boton peligro pequeno" data-a="cancelar" data-id="${c.id}">Cancelar</button>`}</div></div>`).join('')}</div>`).join('')
+      : tarjeta('', '', `<div class="vacio"><img src="../web/marca/kalma-simbolo.svg" alt="" width="64" height="64">Aún no hay citas.<br>Pide una desde la web (botón «Pedir cita») y aparecerá aquí al momento.</div>`));
+  // al verlas, dejan de ser «nuevas»
+  setTimeout(() => { const l = leerCitas(); let c = false; l.forEach(x => { if (!x.vista) { x.vista = true; c = true; } }); if (c) guardarCitas(l); }, 2500);
+  return html;
+}
+function nuevaCita() {
+  const S = D.servicios.filter(s => s.visible !== false);
+  $('#hoja').innerHTML = `<h2>Nueva cita</h2><form id="form-cita"><div class="campos">
+    <div class="campo ancho"><label for="nc-s">Servicio</label><select id="nc-s" required>${D.familias.map(f => `<optgroup label="${esc(f.nombre)}">${S.filter(s => s.fam === f.id).map(s => `<option value="${s.id}">${esc(s.nombre)} · ${esc(s.precio)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    <div class="campo"><label for="nc-d">Día</label><input id="nc-d" type="date" required value="${iso(new Date())}"></div>
+    <div class="campo"><label for="nc-h">Hora</label><input id="nc-h" type="time" required value="10:00" step="900"></div>
+    <div class="campo"><label for="nc-c">Con</label><select id="nc-c"><option value="">Sin preferencia</option>${D.equipo.map(p => `<option value="${p.id}">${esc(p.nombre)}</option>`).join('')}</select></div>
+    <div class="campo"><label for="nc-n">Nombre de la clienta</label><input id="nc-n" type="text" required autocomplete="off"></div>
+    <div class="campo"><label for="nc-t">Teléfono</label><input id="nc-t" type="tel" inputmode="tel" required></div></div>
+    <div class="fila-acciones" style="margin-top:18px;justify-content:flex-end"><button type="button" class="boton claro" data-a="cerrar-capa">Cancelar</button><button class="boton">Guardar cita</button></div></form>`;
+  $('#capa').hidden = false; $('#nc-n').focus();
+  $('#form-cita').onsubmit = e => {
+    e.preventDefault(); const s = D.servicios.find(x => x.id === $('#nc-s').value), [h, m] = $('#nc-h').value.split(':');
+    const l = leerCitas(); l.push({ id: Date.now().toString(36), servicio: s.id, nombreServicio: s.nombre, precio: s.precio, min: s.min, con: $('#nc-c').value, dia: $('#nc-d').value, hora: +h * 60 + +m, nombre: $('#nc-n').value.trim(), tel: $('#nc-t').value.replace(/\s/g, ''), creada: new Date().toISOString(), estado: 'confirmada', origen: 'telefono', vista: true });
+    guardarCitas(l); $('#capa').hidden = true; avisar('Cita guardada'); pintar();
+  };
+}
+
+/* ---------- el resto de secciones ---------- */
+const opcionesServicio = () => [['', '— Ninguno —']].concat(D.servicios.map(s => [s.id, s.nombre]));
+const V = {
+  citas: vistaCitas,
+  portada: () => cabecera('Portada', 'Lo primero que ve quien entra en la web.') +
+    tarjeta('Texto', '', `<div class="campos">${campo('Título grande', 'portada.titulo', 'area', { filas: 2, ayuda: 'Cada línea, un renglón en la web.' })}${campo('Frase de debajo', 'portada.frase', 'area', { filas: 2 })}${campo('Nota en Google', 'portada.nota', 'text', { ph: '4,9' })}${campo('Número de reseñas', 'portada.resenas', 'text', { ph: '151' })}</div>`) +
+    tarjeta('Fotos del espejo', 'Pasan solas en el espejo redondo de la portada. La primera es la que se ve al entrar.', D.portada.espejo.map((e, i, a) => `<div class="item">${campoFoto('portada.espejo.' + i + '.foto', 'redonda')}<div class="campos">${campo('Nombre', 'portada.espejo.' + i + '.nombre')}${campo('Precio que se enseña', 'portada.espejo.' + i + '.precio')}</div>${botonesLista('portada.espejo', i, a.length)}</div>`).join('') + `<button class="boton claro" data-a="anadir" data-l="portada.espejo">+ Añadir foto</button>`),
+  servicios: () => {
+    const lista = D.servicios.map((s, i) => [s, i]).filter(([s]) => s.fam === famSel);
+    return cabecera('Servicios y precios', 'Cambia un precio y se actualiza en la web, en las fichas y en la reserva.') +
+      `<div class="chips" role="group" aria-label="Apartado">${D.familias.map(f => `<button data-a="fam" data-f="${f.id}" aria-pressed="${f.id === famSel}">${esc(f.nombre)}</button>`).join('')}</div>` +
+      tarjeta('', '', `<div class="campos" style="margin-bottom:14px">${campo('Nombre del apartado', 'familias.' + D.familias.findIndex(f => f.id === famSel) + '.nombre')}</div>` +
+        lista.map(([s, i]) => `<details class="serv"><summary><span><b>${esc(s.nombre)}</b>${s.visible === false ? '<span class="oculto">Oculto</span>' : ''}<br><small style="color:var(--gris)">${esc(s.dur)}</small></span><span class="p">${esc(s.precio)}</span></summary><div class="dentro">${campoFoto('servicios.' + i + '.foto')}<div><div class="campos">${campo('Nombre', 'servicios.' + i + '.nombre')}${campo('Precio', 'servicios.' + i + '.precio', 'text', { ayuda: 'Tal cual se lee: «desde 65 €», «40 €»…' })}${campo('Duración (texto)', 'servicios.' + i + '.dur')}${campo('Minutos en la agenda', 'servicios.' + i + '.min', 'number', { ayuda: 'Lo que ocupa en el calendario de reservas.' })}${campo('Descripción', 'servicios.' + i + '.texto', 'area', { ancho: true })}${campo('Se ve en la web', 'servicios.' + i + '.visible', 'si', { ayuda: 'Apágalo para esconderlo sin borrarlo.' })}</div><div class="fila-acciones" style="margin-top:12px;justify-content:flex-end"><button class="boton peligro pequeno" data-a="borrar" data-l="servicios" data-i="${i}">Borrar servicio</button></div></div></div></details>`).join('') +
+        `<button class="boton claro" data-a="anadir-servicio" style="margin-top:6px">+ Añadir servicio</button>`);
+  },
+  trabajos: () => cabecera('Trabajos', 'Las fotos de «Hechos aquí». Une cada una a su servicio y la web enseña el precio.') +
+    tarjeta('', '', D.trabajos.map((t, i, a) => `<div class="item">${campoFoto('trabajos.' + i + '.foto')}<div class="campos">${campo('Qué es', 'trabajos.' + i + '.nombre')}${campo('Servicio', 'trabajos.' + i + '.servicio', 'select', { opciones: opcionesServicio() })}</div>${botonesLista('trabajos', i, a.length)}</div>`).join('') +
+      `<label class="boton" style="cursor:pointer">+ Subir foto nueva<input type="file" accept="image/*" data-nueva="trabajos" style="position:absolute;width:1px;height:1px;opacity:0"></label>`),
+  equipo: () => cabecera('Equipo', 'Quién trabaja en el salón. Aparece en la web y en la reserva («¿Con quién?»).') +
+    tarjeta('Sobre el salón', '', `<div class="item">${campoFoto('sobre.foto')}<div class="campos">${campo('Título', 'sobre.titulo', 'text', { ancho: true })}${campo('Texto', 'sobre.texto', 'area', { ancho: true, filas: 4 })}</div><div></div></div>`) +
+    tarjeta('Personas', '', D.equipo.map((p, i, a) => `<div class="item sin-foto"><div class="campos">${campo('Nombre', 'equipo.' + i + '.nombre')}${campo('Qué hace', 'equipo.' + i + '.que')}</div>${botonesLista('equipo', i, a.length)}</div>`).join('') + `<button class="boton claro" data-a="anadir" data-l="equipo">+ Añadir persona</button>`),
+  productos: () => cabecera('Productos', 'La estantería de la web. Cada producto lleva a WhatsApp para que te lo pidan.') +
+    tarjeta('', '', D.productos.map((p, i, a) => `<div class="item">${campoFoto('productos.' + i + '.foto', 'contener')}<div class="campos">${campo('Marca', 'productos.' + i + '.marca')}${campo('Nombre', 'productos.' + i + '.nombre')}${campo('Precio', 'productos.' + i + '.precio')}${campo('Para qué sirve', 'productos.' + i + '.para', 'text', { ancho: true })}</div>${botonesLista('productos', i, a.length)}</div>`).join('') +
+      `<button class="boton claro" data-a="anadir" data-l="productos">+ Añadir producto</button><div class="campos" style="margin-top:18px">${campo('Frase de otras marcas', 'marcas', 'text', { ancho: true })}</div>`),
+  opiniones: () => cabecera('Opiniones', 'Frases de tus reseñas de Google. Copia solo frases reales.') +
+    tarjeta('', '', D.opiniones.map((o, i, a) => `<div class="item sin-foto"><div class="campos">${campo('Frase ' + (i + 1), 'opiniones.' + i + '.texto', 'area', { ancho: true, filas: 2 })}</div>${botonesLista('opiniones', i, a.length)}</div>`).join('') + `<button class="boton claro" data-a="anadir" data-l="opiniones">+ Añadir frase</button>`),
+  vales: () => cabecera('Vales y avisos', 'Promociones del momento.') +
+    tarjeta('Aviso de arriba', 'La franja negra que sale encima de todo. Úsala para promociones o para avisar de un cierre.', `<div class="campos">${campo('Mostrar el aviso', 'aviso.activo', 'si', { ancho: true })}${campo('Texto', 'aviso.texto', 'text', { ancho: true })}${campo('Al pulsarlo, lleva a', 'aviso.enlace', 'select', { opciones: [['#vales', 'Vales regalo'], ['#servicios', 'Servicios y precios'], ['#productos', 'Productos'], ['#reservar', 'Pedir cita'], ['#visita', 'Horario']] })}</div>`) +
+    tarjeta('Vales regalo', '', `<div class="campos">${campo('Título', 'vales.titulo')}${campo('Texto', 'vales.texto', 'area', { ancho: true })}</div>`) +
+    tarjeta('Promoción del vale', '', `<div class="campos">${campo('Promoción activa', 'vales.promo.activa', 'si', { ancho: true })}${campo('Pagas (€)', 'vales.promo.paga', 'number')}${campo('Te damos (€)', 'vales.promo.recibe', 'number')}${campo('Texto de la promoción', 'vales.promo.texto', 'text', { ancho: true })}</div>`),
+  horario: () => cabecera('Horario', 'Sale en la web y marca las horas que se pueden reservar.') +
+    tarjeta('Cada semana', '', [2, 3, 4, 5, 6, 0, 1].map(d => { const t = D.horario[d] || []; const ab = t.length === 2; return `<div class="horario-fila"><b style="text-transform:capitalize">${DL[d]}</b><label class="interruptor"><input type="checkbox" data-dia="${d}" ${ab ? 'checked' : ''}> ${ab ? 'Abierto' : 'Cerrado'}</label>${ab ? `<input type="time" data-hora="${d}.0" value="${t[0]}" aria-label="Abre ${DL[d]}"><input type="time" data-hora="${d}.1" value="${t[1]}" aria-label="Cierra ${DL[d]}">` : '<span></span><span></span>'}</div>`; }).join('')) +
+    tarjeta('Días sin citas', 'Festivos, vacaciones o un día que no estás. Ese día no se puede reservar.', `<div class="fila-acciones"><input type="date" id="nuevo-cerrado" style="max-width:220px" aria-label="Día sin citas"><button class="boton claro" data-a="cerrar-dia">Añadir</button></div><div class="fechas">${(D.cerrados || []).slice().sort().map(f => `<span>${fechaLarga(f)}<button data-a="abrir-dia" data-f="${f}" aria-label="Quitar">×</button></span>`).join('') || '<small style="color:var(--gris)">Ninguno.</small>'}</div>`),
+  contacto: () => cabecera('Contacto', 'Teléfono, WhatsApp y dirección que salen en toda la web.') +
+    tarjeta('', '', `<div class="campos">${campo('Teléfono', 'salon.telefono', 'tel')}${campo('WhatsApp (con 34 delante)', 'salon.whatsapp', 'tel')}${campo('Correo', 'salon.correo', 'email')}${campo('Instagram', 'salon.instagram', 'url')}${campo('Calle', 'salon.calle')}${campo('Código postal y ciudad', 'salon.ciudad')}</div>`)
+};
+
+/* ---------- pintar ---------- */
+function menu() {
+  const nuevas = leerCitas().filter(c => !c.vista && c.origen === 'web' && c.estado !== 'cancelada').length;
+  $('#menu').innerHTML = SEC.map(([id, t]) => `<button data-sec="${id}" ${id === seccion ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[id]}</svg>${t.replace(' y precios', '').replace(' y avisos', '')}${id === 'citas' && nuevas ? `<span class="n">${nuevas}</span>` : ''}</button>`).join('');
+}
+function pintar() { const y = scrollY, abiertos = $$('details.serv[open]').map(d => $$('details.serv').indexOf(d)); menu(); $('#vista').innerHTML = (V[seccion] || V.citas)(); abiertos.forEach(i => { const d = $$('details.serv')[i]; if (d) d.open = true; }); scrollTo(0, y); }
+const sucio = () => $('#guardar').classList.toggle('ver', JSON.stringify(D) !== guardado);
+let tAviso; const avisar = (t, mal) => { const a = $('#aviso-ok'); a.textContent = t; a.classList.toggle('mal', !!mal); a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2600); };
+
+$('#menu').addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; seccion = b.dataset.sec; history.replaceState(null, '', '#' + seccion); scrollTo(0, 0); pintar(); });
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.p) { let v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value; poner(el.dataset.p, v); if (el.type === 'checkbox') pintar(); sucio(); }
+  else if (el.dataset.dia !== undefined) { D.horario[el.dataset.dia] = el.checked ? ['09:30', '20:00'] : []; pintar(); sucio(); }
+  else if (el.dataset.hora) { const [d, k] = el.dataset.hora.split('.'); D.horario[d][+k] = el.value; sucio(); }
+});
+// fotos: se reducen en el propio móvil antes de guardarlas
+function leerFoto(file, max = 1000) {
+  return new Promise((ok, mal) => { const r = new FileReader(); r.onerror = mal; r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/webp', .82)); }; im.onerror = mal; im.src = r.result; }; r.readAsDataURL(file); });
+}
+document.addEventListener('change', async e => {
+  const el = e.target; if (!el.files || !el.files[0]) return;
+  try {
+    const url = await leerFoto(el.files[0]);
+    if (el.dataset.foto) poner(el.dataset.foto, url);
+    else if (el.dataset.nueva === 'trabajos') D.trabajos.unshift({ foto: url, nombre: 'Trabajo nuevo', servicio: '' });
+    pintar(); sucio();
+  } catch (x) { avisar('No se pudo leer esa foto', true); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'fam') { famSel = b.dataset.f; pintar(); return; }
+  if (a === 'nueva-cita') return nuevaCita();
+  if (a === 'cerrar-capa') { $('#capa').hidden = true; return; }
+  if (a === 'cancelar' || a === 'recuperar') { const l = leerCitas(), c = l.find(x => x.id === b.dataset.id); if (c) { c.estado = a === 'cancelar' ? 'cancelada' : 'confirmada'; guardarCitas(l); avisar(a === 'cancelar' ? 'Cita cancelada: la hora vuelve a estar libre' : 'Cita recuperada'); pintar(); } return; }
+  if (a === 'cerrar-dia') { const v = $('#nuevo-cerrado').value; if (!v) return; D.cerrados = [...new Set([...(D.cerrados || []), v])]; pintar(); sucio(); return; }
+  if (a === 'abrir-dia') { D.cerrados = (D.cerrados || []).filter(f => f !== b.dataset.f); pintar(); sucio(); return; }
+  if (a === 'anadir-servicio') { const id = 'nuevo-' + Date.now().toString(36); D.servicios.push({ id, fam: famSel, nombre: 'Servicio nuevo', precio: 'desde 0 €', min: 30, dur: '30 minutos', foto: '', texto: '', con: null, visible: true }); pintar(); const ds = $$('details.serv'); ds[ds.length - 1].open = true; ds[ds.length - 1].scrollIntoView({ block: 'center' }); sucio(); return; }
+  const l = b.dataset.l; if (!l) return; const lista = leer(l), i = +b.dataset.i;
+  if (a === 'anadir') { const nuevo = { 'portada.espejo': { foto: '', nombre: 'Nuevo', precio: '' }, equipo: { id: 'p' + Date.now().toString(36), nombre: 'Nombre', que: '' }, productos: { foto: '', marca: '', nombre: 'Producto nuevo', precio: '', para: '' }, opiniones: { texto: '' } }[l]; lista.push(nuevo); }
+  else if (a === 'subir' && i > 0) [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]];
+  else if (a === 'bajar' && i < lista.length - 1) [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]];
+  else if (a === 'borrar') { if (b.dataset.seguro !== '1') { b.dataset.seguro = '1'; const antes = b.innerHTML; b.innerHTML = b.classList.contains('icono') ? '¿?' : '¿Seguro? Pulsa otra vez'; setTimeout(() => { if (b.isConnected) { b.dataset.seguro = ''; b.innerHTML = antes; } }, 2600); return; } lista.splice(i, 1); }
+  pintar(); sucio();
+});
+$('#capa').addEventListener('click', e => { if (e.target.id === 'capa') $('#capa').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#capa').hidden = true; });
+// guardar solo lo que cambia respecto a lo de fábrica
+$('#btn-guardar').addEventListener('click', () => {
+  const cambios = {}; Object.keys(D).forEach(k => { if (JSON.stringify(D[k]) !== JSON.stringify(BASE[k])) cambios[k] = D[k]; });
+  try { if (Object.keys(cambios).length) localStorage.setItem('kalma-datos', JSON.stringify(cambios)); else localStorage.removeItem('kalma-datos'); guardado = JSON.stringify(D); sucio(); avisar('Guardado. Ya se ve en la web.'); }
+  catch (x) { avisar('No cabe: en la demostración hay poco espacio para fotos. Prueba con menos.', true); }
+});
+$('#descartar').addEventListener('click', () => { D = JSON.parse(guardado); pintar(); sucio(); });
+addEventListener('beforeunload', e => { if (JSON.stringify(D) !== guardado) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('storage', e => { if (e.key === 'kalma-citas' && seccion === 'citas') pintar(); else if (e.key === 'kalma-citas') menu(); });
+pintar();
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <title>Peluquería en Elche · Kalma Beauty Concept</title>
 <meta name="description" content="Color, balayage, extensiones, alisados, uñas y masajes en C/ Martín de Torres 4, Elche. Pide cita online en un minuto, sin llamar.">
 <link rel="canonical" href="https://kalmabeautyconcept.com/">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F3F0EE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kalma Beauty Concept · Peluquería en Elche">
 <meta property="og:description" content="Color, extensiones y cuidado en Elche, sin prisas. Pide tu cita online.">
@@ -17,6 +17,7 @@
 <link rel="icon" href="web/marca/kalma-icono-512.png">
 <link rel="apple-touch-icon" href="web/marca/kalma-icono-512.png">
 <link rel="preload" href="web/letra/GildaDisplay-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="web/fotos/balayage-rubio-ondas.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://kalmabeautyconcept.com/#web","url":"https://kalmabeautyconcept.com/","name":"Kalma Beauty Concept","inLanguage":"es"},
@@ -24,194 +25,311 @@
 {"@type":"HairSalon","@id":"https://kalmabeautyconcept.com/#salon","name":"Kalma Beauty Concept","url":"https://kalmabeautyconcept.com/","telephone":"+34614581077","email":"kalmabeautyconcept@gmail.com","image":"https://clientes.innovarteweb.com/kalma-beauty-concept/og.jpg","priceRange":"€€",
 "address":{"@type":"PostalAddress","streetAddress":"Calle Martín de Torres, 4","postalCode":"03202","addressLocality":"Elche","addressRegion":"Alicante","addressCountry":"ES"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:30","closes":"14:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"151"},
 "sameAs":["https://www.instagram.com/kalmabeautyconcept/"]}
 ]}
 </script>
 <style>
 @font-face{font-family:Gilda;src:url(web/letra/GildaDisplay-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Nunito;src:url(web/letra/NunitoSans-var.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-:root{--negro:#010001;--luna:#C6CFCD;--arena:#B5A794;--piedra:#D6C7BD;--niebla:#F3F0EE;--blanco:#fff;--gris:#59534F;--raya:#E6E0DB;--cab:68px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--negro:#010001;--tinta:#1b1819;--luna:#C6CFCD;--arena:#B5A794;--piedra:#D6C7BD;--niebla:#F3F0EE;--blanco:#fff;--gris:#5c5652;--gris-n:#a9a19b;--raya:#E2DBD5;--raya-n:rgba(255,255,255,.14);--cab:72px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;background:var(--blanco);color:var(--negro);font:400 17px/1.6 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+html:not(.lenis){scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--niebla);color:var(--negro);font:400 17px/1.6 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;margin:0;overflow-wrap:break-word;min-width:0}
-h1{font-size:clamp(48px,7.4vw,96px);line-height:.98;letter-spacing:-.01em}
-h2{font-size:clamp(36px,4.6vw,60px);line-height:1.04}
-h3{font-size:25px;line-height:1.15}
+h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.012em}
+h3{font-size:26px;line-height:1.15}
 p{margin:0 0 14px}
-.envoltura{max-width:1180px;margin:0 auto;padding:0 24px}
+.envoltura{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .suave{color:var(--gris)}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--negro);outline-offset:3px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ceja{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-bottom:22px}
+.ceja:before{content:"";width:28px;height:1px;background:currentColor}
+.oscuro .ceja{color:var(--gris-n)}
+.pal{display:inline-block;white-space:nowrap}
+.letra{display:inline-block}
+.recorte{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 
 /* botones */
-.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--negro);color:#fff;border:0;border-radius:2px;font-weight:800;font-size:16px;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:transform .14s var(--ease),background-color .2s}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;background:var(--negro);color:#fff;border:0;border-radius:999px;font-weight:800;font-size:15.5px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:transform .16s var(--ease)}
+.boton:before{content:"";position:absolute;inset:0;background:var(--luna);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.boton .fl{display:inline-block;transition:transform .35s var(--ease)}
 .boton:active{transform:scale(.97)}
 .boton.claro{background:#fff;color:var(--negro)}
-.enlace{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-decoration-color:var(--arena);text-decoration-thickness:2px;text-underline-offset:6px;white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.boton:hover{background:#2b2829}.boton.claro:hover{background:var(--niebla)}.enlace:hover{text-decoration-color:var(--negro)}}
-
-/* cabecera */
-.cabecera{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--raya)}
-.cabecera .envoltura{height:var(--cab);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.marca img{height:42px;width:auto}
-.menu{display:flex;gap:28px;font-weight:600;font-size:15.5px}
-.menu a{text-decoration:none;padding:8px 0}
-@media (hover:hover) and (pointer:fine){.menu a:hover{text-decoration:underline;text-decoration-color:var(--arena);text-underline-offset:6px}}
-.cabecera .boton{min-height:44px;padding:0 18px;font-size:15px}
-@media (max-width:900px){.menu{display:none}.marca img{height:36px}}
-
-/* hero */
-.hero{min-height:calc(100svh - var(--cab));display:flex;align-items:center;padding:28px 0}
-.hero .envoltura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;width:100%}
-.hero p.frase{font-size:20px;color:var(--gris);max-width:30ch;margin:22px 0 30px}
-.hero .acciones{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.nota-google{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:15px;color:var(--gris)}
-.nota-google b{font-family:Gilda;font-weight:400;font-size:30px;color:var(--negro);line-height:1}
-.espejo{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.04;container-type:inline-size;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:none}
-.espejo .luna{position:absolute;left:5%;top:0;width:90%;aspect-ratio:1;border-radius:50%;background:var(--luna);overflow:hidden}
-.espejo .sombra{position:absolute;inset:0;border-radius:50%;background:var(--piedra);transform:translateX(-102%)}
-.espejo .marco{position:absolute;left:21%;top:9%;width:58%;aspect-ratio:3/4;background:var(--niebla);box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
-.espejo .marco{transition:transform .5s var(--ease)}.espejo .marco.arrastrando{transition:none}
-.espejo .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);-webkit-user-drag:none;pointer-events:none}
-.espejo .marco img.ver{opacity:1}
-.espejo .pie{position:absolute;left:21%;width:58%;top:calc(86.7cqw + 30px);bottom:auto;height:auto;padding:0;max-width:none;margin:0;background:none;border:0;font-size:14px;color:var(--gris);line-height:1.3;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
-.espejo .pie b{display:inline;font-family:Gilda;font-weight:400;font-size:22px;color:var(--negro)}
-.espejo .rayas{position:absolute;left:21%;width:58%;top:calc(86.7cqw + 4px);display:flex;gap:6px}
-.espejo .rayas button{flex:1;height:22px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
-.espejo .rayas i{display:block;position:relative;width:100%;height:2px;background:rgba(1,0,1,.14);overflow:hidden}
-.espejo .rayas i:after{content:"";position:absolute;inset:0;background:var(--negro);transform:scaleX(0);transform-origin:left}
-.espejo .rayas .hecha i:after{transform:none}
-.espejo .rayas .ahora i:after{animation:raya 5s linear forwards}
-.espejo.quieto .rayas .ahora i:after,.espejo.reducido .rayas .ahora i:after{animation:none;transform:none}
-.espejo:hover .rayas .ahora i:after,.espejo:focus-within .rayas .ahora i:after{animation-play-state:paused}
-@keyframes raya{to{transform:none}}
-@media (hover:hover) and (pointer:fine){.espejo .rayas button:hover i{background:rgba(1,0,1,.3)}}
-
-@media (max-width:900px){
-  .hero{min-height:calc(100svh - var(--cab));padding:16px 0 12px}
-  .hero h1{font-size:clamp(38px,11vw,46px)}
-  .hero .acciones{gap:18px}
-  .hero .envoltura{grid-template-columns:1fr;gap:14px}
-  .hero p.frase{margin:10px 0 16px;font-size:17px}
-  .espejo{width:min(100%,430px,calc((100svh - var(--cab) - 330px) / 1.04));min-width:240px}
-  .nota-google{margin-top:14px}
-  .nota-google b{font-size:26px}
+.boton.borde{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.enlace{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:none;white-space:nowrap;background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .boton:hover:before{transform:none}.boton:hover{color:var(--negro)}.boton:hover .fl{transform:translateX(4px)}
+  .enlace:hover{background-size:0 1px;background-position:100% 100%}
 }
 
-/* secciones */
-section{scroll-margin-top:calc(var(--cab) + 8px)}
-.bloque{padding:112px 0}
-.bloque.niebla{background:var(--niebla)}
-.cabeza{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
-.cabeza p{max-width:44ch;color:var(--gris);margin:0}
-@media (max-width:700px){.bloque{padding:68px 0}.cabeza{display:block;margin-bottom:28px}.cabeza p{margin-top:12px}}
+/* aviso y cabecera */
+.aviso{background:var(--negro);color:#fff;font-size:13.5px;line-height:1.35;text-align:center;padding:9px 48px;position:relative}
+.aviso a{color:#fff;font-weight:700;text-underline-offset:4px}
+.aviso button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#fff;font-size:20px;line-height:1}
+.cabecera{position:sticky;top:0;z-index:30;transition:background-color .35s,box-shadow .35s,transform .45s var(--ease)}
+.cabecera.solida{background:rgba(243,240,238,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--raya)}
+.cabecera.escondida{transform:translateY(-100%)}
+.cabecera .envoltura{height:var(--cab);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.marca img{height:44px;width:auto}
+.menu{display:flex;gap:30px;font-weight:700;font-size:15px}
+.menu a{text-decoration:none;padding:8px 0}
+.cabecera .boton{min-height:44px;padding:0 20px;font-size:14.5px}
+@media (max-width:900px){.menu{display:none}.marca img{height:38px}:root{--cab:64px}}
+
+/* portada */
+.portada{position:relative;min-height:calc(100svh - var(--cab) - var(--av,0px));display:flex;align-items:center;padding:24px 0 40px;overflow:clip}
+.portada>.envoltura{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;width:100%}
+.portada h1{font-size:clamp(60px,8.2vw,132px);line-height:.92;letter-spacing:-.02em}
+.portada .frase{font-size:clamp(18px,1.5vw,21px);color:var(--gris);max-width:28ch;margin:28px 0 34px}
+.portada .acciones{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.nota-google{display:inline-flex;align-items:center;gap:14px;margin-top:40px;font-size:14.5px;color:var(--gris);text-decoration:none;line-height:1.3}
+.nota-google b{font-family:Gilda;font-weight:400;font-size:34px;color:var(--negro);line-height:1}
+.estrellas{display:flex;gap:2px;margin-bottom:3px}
+.estrellas svg{width:13px;height:13px}
+.escena{position:relative;justify-self:center;width:min(100%,540px);aspect-ratio:1;margin-bottom:64px;container-type:inline-size;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.espejo{position:absolute;inset:0;border-radius:50%;background:var(--luna);box-shadow:0 50px 90px -40px rgba(60,45,35,.55),inset 0 0 0 1px rgba(255,255,255,.5);outline:none}
+.cristal{position:absolute;inset:3.4%;border-radius:50%;overflow:hidden;background:var(--piedra);transform:translateZ(0)}
+.cristal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-user-drag:none;pointer-events:none;opacity:0}
+.cristal img.ver{opacity:1;z-index:1}
+.cristal img.entra{opacity:1;z-index:2;animation:entra 1.1s var(--ease) both}
+@keyframes entra{from{clip-path:circle(0% at var(--ox,100%) 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.cristal:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(120% 90% at 28% 18%,rgba(255,255,255,.28),rgba(255,255,255,0) 42%);z-index:3;pointer-events:none}
+.cristal .tira{position:absolute;inset:0;transition:transform .5s var(--ease)}
+.cristal .tira.arrastrando{transition:none}
+#luna3d{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none;z-index:1}
+.espejo{z-index:2}
+.controles{position:absolute;left:12%;right:12%;top:calc(100% + 16px);display:grid;gap:8px}
+.rayas{display:flex;gap:6px}
+.rayas button{flex:1;height:22px;padding:0;border:0;background:none;display:flex;align-items:center}
+.rayas i{display:block;position:relative;width:100%;height:2px;background:rgba(1,0,1,.14);overflow:hidden}
+.rayas i:after{content:"";position:absolute;inset:0;background:var(--negro);transform:scaleX(0);transform-origin:left}
+.rayas .hecha i:after{transform:none}
+.rayas .ahora i:after{animation:raya 5.5s linear forwards}
+.escena.quieto .rayas .ahora i:after,.escena.reducido .rayas .ahora i:after{animation:none;transform:none}
+.escena:hover .rayas .ahora i:after,.escena:focus-within .rayas .ahora i:after,.escena.cerrada .rayas .ahora i:after{animation-play-state:paused}
+@keyframes raya{to{transform:none}}
+.pie-espejo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:14px;color:var(--gris);white-space:nowrap}
+.pie-espejo b{font-family:Gilda;font-weight:400;font-size:23px;color:var(--negro)}
+.bajar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);text-decoration:none}
+.bajar i{width:1px;height:38px;background:linear-gradient(var(--gris) 50%,transparent 0) 0 0/1px 200%;animation:bajar 1.8s var(--ease) infinite}
+@keyframes bajar{from{background-position:0 100%}to{background-position:0 -100%}}
+@media (max-width:900px){
+  .portada{padding:14px 0 10px;align-items:flex-start}
+  .portada>.envoltura{grid-template-columns:1fr;gap:0}
+  .portada h1{font-size:clamp(42px,12.4vw,56px)}
+  .portada .frase{margin:12px 0 18px;font-size:16.5px}
+  .portada .acciones{gap:20px}
+  .nota-google{margin-top:16px}.nota-google b{font-size:28px}
+  .escena{width:min(100%,400px,calc((100svh - var(--cab) - var(--av,0px) - 352px) / 1.32));min-width:210px;margin:calc(min(100%,400px,calc((100svh - var(--cab) - var(--av,0px) - 352px) / 1.32)) * .13 + 6px) auto 58px}
+  .bajar{display:none}
+}
+@media (max-width:900px) and (max-height:720px){
+  .portada h1{font-size:40px}
+  .portada .frase{margin:8px 0 12px;font-size:15.5px;line-height:1.5}
+  .nota-google{margin-top:10px}
+  .escena{width:min(100%,400px,calc((100svh - var(--cab) - var(--av,0px) - 312px) / 1.32));min-width:190px;margin:calc(min(100%,400px,calc((100svh - var(--cab) - var(--av,0px) - 312px) / 1.32)) * .1 + 2px) auto 50px}
+  .controles{top:calc(100% + 10px)}
+}
+
+/* tira de servicios */
+.tiras{padding:clamp(56px,8vw,110px) 0 clamp(40px,6vw,80px);overflow:clip}
+.tira-linea{display:flex;gap:.45em;white-space:nowrap;font-family:Gilda;font-size:clamp(54px,9.5vw,150px);line-height:1.05;width:max-content;will-change:transform}
+.tira-linea span{display:inline-flex;align-items:center;gap:.45em}
+.tira-linea .hueca{color:transparent;-webkit-text-stroke:1px var(--negro)}
+.tira-linea svg{width:.42em;height:.42em;flex:none}
+
+/* quién */
+.quien{padding:clamp(40px,6vw,90px) 0 clamp(90px,12vw,170px)}
+.quien .envoltura{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.retrato{position:relative;max-width:470px}
+.retrato .disco{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--luna);right:-16%;top:-10%}
+.retrato figure{position:relative;margin:0;aspect-ratio:2/3;overflow:hidden;border-radius:240px 240px 4px 4px}
+.retrato img{width:100%;height:118%;object-fit:cover;object-position:50% 20%}
+.retrato figcaption{position:absolute;left:-14px;bottom:28px;background:var(--negro);color:#fff;padding:12px 18px;font-size:14px;line-height:1.35}
+.retrato figcaption b{display:block;font-family:Gilda;font-weight:400;font-size:20px}
+.encendido{font-family:Gilda;font-size:clamp(25px,2.6vw,38px);line-height:1.28;margin:28px 0 0;color:var(--negro)}
+.equipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;padding-top:26px;border-top:1px solid var(--raya)}
+.equipo .ini{width:46px;height:46px;border-radius:50%;background:var(--piedra);display:grid;place-items:center;font-family:Gilda;font-size:21px;margin-bottom:12px}
+.equipo b{display:block;font-family:Gilda;font-weight:400;font-size:23px;line-height:1.1}
+.equipo span{font-size:14.5px;color:var(--gris);line-height:1.4;display:block;margin-top:4px}
+@media (max-width:860px){.quien .envoltura{grid-template-columns:1fr}.retrato{max-width:340px;margin:0 auto 0 0}.equipo{grid-template-columns:1fr;gap:14px}.equipo>div{display:grid;grid-template-columns:46px 1fr;gap:0 14px;align-items:center}.equipo .ini{margin:0;grid-row:span 2}.equipo span{margin:0}}
+
+/* láminas oscuras que suben */
+.lamina{position:relative;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:calc(-1 * clamp(26px,4vw,56px));clip-path:inset(0 var(--recorte,0%) 0 var(--recorte,0%) round clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0)}
+.oscuro{background:var(--negro);color:#fff}
+.oscuro .suave{color:var(--gris-n)}
 
 /* servicios */
-.familias{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
-.familias button{border:1px solid var(--raya);background:#fff;border-radius:2px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;transition:background-color .15s,border-color .15s}
-.familias button[aria-pressed="true"]{background:var(--negro);border-color:var(--negro);color:#fff}
-.servicios{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start}
-.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--raya)}
-.lista li{border-bottom:1px solid var(--raya)}
-.lista a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 4px;text-decoration:none;transition:background-color .15s}
-.lista .nom{font-weight:700;font-size:17.5px}
-.lista .pre{font-family:Gilda;font-size:22px;white-space:nowrap;align-self:center;grid-row:span 2}
-.lista .dur{font-size:14.5px;color:var(--gris)}
-@media (hover:hover) and (pointer:fine){.lista a:hover{background:var(--niebla)}}
-.foto-familia{position:sticky;top:calc(var(--cab) + 30px)}
-.foto-familia .circulo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--luna);left:-12%;top:-8%}
-.foto-familia figure{position:relative;margin:0 0 0 14%;aspect-ratio:3/4;background:var(--niebla)}
-.foto-familia img{width:100%;height:100%;object-fit:contain}
-.foto-familia figcaption{position:relative;margin:12px 0 0 14%;font-size:14.5px;color:var(--gris)}
-@media (max-width:860px){.servicios{grid-template-columns:1fr}.foto-familia{display:none}}
+.servicios{padding:clamp(80px,10vw,150px) 0 clamp(90px,11vw,160px)}
+.serv-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.serv-cab p{margin:0;max-width:40ch}
+.familias{list-style:none;margin:0;padding:0;border-top:1px solid var(--raya-n)}
+.familia{border-bottom:1px solid var(--raya-n)}
+.familia>button{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:18px;align-items:center;background:none;border:0;color:#fff;text-align:left;padding:26px 0;transition:padding .45s var(--ease)}
+.familia .num{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--gris-n)}
+.familia .fn{font-family:Gilda;font-size:clamp(28px,3.6vw,52px);line-height:1.05}
+.familia .desde{font-size:15px;color:var(--gris-n);white-space:nowrap;text-align:right}
+.familia .desde b{display:block;font-family:Gilda;font-weight:400;font-size:24px;color:#fff}
+.mas{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--raya-n);display:grid;place-items:center;transition:transform .45s var(--ease),background-color .3s}
+.mas:before,.mas:after{content:"";grid-area:1/1;width:14px;height:1.5px;background:currentColor}
+.mas:after{transform:rotate(90deg);transition:transform .45s var(--ease)}
+.familia.abierta .mas{background:#fff;color:var(--negro)}
+.familia.abierta .mas:after{transform:rotate(0)}
+.cajon{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.familia.abierta .cajon{grid-template-rows:1fr}
+.cajon>div{overflow:hidden}
+.cajon .dentro{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;padding:0 0 34px 82px}
+.lista{list-style:none;margin:0;padding:0}
+.lista a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:15px 0;border-top:1px solid var(--raya-n);text-decoration:none}
+.lista .nom{font-weight:700;font-size:17px}
+.lista .pre{font-family:Gilda;font-size:22px;white-space:nowrap;grid-row:span 2;align-self:center}
+.lista .dur{font-size:14px;color:var(--gris-n)}
+.cajon figure{margin:0;align-self:start;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#222;box-shadow:0 0 0 8px rgba(198,207,205,.18)}
+.cajon figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cajon .sin-foto{display:grid;place-items:center;background:#161415}
+.cajon .sin-foto img{width:46%;height:auto;opacity:.9}
+.cursor-foto{position:fixed;left:0;top:0;width:230px;aspect-ratio:3/4;border-radius:130px 130px 4px 4px;overflow:hidden;pointer-events:none;z-index:25;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .3s,transform .45s var(--ease)}
+.cursor-foto.ver{opacity:1}
+.cursor-foto img{width:100%;height:100%;object-fit:cover}
+@media (hover:hover) and (pointer:fine){.familia>button:hover{padding-left:14px}.lista a:hover .nom{text-decoration:underline;text-underline-offset:5px}}
+@media (max-width:860px){.serv-cab{grid-template-columns:1fr;gap:18px}.familia>button{grid-template-columns:minmax(0,1fr) auto 40px;gap:12px;padding:22px 0}.familia .num{display:none}.familia .desde b{font-size:20px}.mas{width:40px;height:40px}.cajon .dentro{grid-template-columns:1fr;padding:0 0 26px;gap:20px}.cajon figure{width:150px;order:-1}}
 
 /* trabajos */
-.trabajos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.trabajos figure{margin:0}
-.trabajos .f{aspect-ratio:3/4;background:#fff}
-.trabajos img{width:100%;height:100%;object-fit:contain}
-.trabajos figcaption{font-size:14.5px;color:var(--gris);margin-top:8px}
-.trabajos figure:nth-child(4n+2){margin-top:48px}
-.trabajos figure:nth-child(4n+4){margin-top:24px}
-@media (max-width:860px){.trabajos{grid-template-columns:repeat(2,minmax(0,1fr))}.trabajos figure:nth-child(n){margin-top:0}.trabajos figure:nth-child(2n){margin-top:30px}}
+.trabajos{position:relative;background:var(--negro);color:#fff;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.con-pin .trabajos{overflow:hidden;scroll-snap-type:none}
+.pista{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding:clamp(40px,6vh,80px) clamp(20px,4vw,48px) clamp(70px,9vh,110px);width:max-content;min-height:100svh;will-change:transform}
+.pista .intro{width:min(80vw,540px);flex:none;scroll-snap-align:start}
+.pista .intro p{margin-top:20px;max-width:32ch}
+.obra{flex:none;margin:0;width:clamp(230px,24vw,360px);scroll-snap-align:center}
+.obra:nth-child(3n){width:clamp(210px,20vw,300px);align-self:flex-start;margin-top:4vh}
+.obra:nth-child(3n+1){align-self:flex-end}
+.obra .f{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:#1a1718}
+.obra img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
+.obra figcaption{display:flex;justify-content:space-between;gap:14px;margin-top:12px;font-size:14.5px;color:var(--gris-n)}
+.obra figcaption a{color:#fff;text-decoration:none;white-space:nowrap;font-weight:700}
+.pista .fin{flex:none;width:min(70vw,340px);display:grid;gap:18px;align-content:center;scroll-snap-align:end}
+.contador{position:absolute;left:clamp(20px,4vw,48px);bottom:28px;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gris-n);display:flex;align-items:center;gap:14px}
+.contador i{display:block;width:120px;height:1px;background:var(--raya-n);position:relative;overflow:hidden}
+.contador i:after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--p,0))}
+@media (hover:hover) and (pointer:fine){.obra:hover img{transform:scale(1)}}
 
-/* Eli */
-.eli{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:64px;align-items:center}
-.eli .retrato{position:relative}
-.eli .retrato .circulo{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--piedra);right:-10%;bottom:-6%}
-.eli .retrato figure{position:relative;margin:0;aspect-ratio:2/3;background:var(--niebla);max-width:420px}
-.eli .retrato img{width:100%;height:100%;object-fit:contain}
-.equipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;border-top:1px solid var(--raya);padding-top:22px}
-.equipo b{display:block;font-family:Gilda;font-weight:400;font-size:22px}
-.equipo span{font-size:15px;color:var(--gris)}
-@media (max-width:860px){.eli{grid-template-columns:1fr;gap:40px}.equipo{grid-template-columns:1fr}}
+/* productos */
+.productos{padding:clamp(90px,11vw,160px) 0;background:var(--piedra);position:relative;overflow:clip}
+.productos .cab-prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:40px;align-items:end}
+.productos .cab-prod p{margin:0;max-width:40ch}
+.estante{position:relative;margin-top:clamp(50px,6vw,80px)}
+.botes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,30px);align-items:end;position:relative;z-index:1}
+.bote{text-align:left;text-decoration:none;display:block}
+.bote .foto{height:clamp(200px,22vw,300px);display:flex;align-items:flex-end;justify-content:center;transition:transform .6s var(--ease)}
+.bote img{max-height:100%;width:auto;filter:drop-shadow(0 18px 14px rgba(60,40,25,.28));transform-origin:50% 100%}
+.bote .t{padding-top:26px}
+.bote small{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--gris)}
+.bote b{display:block;font-family:Gilda;font-weight:400;font-size:clamp(19px,1.6vw,23px);line-height:1.15;margin:4px 0 6px}
+.bote .pr{font-weight:800}
+.bote p{font-size:14px;color:var(--gris);line-height:1.45;margin:6px 0 0}
+.balda{position:absolute;left:-4%;right:-4%;height:16px;background:linear-gradient(#efe7e1,#d9cec5);box-shadow:0 18px 30px -12px rgba(60,40,25,.4);border-radius:2px}
+.pie-prod{display:flex;flex-wrap:wrap;gap:20px 30px;align-items:center;justify-content:space-between;margin-top:56px;padding-top:26px;border-top:1px solid rgba(1,0,1,.14)}
+.pie-prod p{margin:0;font-family:Gilda;font-size:clamp(21px,2vw,27px)}
+@media (hover:hover) and (pointer:fine){.bote:hover .foto{transform:translateY(-12px) rotate(-2deg)}}
+@media (max-width:860px){.productos .cab-prod{grid-template-columns:1fr;gap:16px}.botes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,4vw,48px);gap:22px;margin:0 calc(-1 * clamp(20px,4vw,48px));padding:0 clamp(20px,4vw,48px) 6px;scrollbar-width:none}.botes::-webkit-scrollbar{display:none}.bote{flex:0 0 46%;scroll-snap-align:start}.balda{display:none}.bote .foto{height:230px;border-bottom:14px solid #e6ddd6;box-shadow:0 14px 20px -14px rgba(60,40,25,.4)}}
 
 /* opiniones */
-.opiniones{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:60px;align-items:start}
-.cifra{font-family:Gilda;font-size:clamp(96px,12vw,150px);line-height:.85}
-.citas{display:grid;gap:26px}
-.citas blockquote{margin:0;padding:0 0 24px;border-bottom:1px solid var(--raya);font-family:Gilda;font-size:clamp(24px,2.6vw,32px);line-height:1.25}
-.citas cite{display:block;font:15px Nunito,sans-serif;color:var(--gris);font-style:normal;margin-top:10px}
-@media (max-width:860px){.opiniones{grid-template-columns:1fr;gap:30px}}
+.opiniones{padding:clamp(90px,11vw,160px) 0 clamp(60px,8vw,110px)}
+.opiniones .envoltura{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
+.nota-fija{position:sticky;top:calc(var(--cab) + 40px)}
+.cifra{font-family:Gilda;font-size:clamp(120px,15vw,220px);line-height:.8;letter-spacing:-.03em}
+.nota-fija .estrellas svg{width:20px;height:20px}
+.nota-fija .estrellas{margin:22px 0 10px}
+.citas{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.citas li{position:sticky;top:calc(var(--cab) + 40px + var(--i) * 22px);background:var(--fondo);padding:clamp(28px,4vw,52px);border-radius:6px;min-height:min(46svh,360px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;box-shadow:0 -1px 0 rgba(255,255,255,.4),0 30px 60px -40px rgba(40,30,20,.45)}
+.citas blockquote{margin:0;font-family:Gilda;font-size:clamp(28px,3.2vw,46px);line-height:1.15}
+.citas cite{font-style:normal;font-size:14.5px;color:var(--gris);display:flex;align-items:center;gap:10px}
+.citas cite img{width:26px;height:26px}
+@media (max-width:860px){.opiniones .envoltura{grid-template-columns:1fr}.nota-fija{position:static}.citas li{min-height:0}}
 
 /* vales */
-.vales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.vale{position:relative;aspect-ratio:21/10;background:var(--piedra);overflow:hidden;padding:clamp(20px,4vw,40px);box-shadow:0 30px 60px -32px rgba(40,30,20,.5)}
-.vale .luna-vale{position:absolute;width:62%;right:-14%;top:4%;opacity:.95}
-.vale img.logo-vale{width:32%;position:relative}
-.vale .t{position:relative;font-family:Gilda;font-size:clamp(30px,4vw,48px);line-height:1;margin-top:14%}
-.vale .s{position:relative;font-size:clamp(13px,1.4vw,16px);margin-top:8px}
-@media (max-width:860px){.vales{grid-template-columns:1fr;gap:34px}}
+.vales{padding:clamp(90px,11vw,160px) 0;background:var(--negro);color:#fff;position:relative;overflow:clip}
+.vales:before{content:"";position:absolute;inset:0;background:url(web/marca/kalma-patron-negro-luna.svg) 0 0/220px;opacity:.13}
+.vales .envoltura{position:relative}
+.vales .envoltura{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,90px);align-items:center}
+.vale-3d{perspective:1200px}
+.vale-3d img{width:100%;border-radius:6px;box-shadow:0 60px 90px -40px rgba(0,0,0,.9);transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-12deg)) rotate(-3deg);transition:transform .6s var(--ease)}
+.vales .panel{background:var(--negro);padding:clamp(26px,4vw,48px);box-shadow:0 0 0 1px var(--raya-n),0 40px 90px rgba(0,0,0,.6)}
+.promo{display:flex;align-items:center;gap:18px;margin:26px 0;font-family:Gilda;font-size:clamp(48px,5.4vw,78px);line-height:1}
+.promo s,.promo>span{white-space:nowrap}
+.promo s{color:var(--gris-n);text-decoration-thickness:2px;font-size:.6em}
+.promo .flecha{width:.6em;flex:none;color:var(--luna)}
+.promo small{white-space:normal;display:block;font:700 13px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--luna);margin-top:8px}
+@media (max-width:860px){.vales .envoltura{grid-template-columns:1fr}.promo{font-size:46px;gap:12px}}
+.vales .envoltura>*{min-width:0}
 
-/* dónde */
-.donde{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:56px}
-.horario{width:100%;border-collapse:collapse;margin:8px 0 26px;font-size:16.5px}
-.horario td{padding:11px 0;border-bottom:1px solid var(--raya)}
+/* visita */
+.visita{padding:clamp(90px,11vw,150px) 0}
+.visita .envoltura{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px)}
+.horario{width:100%;border-collapse:collapse;margin:30px 0;font-size:16.5px}
+.horario td{padding:13px 0;border-bottom:1px solid var(--raya)}
 .horario td:last-child{text-align:right;font-weight:700}
-.horario tr.hoy td{color:var(--negro);font-weight:800}
-.horario tr.hoy td:first-child:after{content:" (hoy)";font-weight:600;color:var(--gris)}
-.mapa{width:100%;height:100%;min-height:380px;border:0;background:var(--niebla);filter:grayscale(.35)}
-.contacto a{display:block;font-weight:700;padding:6px 0;text-decoration:none}
-@media (max-width:860px){.donde{grid-template-columns:1fr}.mapa{min-height:300px}}
+.horario tr.hoy td{font-weight:800}
+.horario tr.hoy td:first-child:after{content:"hoy";margin-left:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--negro);color:#fff;padding:3px 8px;border-radius:99px;vertical-align:2px}
+.abierto{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-top:6px}
+.abierto i{width:9px;height:9px;border-radius:50%;background:#3f8f5a;box-shadow:0 0 0 4px rgba(63,143,90,.18)}
+.abierto.no i{background:#b3483a;box-shadow:0 0 0 4px rgba(179,72,58,.16)}
+.contacto{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:28px}
+.mapa-caja{position:relative;border-radius:clamp(24px,4vw,48px);overflow:hidden;min-height:440px;background:var(--piedra)}
+.mapa-caja iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.95) brightness(1.03)}
+.mapa-caja .chincheta{position:absolute;left:20px;bottom:20px;right:20px;max-width:330px;background:var(--niebla);padding:18px 20px;border-radius:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);font-size:15px;line-height:1.45}
+.mapa-caja .chincheta b{font-family:Gilda;font-weight:400;font-size:21px;display:block}
+@media (max-width:860px){.visita .envoltura{grid-template-columns:1fr}.mapa-caja{min-height:360px}}
 
 /* final */
-.final{background:var(--negro);color:#fff;padding:110px 0;text-align:left;overflow:hidden;position:relative}
-.final .lunagrande{position:absolute;right:-8%;top:50%;width:min(52vw,620px);transform:translateY(-50%);opacity:.95}
+.final{position:relative;overflow:clip;background:var(--negro);color:#fff;padding:clamp(110px,14vw,200px) 0;text-align:center}
+.final .fondo{position:absolute;inset:-20% 0;background:url(web/marca/kalma-patron-negro-luna.svg) 0 0/260px;opacity:.16}
+.final:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(1,0,1,.92),rgba(1,0,1,0))}
+.final .envoltura{z-index:1}
 .final .envoltura{position:relative}
-.final p{color:#cfc9c5;max-width:38ch;font-size:19px}
-.pie{padding:44px 0 120px;font-size:14.5px;color:var(--gris)}
-.pie .envoltura{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-@media (max-width:700px){.final{padding:72px 0 320px}.final .lunagrande{top:auto;bottom:-60px;transform:none;width:300px;right:-40px}}
+.final h2{font-size:clamp(52px,8vw,120px)}
+.final p{color:var(--gris-n);max-width:42ch;margin:24px auto 36px;font-size:18px}
+.pie{background:var(--negro);color:var(--gris-n);padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:14.5px;border-top:1px solid var(--raya-n)}
+.pie .envoltura{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px}
+.pie img{height:46px;width:auto;margin-bottom:16px}
+.pie b{display:block;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.pie a{display:block;text-decoration:none;padding:3px 0}
+.pie .legal{grid-column:1/-1;border-top:1px solid var(--raya-n);padding-top:20px;margin-top:10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.pie .legal a{display:inline}
+@media (max-width:860px){.pie .envoltura{grid-template-columns:1fr 1fr}.pie .envoltura>div:first-child{grid-column:1/-1}}
 
 /* ficha de servicio */
-.ficha{padding:40px 0 100px}
-.miga{font-size:15px;color:var(--gris);margin-bottom:30px}
+.ficha{padding:30px 0 110px;min-height:80svh}
+.miga{font-size:14.5px;color:var(--gris);margin-bottom:34px}
 .miga a{color:var(--gris)}
-.ficha .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.ficha figure{position:relative;margin:0}
-.ficha figure .circulo{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:var(--luna);left:-8%;top:-6%}
-.ficha figure .f{position:relative;margin-left:12%;aspect-ratio:3/4;background:var(--niebla);display:grid;place-items:center}
-.ficha figure img{width:100%;height:100%;object-fit:contain}
-.ficha figure img.simb{width:46%;height:auto}
-.ficha .datos{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:26px 0 30px;font-size:16.5px}
+.ficha .rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.ficha .ojo{position:relative;aspect-ratio:1;border-radius:50%;background:var(--luna);max-width:520px}
+.ficha .ojo>div{position:absolute;inset:3.4%;border-radius:50%;overflow:hidden;background:var(--piedra);display:grid;place-items:center}
+.ficha .ojo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ficha .ojo img.simb{width:44%;height:auto}
+.ficha h1{font-size:clamp(44px,5.4vw,80px);line-height:1}
+.ficha .precio-grande{font-family:Gilda;font-size:clamp(36px,3.4vw,50px);line-height:1;margin-top:18px}
+.ficha .datos{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:28px 0 32px;font-size:16.5px;padding:22px 0;border-top:1px solid var(--raya);border-bottom:1px solid var(--raya)}
 .ficha .datos dt{color:var(--gris)}
 .ficha .datos dd{margin:0;font-weight:700}
-.ficha .precio-grande{font-family:Gilda;font-size:44px;line-height:1;margin-top:16px}
-.otros{margin-top:70px}
-.otros .lista{max-width:760px}
-@media (max-width:860px){.ficha .rejilla{grid-template-columns:1fr;gap:34px}.ficha figure{max-width:380px}}
+.otros{margin-top:90px}
+.otros .lista a{border-color:var(--raya)}
+.otros .lista .dur{color:var(--gris)}
+@media (max-width:860px){.ficha .rejilla{grid-template-columns:1fr}.ficha .ojo{max-width:300px}}
 
-/* reserva (nuestro sistema) */
-.capa{position:fixed;inset:0;z-index:60;background:rgba(1,0,1,.45);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s var(--ease)}
+/* reserva (el sistema de reservas de peluquerías) */
+.capa{position:fixed;inset:0;z-index:60;background:rgba(1,0,1,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s var(--ease)}
 .capa.abierta{opacity:1}
-.hoja{background:#fff;width:min(560px,100%);max-height:min(860px,94svh);display:flex;flex-direction:column;border-radius:4px;transform:translateY(14px) scale(.98);transition:transform .28s var(--ease)}
+.hoja{background:#fff;width:min(560px,100%);max-height:min(860px,94svh);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .35s var(--ease)}
 .capa.abierta .hoja{transform:none}
-.hoja header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--raya)}
+.hoja header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--raya)}
 .hoja header img{height:30px;width:auto}
 .hoja .cerrar,.hoja .atras{width:44px;height:44px;border:0;background:var(--niebla);border-radius:50%;display:grid;place-items:center}
 .pasos{display:flex;gap:6px;padding:14px 20px 0}
@@ -220,8 +338,8 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 .cuerpo{padding:18px 20px 24px;overflow:auto;overscroll-behavior:contain}
 .cuerpo h3{font-size:28px;margin-bottom:6px}
 .cuerpo .ayuda{font-size:15px;color:var(--gris);margin-bottom:16px}
-.demo{font-size:13.5px;background:var(--niebla);color:var(--gris);padding:10px 20px;border-top:1px solid var(--raya)}
-.opcion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;background:#fff;border:1px solid var(--raya);border-radius:2px;padding:14px 16px;margin-bottom:8px;transition:border-color .15s,transform .14s var(--ease)}
+.demo{font-size:13px;background:var(--niebla);color:var(--gris);padding:10px 20px;border-top:1px solid var(--raya)}
+.opcion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;background:#fff;border:1px solid var(--raya);border-radius:10px;padding:14px 16px;margin-bottom:8px;transition:border-color .15s,transform .14s var(--ease)}
 .opcion:active{transform:scale(.99)}
 .opcion b{font-weight:700}
 .opcion small{color:var(--gris);font-size:14px}
@@ -231,43 +349,41 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 .persona .ini{width:46px;height:46px;border-radius:50%;background:var(--luna);display:grid;place-items:center;font-family:Gilda;font-size:22px;flex:none}
 .persona.cualquiera .ini{background:var(--negro)}
 .persona.cualquiera .ini img{width:30px}
-.grupo-sel{font-size:13px;color:var(--gris);margin:18px 0 8px;font-weight:700}
+.grupo-sel{font-size:12.5px;color:var(--gris);margin:18px 0 8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .dias{display:grid;grid-auto-flow:column;grid-auto-columns:64px;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.dias button{scroll-snap-align:start;border:1px solid var(--raya);background:#fff;border-radius:2px;padding:10px 0;display:grid;gap:2px;text-align:center;min-height:72px}
+.dias button{scroll-snap-align:start;border:1px solid var(--raya);background:#fff;border-radius:10px;padding:10px 0;display:grid;gap:2px;text-align:center;min-height:72px}
 .dias button small{font-size:12.5px;color:var(--gris)}
 .dias button b{font-family:Gilda;font-weight:400;font-size:24px;line-height:1}
 .dias button[aria-pressed="true"]{background:var(--negro);color:#fff;border-color:var(--negro)}
 .dias button[aria-pressed="true"] small{color:#ddd}
 .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:10px}
-.horas button{min-height:46px;border:1px solid var(--raya);background:#fff;border-radius:2px;font-weight:700}
+.horas button{min-height:46px;border:1px solid var(--raya);background:#fff;border-radius:10px;font-weight:700}
 .horas button[aria-pressed="true"]{background:var(--negro);color:#fff;border-color:var(--negro)}
 .vacio{color:var(--gris);font-size:15px;padding:12px 0}
 .campo{display:grid;gap:6px;margin-bottom:14px}
 .campo label{font-weight:700;font-size:15px}
-.campo input{font-size:16px;min-height:50px;border:1px solid #cfc7c0;border-radius:2px;padding:0 14px;background:#fff}
+.campo input{font-size:16px;min-height:50px;border:1px solid #cfc7c0;border-radius:10px;padding:0 14px;background:#fff}
 .campo input:focus{outline:2px solid var(--negro);outline-offset:0;border-color:var(--negro)}
-.resumen{background:var(--niebla);padding:16px;margin:4px 0 18px;font-size:15.5px;line-height:1.5}
+.resumen{background:var(--niebla);padding:16px;margin:4px 0 18px;font-size:15.5px;line-height:1.5;border-radius:10px}
 .resumen b{font-weight:800}
 .pie-hoja{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--raya);display:flex;gap:12px}
 .pie-hoja .boton{flex:1}
 .pie-hoja .boton[disabled]{background:#bdb6b1;cursor:not-allowed;transform:none}
+.pie-hoja .boton[disabled]:before{display:none}
 .hecho-ok{text-align:center;padding:10px 0}
 .hecho-ok img{width:96px;margin:6px auto 18px}
 .hecho-ok .resumen{text-align:left}
 .error{color:#9b2c1f;font-size:14px;margin-top:-6px;margin-bottom:10px}
-@media (max-width:640px){
-  .capa{align-items:flex-end}
-  .hoja{border-radius:14px 14px 0 0;max-height:94svh;transform:translateY(40px)}
-}
+@media (max-width:640px){.capa{align-items:flex-end}.hoja{border-radius:18px 18px 0 0;max-height:94svh;transform:translateY(40px)}}
 
 /* asistente y WhatsApp */
-.flotantes{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:10px;transition:opacity .2s,transform .2s var(--ease)}
-.flotantes.oculto{opacity:0;pointer-events:none;transform:translateY(10px)}
-.flotantes button,.flotantes a{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
-.btn-chat{background:var(--negro)}
+.flotantes{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .35s var(--ease)}
+.flotantes.oculto{opacity:0;pointer-events:none;transform:translateY(14px)}
+.flotantes button,.flotantes a{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;box-shadow:0 14px 28px -10px rgba(0,0,0,.45)}
+.btn-chat{background:var(--negro);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 14px 28px -10px rgba(0,0,0,.45)!important}
 .btn-wa{background:#25D366}.flotantes .boton-barra{display:none}
-@media (max-width:700px){body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.flotantes{left:0;right:0;bottom:0;flex-direction:row;align-items:center;gap:10px;background:#fff;border-top:1px solid var(--raya);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.flotantes button,.flotantes a{width:48px;height:48px;flex:none;box-shadow:none}.flotantes .boton-barra{display:inline-flex;flex:1;width:auto;height:48px;min-height:48px;border-radius:2px}.chat{bottom:calc(84px + env(safe-area-inset-bottom))}.pie{padding-bottom:40px}}
-.chat{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:45;width:min(360px,calc(100% - 32px));background:#fff;border:1px solid var(--raya);border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:min(520px,70svh)}
+@media (max-width:700px){body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}.flotantes{left:0;right:0;bottom:0;flex-direction:row;align-items:center;gap:10px;background:rgba(243,240,238,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--raya);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.flotantes button,.flotantes a{width:48px;height:48px;flex:none;box-shadow:none}.flotantes .boton-barra{display:inline-flex;flex:1;width:auto;height:48px;min-height:48px;border-radius:999px}.chat{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.chat{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:45;width:min(370px,calc(100% - 32px));background:#fff;border:1px solid var(--raya);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:min(540px,70svh);overflow:hidden}
 .chat header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--raya)}
 .chat header .av{width:36px;height:36px;border-radius:50%;background:var(--negro);display:grid;place-items:center}
 .chat header .av img{width:24px}
@@ -275,144 +391,160 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 .chat header small{font-size:12.5px;color:var(--gris)}
 .chat header button{margin-left:auto;width:40px;height:40px;border:0;background:var(--niebla);border-radius:50%}
 .mensajes{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.mensajes .m{max-width:86%;padding:9px 12px;border-radius:12px;line-height:1.45}
-.mensajes .yo{align-self:flex-end;background:var(--negro);color:#fff;border-bottom-right-radius:3px}
-.mensajes .ella{align-self:flex-start;background:var(--niebla);border-bottom-left-radius:3px}
+.mensajes .m{max-width:86%;padding:9px 12px;border-radius:14px;line-height:1.45}
+.mensajes .yo{align-self:flex-end;background:var(--negro);color:#fff;border-bottom-right-radius:4px}
+.mensajes .ella{align-self:flex-start;background:var(--niebla);border-bottom-left-radius:4px}
 .sugerencias{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
-.sugerencias button{border:1px solid var(--raya);background:#fff;border-radius:2px;font-size:13.5px;padding:7px 10px}
+.sugerencias button{border:1px solid var(--raya);background:#fff;border-radius:99px;font-size:13.5px;padding:7px 12px}
 .chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--raya)}
-.chat input{flex:1;min-width:0;font-size:16px;border:1px solid #cfc7c0;border-radius:2px;padding:0 12px;min-height:44px}
-.chat form button{min-height:44px;padding:0 14px;border:0;background:var(--negro);color:#fff;border-radius:2px;font-weight:700}
+.chat input{flex:1;min-width:0;font-size:16px;border:1px solid #cfc7c0;border-radius:99px;padding:0 14px;min-height:44px}
+.chat form button{min-height:44px;padding:0 16px;border:0;background:var(--negro);color:#fff;border-radius:99px;font-weight:700}
 
-.vale-real{width:100%;height:auto;box-shadow:0 30px 60px -32px rgba(40,30,20,.5)}
-.final{background:var(--negro) url(web/marca/kalma-patron-negro-luna.svg) 0 0/240px}
-.final .envoltura .panel{background:var(--negro);padding:clamp(26px,4vw,52px);max-width:620px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.pie .logo-pie{display:block;height:40px;width:auto;margin-bottom:12px}
-
-/* aparecer (solo si el código ya funciona) */
-.js .aparece{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .aparece.visto{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .aparece{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="cabecera">
+<div class="aviso" id="aviso" hidden><a id="aviso-texto" href="#vales"></a><button id="aviso-cerrar" aria-label="Cerrar el aviso">×</button></div>
+<header class="cabecera" id="cabecera">
   <div class="envoltura">
-    <a class="marca" href="#" aria-label="Kalma Beauty Concept, inicio"><img src="web/marca/kalma-horizontal.svg" alt="kalma beauty concept" width="123" height="42"></a>
+    <a class="marca" href="#" aria-label="Kalma Beauty Concept, inicio"><img src="web/marca/kalma-horizontal.svg" alt="kalma beauty concept" width="129" height="44"></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#eli">Eli</a><a href="#vales">Vales regalo</a><a href="#donde">Horario</a>
+      <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#productos">Productos</a><a href="#vales">Vales regalo</a><a href="#visita">Horario</a>
     </nav>
     <a class="boton" href="#reservar">Pedir cita</a>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="hero">
+  <section class="portada" id="portada">
+    <div class="envoltura">
+      <div class="texto-portada">
+        <h1 id="titulo-portada" data-partir>Tu pelo,<br>en calma.</h1>
+        <p class="frase" id="frase-portada">Peluquería, color, extensiones, uñas y estética, en Elche.</p>
+        <div class="acciones"><a class="boton" href="#reservar">Pedir cita <span class="fl" aria-hidden="true">→</span></a><a class="enlace" href="#servicios">Ver precios</a></div>
+        <a class="nota-google" href="https://www.google.com/maps/search/?api=1&query=Kalma+Beauty+Concept+Elche" target="_blank" rel="noopener"><b id="nota">4,9</b><span><span class="estrellas" aria-hidden="true"></span><span id="resenas">151</span> reseñas en Google</span></a>
+      </div>
+      <div class="escena" id="escena">
+        <div class="espejo" id="espejo" role="region" aria-roledescription="carrusel" aria-label="Trabajos reales del salón. Desliza o usa las flechas para cambiar de foto." tabindex="0">
+          <div class="cristal"><div class="tira" id="tira"></div></div>
+        </div>
+        <canvas id="luna3d" aria-hidden="true"></canvas>
+        <div class="controles"><div class="rayas" id="rayas" role="group" aria-label="Elegir foto"></div><p class="pie-espejo" id="pie-espejo" aria-live="polite"></p></div>
+      </div>
+    </div>
+    <a class="bajar" href="#tiras" aria-label="Bajar">Bajar<i></i></a>
+  </section>
+
+  <section class="tiras" id="tiras" aria-label="Lo que hacemos">
+    <div class="tira-linea" data-tira="-1" id="tira-1"></div>
+    <div class="tira-linea" data-tira="1" id="tira-2"></div>
+  </section>
+
+  <section class="quien" id="eli">
+    <div class="envoltura">
+      <div class="retrato"><div class="disco" data-vel="-60"></div><figure><img id="foto-eli" src="web/fotos/eli.webp" alt="Eli, Elisabet Almagro, en el salón" width="800" height="1200" loading="lazy" data-vel="40"><figcaption><b>Eli</b>Más de 25 años de oficio</figcaption></figure></div>
+      <div>
+        <div class="ceja">Quién te atiende</div>
+        <h2 id="titulo-sobre" data-partir>Eli te escucha antes de tocarte el pelo</h2>
+        <p class="encendido" id="texto-sobre" data-encender></p>
+        <div class="equipo" id="equipo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios oscuro lamina" id="servicios" data-hoja>
+    <div class="envoltura">
+      <div class="serv-cab">
+        <div><div class="ceja">Servicios y precios</div><h2 data-partir>Lo que hacemos, y lo que cuesta</h2></div>
+        <p class="suave">Los precios del salón, a la vista. Abre un apartado, mira qué incluye cada servicio y pide cita con él.</p>
+      </div>
+      <ul class="familias" id="familias"></ul>
+    </div>
+  </section>
+
+  <section class="trabajos" id="trabajos" aria-label="Hechos aquí">
+    <div class="pista" id="pista">
+      <div class="intro"><div class="ceja" style="color:var(--gris-n)">Hechos aquí</div><h2 data-partir>Clientas reales, delante del mismo espejo</h2><p class="suave">Cada foto es de una clienta del salón, recién terminada. Toca una para ver el servicio y su precio.</p></div>
+    </div>
+    <div class="contador" aria-hidden="true"><span id="cont-n">01</span><i id="cont-barra"></i><span id="cont-t">12</span></div>
+  </section>
+
+  <section class="productos lamina" id="productos" data-hoja>
+    <div class="envoltura">
+      <div class="cab-prod">
+        <div><div class="ceja">Para casa</div><h2 data-partir>Lo que usamos en el salón, en tu baño</h2></div>
+        <p class="suave">Los mismos productos con los que te cuidamos aquí. Los tienes en el salón, o te los guardamos si nos escribes.</p>
+      </div>
+      <div class="estante"><div class="botes" id="botes"></div><div class="balda" id="balda"></div></div>
+      <div class="pie-prod"><p id="marcas">También trabajamos con K18, Eprés y Casmara.</p><a class="boton" id="wa-productos" href="https://wa.me/34614581077?text=Hola%2C%20quiero%20reservar%20un%20producto" target="_blank" rel="noopener">Pedir por WhatsApp <span class="fl" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones">
+    <div class="envoltura">
+      <div class="nota-fija">
+        <div class="ceja">Lo que dicen</div>
+        <div class="cifra" id="cifra">4,9</div>
+        <div class="estrellas" aria-hidden="true"></div>
+        <p class="suave"><span class="resenas">151</span> reseñas en Google</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Kalma+Beauty+Concept+Elche" target="_blank" rel="noopener">Leerlas en Google</a>
+      </div>
+      <ul class="citas" id="citas"></ul>
+    </div>
+  </section>
+
+  <section class="vales lamina" id="vales" data-hoja>
+    <div class="envoltura">
+      <div class="vale-3d" id="vale-3d"><img src="web/marca/piezas/vale-regalo.webp" alt="Vale regalo de Kalma: «Una cita en calma, para quien tú quieras»" width="1200" height="571" loading="lazy"></div>
+      <div class="panel">
+        <div class="ceja" style="color:var(--gris-n)">Vales regalo</div>
+        <h2 id="titulo-vales" data-partir>Regala una cita</h2>
+        <div class="promo" id="promo"><s>100 €</s><svg class="flecha" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10h36M28 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><span id="recibe">115</span> €<small>de regalo para gastar</small></span></div>
+        <p class="suave" id="texto-promo"></p>
+        <p class="suave" id="texto-vales"></p>
+        <a class="boton claro" id="wa-vales" href="https://wa.me/34614581077?text=Hola%2C%20quiero%20un%20vale%20regalo" target="_blank" rel="noopener" style="margin-top:10px">Pedir un vale <span class="fl" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
     <div class="envoltura">
       <div>
-        <h1>Tu pelo,<br>en calma.</h1>
-        <p class="frase">Peluquería, color, extensiones, uñas y estética, en Elche.</p>
-        <div class="acciones"><a class="boton" href="#reservar">Pedir cita</a><a class="enlace" href="#servicios">Ver precios</a></div>
-        <div class="nota-google"><b>4,9</b><span>151 reseñas<br>en Google</span></div>
+        <div class="ceja">Visítanos</div>
+        <h2 data-partir>Dónde y cuándo</h2>
+        <p class="suave" style="margin-top:22px;font-size:18px" id="direccion">Calle Martín de Torres, 4<br>03202 Elche</p>
+        <div class="abierto" id="abierto"><i></i><span></span></div>
+        <table class="horario" id="horario"><tbody></tbody></table>
+        <div class="contacto"><a class="enlace" id="tel" href="tel:+34614581077">614 58 10 77</a><a class="enlace" id="wa" href="https://wa.me/34614581077" target="_blank" rel="noopener">WhatsApp</a><a class="enlace" href="https://www.instagram.com/kalmabeautyconcept/" target="_blank" rel="noopener">Instagram</a></div>
+        <a class="boton" href="#reservar">Pedir cita <span class="fl" aria-hidden="true">→</span></a>
       </div>
-      <div class="espejo" id="espejo" role="region" aria-roledescription="carrusel" aria-label="Trabajos reales del salón. Desliza o usa las flechas para cambiar de foto." tabindex="0">
-        <div class="luna"><div class="sombra" id="sombra"></div></div>
-        <div class="marco" id="marco"></div>
-        <div class="rayas" id="rayas" role="group" aria-label="Elegir foto"></div>
-        <p class="pie" id="pie-espejo" aria-live="polite"></p>
+      <div class="mapa-caja">
+        <iframe title="Mapa: Calle Martín de Torres 4, Elche" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+Mart%C3%ADn+de+Torres+4,+03202+Elche&output=embed"></iframe>
+        <div class="chincheta"><b>Kalma Beauty Concept</b>Calle Martín de Torres, 4, Elche<br><a class="enlace" href="https://www.google.com/maps/dir/?api=1&destination=Calle+Mart%C3%ADn+de+Torres+4%2C+03202+Elche" target="_blank" rel="noopener">Cómo llegar</a></div>
       </div>
     </div>
   </section>
 
-  <section class="bloque niebla" id="servicios">
+  <section class="final" id="cita">
+    <div class="fondo" id="fondo-final"></div>
     <div class="envoltura">
-      <div class="cabeza aparece"><h2>Servicios y precios</h2><p>Los precios de siempre, a la vista. Toca un servicio para ver qué incluye y pedir cita con él.</p></div>
-      <div class="familias" id="familias" role="group" aria-label="Tipo de servicio"></div>
-      <div class="servicios">
-        <ul class="lista" id="lista"></ul>
-        <div class="foto-familia" aria-hidden="true"><div class="circulo"></div><figure><img id="foto-familia" src="web/fotos/balayage-rubio-ondas.webp" alt="" width="900" height="1200" loading="lazy"></figure><figcaption id="pie-familia"></figcaption></div>
-      </div>
+      <h2 data-partir>Reserva en un minuto</h2>
+      <p>Eliges servicio, con quién y la hora que te va bien. Si te surge algo, la cambias tú desde tu enlace, sin llamar.</p>
+      <a class="boton claro" href="#reservar">Pedir cita <span class="fl" aria-hidden="true">→</span></a>
     </div>
-  </section>
-
-  <section class="bloque" id="trabajos">
-    <div class="envoltura">
-      <div class="cabeza aparece"><h2>Hechos aquí</h2><p>Clientas reales, fotografiadas en el mismo sitio: delante del espejo redondo del salón.</p></div>
-      <div class="trabajos" id="rejilla-trabajos"></div>
-    </div>
-  </section>
-
-  <section class="bloque niebla" id="eli">
-    <div class="envoltura eli">
-      <div class="retrato aparece"><div class="circulo"></div><figure><img src="web/fotos/eli.webp" alt="Eli, Elisabet Almagro, en el salón" width="800" height="1200" loading="lazy"></figure></div>
-      <div class="aparece">
-        <h2>Eli te escucha antes de tocarte el pelo</h2>
-        <p class="suave" style="margin-top:20px">Elisabet Almagro lleva más de 25 años con las tijeras y el color, y tuvo dos salones en Madrid antes de abrir Kalma en Elche. Aquí no hay prisa: primero se habla de lo que quieres, después se trabaja.</p>
-        <div class="equipo">
-          <div><b>Eli</b><span>Color, mechas, extensiones y alisados</span></div>
-          <div><b>Begoña</b><span>Manicura y pedicura</span></div>
-          <div><b>Vanesa</b><span>Maderoterapia</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque" id="opiniones">
-    <div class="envoltura opiniones">
-      <div class="aparece"><div class="cifra">4,9</div><p class="suave" style="margin-top:16px">151 reseñas en Google<br>y todas con respuesta de Eli.</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Kalma+Beauty+Concept+Elche" target="_blank" rel="noopener">Leerlas en Google</a></div>
-      <div class="citas aparece">
-        <blockquote>«Cercanía y profesionalidad a partes iguales.»<cite>Reseña en Google</cite></blockquote>
-        <blockquote>«Eli supo crear un ambiente realmente de calma.»<cite>Reseña en Google</cite></blockquote>
-        <blockquote>«Mi peluquería de confianza… Eli da justo en el clavo.»<cite>Reseña en Google</cite></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque niebla" id="vales">
-    <div class="envoltura vales">
-      <div class="aparece"><img class="vale-real" src="web/marca/piezas/vale-regalo.webp" alt="Vale regalo de Kalma: «Una cita en calma, para quien tú quieras»" width="1200" height="571" loading="lazy"></div>
-      <div class="aparece">
-        <h2>Regala una cita</h2>
-        <p class="suave" style="margin-top:18px">Esta Navidad, la tarjeta regalo de 100 € lleva 15 € más de regalo. Se canjea en los servicios del salón, con cita.</p>
-        <p class="suave">Lo pides por WhatsApp y te lo preparamos para regalar.</p>
-        <a class="boton" href="https://wa.me/34614581077?text=Hola%2C%20quiero%20un%20vale%20regalo" target="_blank" rel="noopener" style="margin-top:8px">Pedir un vale</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque" id="donde">
-    <div class="envoltura donde">
-      <div class="aparece">
-        <h2>Dónde y cuándo</h2>
-        <p class="suave" style="margin-top:16px">Calle Martín de Torres, 4<br>03202 Elche</p>
-        <table class="horario" id="horario"><tbody>
-          <tr data-d="2"><td>Martes</td><td>9:30 a 20:00</td></tr>
-          <tr data-d="3"><td>Miércoles</td><td>9:30 a 20:00</td></tr>
-          <tr data-d="4"><td>Jueves</td><td>9:30 a 20:00</td></tr>
-          <tr data-d="5"><td>Viernes</td><td>9:30 a 20:00</td></tr>
-          <tr data-d="6"><td>Sábado</td><td>9:30 a 14:00</td></tr>
-          <tr data-d="0"><td>Domingo y lunes</td><td>Cerrado</td></tr>
-        </tbody></table>
-        <div class="contacto"><a href="tel:+34614581077">614 58 10 77</a><a href="https://wa.me/34614581077" target="_blank" rel="noopener">Escribir por WhatsApp</a><a href="https://www.instagram.com/kalmabeautyconcept/" target="_blank" rel="noopener">Instagram</a></div>
-        <a class="boton" href="#reservar" style="margin-top:22px">Pedir cita</a>
-      </div>
-      <iframe class="mapa aparece" title="Mapa: Calle Martín de Torres 4, Elche" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+Mart%C3%ADn+de+Torres+4,+03202+Elche&output=embed"></iframe>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="envoltura"><div class="panel">
-      <h2>Reserva en un minuto</h2>
-      <p style="margin:18px 0 28px">Eliges servicio, con quién y la hora que te va bien. Si te surge algo, la cambias tú desde tu enlace, sin llamar.</p>
-      <a class="boton claro" href="#reservar">Pedir cita</a>
-    </div></div>
   </section>
 </main>
 
 <section id="ficha" class="ficha" hidden></section>
 
 <footer class="pie">
-  <div class="envoltura"><span><img class="logo-pie" src="web/marca/kalma-horizontal.svg" alt="" width="117" height="40" loading="lazy">Kalma Beauty Concept<br>Calle Martín de Torres, 4, Elche</span><span><a href="tel:+34614581077">614 58 10 77</a><br><a href="mailto:kalmabeautyconcept@gmail.com">kalmabeautyconcept@gmail.com</a></span></div>
+  <div class="envoltura">
+    <div><img src="web/marca/kalma-logo-blanco.svg" alt="kalma beauty concept" width="100" height="46" loading="lazy"><span id="pie-dir">Calle Martín de Torres, 4<br>03202 Elche</span></div>
+    <div><b>Salón</b><a href="#servicios">Servicios y precios</a><a href="#trabajos">Trabajos</a><a href="#productos">Productos</a><a href="#vales">Vales regalo</a></div>
+    <div><b>Contacto</b><a href="tel:+34614581077">614 58 10 77</a><a href="https://wa.me/34614581077" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:kalmabeautyconcept@gmail.com">Correo</a><a href="https://www.instagram.com/kalmabeautyconcept/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Horario</b><span id="pie-horario"></span></div>
+    <div class="legal"><span>© Kalma Beauty Concept</span><span><a href="panel/">Acceso del salón</a></span></div>
+  </div>
 </footer>
 
 <div class="capa" id="capa" hidden>
@@ -421,9 +553,11 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
     <div class="pasos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="cuerpo" id="cuerpo"></div>
     <div class="pie-hoja" id="pie-hoja"></div>
-    <div class="demo">Demostración del sistema de reservas: no se envía nada al salón.</div>
+    <div class="demo">Demostración: la cita aparece en el panel del salón de este dispositivo; no se envía nada.</div>
   </div>
 </div>
+
+<div class="cursor-foto" id="cursor-foto" aria-hidden="true"><img alt="" width="460" height="613"></div>
 
 <div class="flotantes oculto" id="flotantes">
   <a class="boton boton-barra" href="#reservar">Pedir cita</a>
@@ -437,192 +571,219 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
   <form id="form-chat"><input id="pregunta" placeholder="Escribe tu pregunta" autocomplete="off" aria-label="Tu pregunta"><button>Enviar</button></form>
 </div>
 
+<script src="web/kalma-datos.js"></script>
+<script src="web/vendor/gsap.min.js" defer></script>
+<script src="web/vendor/ScrollTrigger.min.js" defer></script>
+<script src="web/vendor/lenis.min.js" defer></script>
+<script src="web/vendor/three.min.js" defer></script>
 <script>
-document.documentElement.classList.add('js');
-const $ = s => document.querySelector(s);
-const F = n => 'web/fotos/' + n + '.webp';
-const TEL = '614 58 10 77';
+document.addEventListener('DOMContentLoaded', function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const K = window.KALMA, foto = window.kalmaFoto;
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINO = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const MOVER = !QUIETO && !!window.gsap && !!window.ScrollTrigger;
+const ESTRELLA = '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" fill="#010001"/></svg>';
+const LUNA_MINI = '<svg viewBox="17 17 222 222" aria-hidden="true"><circle cx="128" cy="128" r="110" fill="#C6CFCD"/><path d="M256,145.9 C164,187.25 82,45.25 0,105.9 L0,110.1 C82,62.75 164,204.75 256,150.1 Z" fill="var(--niebla)"/></svg>';
+const wa = t => 'https://wa.me/' + K.salon.whatsapp + '?text=' + encodeURIComponent(t);
 
-// ---------- servicios (precios y duraciones de su web, 07/12/2026) ----------
-const EQUIPO = { eli: { n: 'Eli', ini: 'E', que: 'Color, extensiones y alisados' }, begona: { n: 'Begoña', ini: 'B', que: 'Manicura y pedicura' }, vanesa: { n: 'Vanesa', ini: 'V', que: 'Maderoterapia' } };
-const FAM = [
-  { id: 'color', n: 'Color y mechas', foto: 'balayage-rubio-ondas', pie: 'Balayage hecho en el salón', quien: ['eli'] },
-  { id: 'corte', n: 'Corte y peinado', foto: 'ondas-cortas', pie: 'Corte y ondas', quien: ['eli'] },
-  { id: 'trat', n: 'Alisados y tratamientos', foto: 'liso-largo', pie: 'Alisado', quien: ['eli'] },
-  { id: 'ext', n: 'Extensiones', foto: 'fachada-extensiones', pie: 'Extensiones adhesivas de pelo natural', quien: ['eli'] },
-  { id: 'unas', n: 'Uñas', foto: 'unas-nude', pie: 'Manicura semipermanente', quien: ['begona'] },
-  { id: 'mirada', n: 'Cejas, pestañas y facial', foto: null, quien: [] },
-  { id: 'cuerpo', n: 'Cuerpo y masajes', foto: null, quien: ['vanesa'] },
-];
-const S = [
-  ['balayage', 'color', 'Mechas balayage', 'desde 65 €', 120, '2 horas', 'balayage-rubio-ondas', 'Luz repartida a mano, como la pondría el sol, con un degradado que crece sin marcar raíz.'],
-  ['babylights', 'color', 'Mechas babylights', 'desde 65 €', 90, '1 hora 30 minutos', 'babylights-liso', 'Mechas muy finas para aclarar con naturalidad, de raíz a puntas.'],
-  ['contouring', 'color', 'Mechas contouring', 'desde 62 €', 120, '2 horas', 'balayage-miel', 'Luz alrededor de la cara para iluminar sin cambiar todo el color.'],
-  ['tinte-raiz', 'color', 'Tinte en raíz y lavado', 'desde 22 €', 60, '1 hora', 'cobrizo-ondas', 'Cubre la raíz y las canas con el tono que ya llevas.'],
-  ['tinte-ecologico', 'color', 'Tinte ecológico y lavado', 'desde 25 €', 60, '1 hora', 'cobrizo-perfil', 'Color con fórmula ecológica, más suave con el cuero cabelludo.'],
-  ['bano-color', 'color', 'Baño de color', 'desde 22 €', 60, '1 hora', 'bob-borgona', 'Refresca el tono y el brillo entre tinte y tinte.'],
-  ['decoloracion', 'color', 'Decoloración', 'desde 45 €', 90, '1 hora 30 minutos', 'bob-gris', 'Para aclarar varios tonos o preparar un color de fantasía, cuidando la fibra.'],
-  ['corte', 'corte', 'Corte y lavado', 'desde 15 €', 40, 'de 30 a 50 minutos, según el largo', 'bob-degradado', 'Corte a tu medida con lavado. Pelo corto desde 15 €; medio y largo desde 18 €; extralargo desde 20 €.'],
-  ['lavado-peinado', 'corte', 'Lavado y peinado', 'desde 12 €', 40, 'de 40 minutos a 1 hora', 'ondas-cortas', 'Desde 12 € con el pelo corto hasta 25 € con el pelo extralargo.'],
-  ['ondas', 'corte', 'Ondas glam con plancha', 'desde 25 €', 45, '45 minutos a 1 hora', 'ondas-amarillo', 'Ondas marcadas que aguantan todo el día. Pelo medio desde 25 €, largo desde 30 €.'],
-  ['semirecogido', 'corte', 'Semirecogido', 'desde 35 €', 55, '55 minutos', 'coleta-ondas', 'Para una boda, una cena o un evento, con el pelo medio suelto.'],
-  ['recogido', 'corte', 'Recogido', 'desde 45 €', 70, '1 hora 10 minutos', 'recogido-novia', 'Recogidos de novia, madrina o invitada.'],
-  ['comunion', 'corte', 'Peinado de comunión', '40 €', 60, '1 hora', null, 'Peinado delicado para el día de la comunión. La prueba, 30 €.'],
-  ['infantil', 'corte', 'Corte infantil con lavado', 'desde 11 €', 30, '30 minutos', null, 'Con calma y paciencia para los más pequeños. Sin lavar, desde 8 €.'],
-  ['caballero', 'corte', 'Corte de caballero con maquinilla', 'desde 8 €', 20, '15 a 20 minutos', null, 'Corte rápido y bien definido. Tinte de caballero, 20 €.'],
-  ['keratina', 'trat', 'Alisado con keratina', 'desde 100 €', 150, '2 horas 30 minutos a 4 horas', 'liso-largo', 'Pelo suave, brillante y sin encrespamiento durante meses.'],
-  ['vegano', 'trat', 'Alisado vegano con ácido hialurónico', 'desde 120 €', 210, '3 horas 30 minutos a 4 horas', 'babylights-liso', 'Alisado sin ingredientes de origen animal, con ácido hialurónico.'],
-  ['botox', 'trat', 'Tratamiento botox capilar', 'desde 35 €', 45, '45 minutos a 1 hora 15 minutos', 'rubio-ondas', 'Rellena y repara la fibra: menos encrespamiento y más brillo.'],
-  ['epres', 'trat', 'Reparación y brillo Eprés', 'desde 20 €', 20, '20 a 30 minutos', null, 'Tratamiento de reparación rápida con Eprés.'],
-  ['hidratante', 'trat', 'Tratamiento exprés hidratante', 'desde 12 €', 30, '30 minutos', null, 'Hidratación rápida para el pelo seco.'],
-  ['extensiones', 'ext', 'Extensiones adhesivas de pelo natural', 'Valoración gratis', 60, 'desde 1 hora; completas, de 2 h 30 min a 3 h', 'fachada-extensiones', 'De 30 a 60 cm, adhesivas y de pelo natural. Primero una valoración gratis en el salón y presupuesto a tu medida.'],
-  ['manicura-semi', 'unas', 'Manicura semipermanente', 'desde 18 €', 45, '45 minutos', 'unas-nude', 'Cutículas y esmaltado semipermanente que dura semanas.'],
-  ['manicura-expres', 'unas', 'Manicura exprés', 'desde 9 €', 20, '20 minutos', 'unas-coral', 'Uñas limpias, limadas y arregladas en poco tiempo.'],
-  ['gel', 'unas', 'Uñas de gel', 'desde 35 €', 60, 'Te la confirmamos al reservar', null, 'Una opción menos dañina que los acrílicos o los geles duros.'],
-  ['pedicura', 'unas', 'Pedicura completa', 'desde 21 €', 45, '45 minutos', null, 'Pies cuidados de verdad: durezas, uñas y esmalte.'],
-  ['semi-pies', 'unas', 'Esmalte semipermanente en pies', 'desde 19 €', 60, '1 hora', null, 'Color que aguanta semanas en los pies.'],
-  ['cejas', 'mirada', 'Diseño de cejas con cera', '6 €', 15, '15 minutos', null, 'Forma pensada para tu cara, con cera tibia.'],
-  ['laminacion', 'mirada', 'Laminación de cejas', '25 €', 25, '25 minutos', null, 'Cejas peinadas, con más volumen y definición durante semanas.'],
-  ['lifting', 'mirada', 'Lifting de pestañas', '30 €', 30, '30 minutos', null, 'Curva tus pestañas naturales, sin extensiones.'],
-  ['pestanas', 'mirada', 'Extensiones de pestañas', 'de 35 a 50 €', 45, 'de 45 a 60 minutos, según el estilo', null, 'Whispi, mink o gradient volumen: te ayudamos a elegir.'],
-  ['facial', 'mirada', 'Limpieza facial profunda', '60 €', 75, '1 hora 15 minutos', null, 'Exfoliación, extracción, mascarilla y masaje facial.'],
-  ['maderoterapia', 'cuerpo', 'Maderoterapia', 'desde 35 €', 50, '50 minutos', null, 'Masaje con utensilios de madera que moldea y activa la circulación. Bono de 8 sesiones, 280 €; de 12 sesiones, 360 €.'],
-  ['presoterapia', 'cuerpo', 'Presoterapia', 'desde 9 €', 20, '20 minutos a 1 hora', null, 'Piernas más ligeras. Bono de 5 sesiones, 50 €; de 10 sesiones, 95 €.'],
-  ['quiromasaje', 'cuerpo', 'Quiromasaje de 1 hora', '45 €', 60, '1 hora', null, 'Masaje completo para soltar tensiones y contracturas. De 30 minutos, 25 €; de 1 hora y media, 60 €.'],
-  ['reflexologia', 'cuerpo', 'Reflexología podal de 1 hora', '45 €', 60, '1 hora', null, 'Presión en puntos reflejos de los pies para relajar a fondo. De 30 minutos, 25 €.'],
-].map(([id, fam, n, p, min, dur, foto, txt]) => ({ id, fam, n, p, min, dur, foto, txt }));
-const quien = s => s.id === 'maderoterapia' ? ['vanesa'] : (FAM.find(f => f.id === s.fam).quien.filter(q => !(s.fam === 'cuerpo' && q === 'vanesa')));
-
-// ---------- hero: el espejo ----------
-const ESPEJO = [['balayage-rubio-ondas', 'Balayage', 'desde 65 €'], ['cobrizo-ondas', 'Cobrizo', 'tinte desde 22 €'], ['recogido-novia', 'Recogido', 'desde 45 €'], ['bob-degradado', 'Corte y color', 'corte desde 15 €']];
-(() => {
-  const marco = $('#marco'), pie = $('#pie-espejo'), sombra = $('#sombra');
-  ESPEJO.forEach(([f, n], i) => { const im = new Image(900, 1200); im.src = F(f); im.alt = n + ' hecho en Kalma'; if (i) im.loading = 'lazy'; else { im.className = 'ver'; im.fetchPriority = 'high'; } marco.appendChild(im); });
-  const esp = $('#espejo'), rayas = $('#rayas'), N = ESPEJO.length;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) esp.classList.add('reducido');
-  rayas.innerHTML = ESPEJO.map(([, n], k) => `<button type="button" aria-label="Ver ${n}"><i></i></button>`).join('');
-  const bts = [...rayas.children]; let i = 0;
-  const poner = k => {
-    i = (k + N) % N;
-    pie.innerHTML = `<b>${ESPEJO[i][1]}</b>${ESPEJO[i][2]}`;
-    marco.querySelectorAll('img').forEach((im, j) => im.classList.toggle('ver', j === i));
-    bts.forEach((b, j) => { b.classList.toggle('hecha', j < i); b.classList.remove('ahora'); b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
-    void bts[i].offsetWidth; bts[i].classList.add('ahora');
-  };
-  const ir = (k, dir = 1) => {
-    if ((k + N) % N === i) return;
-    if (!reduce) sombra.animate([{ transform: `translateX(${-102 * dir}%)` }, { transform: 'translateX(0)', offset: .5 }, { transform: `translateX(${102 * dir}%)` }], { duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)' });
-    setTimeout(() => poner(k), reduce ? 0 : 420);
-  };
-  // la rayita que se llena marca el tiempo: al acabar, pasa sola (salvo que la clienta ya haya tocado)
-  rayas.addEventListener('animationend', () => { if (!esp.classList.contains('quieto') && !document.hidden) ir(i + 1); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !esp.classList.contains('quieto')) poner(i); });
-  const tocar = () => esp.classList.add('quieto');
-  bts.forEach((b, j) => b.addEventListener('click', () => { tocar(); ir(j, j < i ? -1 : 1); }));
-  esp.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { tocar(); ir(i + 1); } if (e.key === 'ArrowLeft') { tocar(); ir(i - 1, -1); } });
-  // deslizar con el dedo (o arrastrar con el ratón): la foto acompaña al dedo
-  let x0 = null, y0 = 0, dx = 0, lateral = false;
-  esp.addEventListener('pointerdown', e => { if (e.target.closest('.rayas')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; lateral = false; });
-  esp.addEventListener('pointermove', e => {
-    if (x0 === null) return; dx = e.clientX - x0;
-    if (!lateral && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { lateral = true; esp.setPointerCapture(e.pointerId); marco.classList.add('arrastrando'); }
-    if (lateral) marco.style.transform = `translateX(${dx * .35}px) rotate(${dx * .01}deg)`;
-  });
-  const soltar = () => {
-    if (x0 === null) return; marco.classList.remove('arrastrando'); marco.style.transform = '';
-    if (lateral && Math.abs(dx) > 40) { tocar(); dx < 0 ? ir(i + 1) : ir(i - 1, -1); }
-    x0 = null;
-  };
-  esp.addEventListener('pointerup', soltar); esp.addEventListener('pointercancel', soltar);
-  poner(0);
-})();
-
-// ---------- servicios ----------
-let famActual = 'color';
-function pintarFamilias() {
-  $('#familias').innerHTML = FAM.map(f => `<button aria-pressed="${f.id === famActual}" data-f="${f.id}">${f.n}</button>`).join('');
-  $('#lista').innerHTML = S.filter(s => s.fam === famActual).map(s => `<li><a href="#servicio/${s.id}"><span class="nom">${s.n}</span><span class="pre">${s.p}</span><span class="dur">${s.dur}</span></a></li>`).join('');
-  const f = FAM.find(x => x.id === famActual), img = $('#foto-familia');
-  if (f.foto) { img.src = F(f.foto); img.parentElement.parentElement.style.visibility = ''; $('#pie-familia').textContent = f.pie; }
-  else { img.parentElement.parentElement.style.visibility = 'hidden'; }
+/* ================= datos en la página ================= */
+// aviso
+if (K.aviso && K.aviso.activo && K.aviso.texto && sessionStorage.getItem('kalma-aviso') !== K.aviso.texto) {
+  $('#aviso').hidden = false; $('#aviso-texto').textContent = K.aviso.texto; $('#aviso-texto').href = K.aviso.enlace || '#vales';
+  const av = () => document.documentElement.style.setProperty('--av', $('#aviso').hidden ? '0px' : $('#aviso').offsetHeight + 'px'); av(); addEventListener('resize', av);
+  $('#aviso-cerrar').onclick = () => { $('#aviso').hidden = true; av(); sessionStorage.setItem('kalma-aviso', K.aviso.texto); window.ScrollTrigger && ScrollTrigger.refresh(); };
 }
-$('#familias').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; famActual = b.dataset.f; pintarFamilias(); });
-pintarFamilias();
+// portada
+$('#titulo-portada').innerHTML = esc(K.portada.titulo).replace(/\n/g, '<br>');
+$('#frase-portada').textContent = K.portada.frase;
+$('#nota').textContent = K.portada.nota; $('#resenas').textContent = K.portada.resenas;
+$$('.resenas').forEach(e => e.textContent = K.portada.resenas); $('#cifra').textContent = K.portada.nota;
+$$('.estrellas').forEach(e => e.innerHTML = ESTRELLA.repeat(5));
+// contacto
+const telLimpio = '+34' + K.salon.telefono.replace(/\D/g, '');
+$$('a[href^="tel:"]').forEach(a => { a.href = 'tel:' + telLimpio; if (/\d/.test(a.textContent)) a.textContent = K.salon.telefono; });
+$$('a[href^="https://wa.me/"]').forEach(a => { const q = a.href.split('?')[1]; a.href = 'https://wa.me/' + K.salon.whatsapp + (q ? '?' + q : ''); });
+$('#direccion').innerHTML = esc(K.salon.calle) + '<br>' + esc(K.salon.ciudad); $('#pie-dir').innerHTML = $('#direccion').innerHTML;
+// servicios, familias y equipo
+const EQ = Object.fromEntries(K.equipo.map(p => [p.id, p]));
+const S = K.servicios.filter(s => s.visible !== false);
+const FAM = K.familias.filter(f => S.some(s => s.fam === f.id));
+const quien = s => (s.con && s.con.length ? s.con : (K.familias.find(f => f.id === s.fam) || {}).con || []).filter(q => EQ[q]);
+const numero = p => { const m = String(p).match(/(\d+(?:,\d+)?)/); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+const desde = f => { const ns = S.filter(s => s.fam === f.id).map(s => numero(s.precio)).filter(n => n != null); return ns.length ? Math.min(...ns) : null; };
+// tiras
+const nombresTira = S.filter(s => s.foto).map(s => s.nombre.replace(/ (y lavado|con plancha|de pelo natural|con ácido hialurónico)$/i, ''));
+const trozo = (lista, k) => lista.map((n, i) => `<span class="${(i + k) % 2 ? 'hueca' : ''}">${esc(n)}${LUNA_MINI}</span>`).join('');
+$('#tira-1').innerHTML = trozo(nombresTira.slice(0, 8), 0) + trozo(nombresTira.slice(0, 8), 0);
+$('#tira-2').innerHTML = trozo(nombresTira.slice(8, 16).concat(nombresTira.slice(0, 2)), 1) + trozo(nombresTira.slice(8, 16).concat(nombresTira.slice(0, 2)), 1);
+// quién
+$('#titulo-sobre').textContent = K.sobre.titulo; $('#texto-sobre').textContent = K.sobre.texto;
+if (K.sobre.foto) $('#foto-eli').src = foto(K.sobre.foto);
+$('#equipo').innerHTML = K.equipo.map(p => `<div><span class="ini">${esc(p.nombre[0])}</span><b>${esc(p.nombre)}</b><span>${esc(p.que)}</span></div>`).join('');
+// familias
+$('#familias').innerHTML = FAM.map((f, i) => {
+  const d = desde(f), lista = S.filter(s => s.fam === f.id);
+  return `<li class="familia" data-f="${f.id}"><button aria-expanded="false" aria-controls="cajon-${f.id}"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="fn">${esc(f.nombre)}</span><span class="desde">${d != null ? 'desde<b>' + String(d).replace('.', ',') + ' €</b>' : (p => { const i = p.indexOf(' '); return i > 0 ? esc(p.slice(0, i).toLowerCase()) + '<b>' + esc(p.slice(i + 1)) + '</b>' : '<b>' + esc(p) + '</b>'; })(lista[0].precio)}</span><span class="mas" aria-hidden="true"></span></button>
+  <div class="cajon" id="cajon-${f.id}"><div><div class="dentro"><ul class="lista">${lista.map(s => `<li><a href="#servicio/${s.id}"><span class="nom">${esc(s.nombre)}</span><span class="pre">${esc(s.precio)}</span><span class="dur">${esc(s.dur)}</span></a></li>`).join('')}</ul>
+  <figure class="${f.foto ? '' : 'sin-foto'}">${f.foto ? `<img src="${foto(f.foto)}" alt="${esc(f.nombre)}, trabajo de Kalma" width="900" height="1200" loading="lazy">` : '<img src="web/marca/kalma-simbolo.svg" alt="" width="200" height="200">'}</figure></div></div></div></li>`;
+}).join('');
+$('#familias').addEventListener('click', e => {
+  const b = e.target.closest('.familia>button'); if (!b) return;
+  const li = b.parentNode, abre = !li.classList.contains('abierta');
+  $$('.familia.abierta').forEach(x => { x.classList.remove('abierta'); $('button', x).setAttribute('aria-expanded', 'false'); });
+  if (abre) { li.classList.add('abierta'); b.setAttribute('aria-expanded', 'true'); }
+  ocultarCursor(); setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 600);
+});
+$('.familia') && $('.familia').classList.add('abierta'); $('.familia>button') && $('.familia>button').setAttribute('aria-expanded', 'true');
+// foto que sigue al ratón sobre cada apartado (solo con ratón)
+const cf = $('#cursor-foto');
+function ocultarCursor() { cf.classList.remove('ver'); }
+if (FINO && !QUIETO) {
+  let x = 0, y = 0, cx = 0, cy = 0, vivo = false;
+  const paso = () => { cx += (x - cx) * .16; cy += (y - cy) * .16; cf.style.left = cx + 'px'; cf.style.top = cy + 'px'; if (vivo) requestAnimationFrame(paso); };
+  $$('.familia>button').forEach(b => {
+    const f = K.familias.find(z => z.id === b.parentNode.dataset.f);
+    b.addEventListener('pointerenter', e => { if (!f.foto || b.parentNode.classList.contains('abierta')) return; $('img', cf).src = foto(f.foto); cx = x = e.clientX; cy = y = e.clientY; cf.classList.add('ver'); if (!vivo) { vivo = true; requestAnimationFrame(paso); } });
+    b.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+    b.addEventListener('pointerleave', () => { ocultarCursor(); vivo = false; });
+  });
+}
+// trabajos
+const TR = K.trabajos;
+$('#pista').insertAdjacentHTML('beforeend', TR.map((t, i) => { const s = S.find(x => x.id === t.servicio); return `<figure class="obra"><div class="f"><img src="${foto(t.foto)}" alt="${esc(t.nombre)}, trabajo de Kalma" width="900" height="1200" loading="lazy"></div><figcaption><span>${esc(t.nombre)}</span>${s ? `<a href="#servicio/${s.id}">${esc(s.precio)} →</a>` : ''}</figcaption></figure>`; }).join('') +
+  `<div class="fin"><h3 style="font-size:clamp(30px,3vw,42px)">¿El siguiente, el tuyo?</h3><a class="boton claro" href="#reservar">Pedir cita <span class="fl" aria-hidden="true">→</span></a><a class="enlace" href="${esc(K.salon.instagram)}" target="_blank" rel="noopener">Más en Instagram</a></div>`);
+$('#cont-t').textContent = String(TR.length).padStart(2, '0');
+// productos
+$('#botes').innerHTML = K.productos.map(p => `<a class="bote" href="${wa('Hola, quiero reservar ' + p.nombre + ' (' + p.precio + ')')}" target="_blank" rel="noopener"><div class="foto">${p.foto ? `<img src="${foto(p.foto)}" alt="${esc(p.marca + ' ' + p.nombre)}" loading="lazy">` : ''}</div><div class="t"><small>${esc(p.marca)}</small><b>${esc(p.nombre)}</b><span class="pr">${esc(p.precio)}</span><p>${esc(p.para)}</p></div></a>`).join('');
+$('#marcas').textContent = K.marcas || ''; $('#marcas').hidden = !K.marcas;
+function colocarBalda() { const f = $('.bote .foto'); if (!f) return; const b = $('#balda'); b.style.top = (f.offsetTop + f.offsetHeight - 2) + 'px'; }
+colocarBalda(); addEventListener('resize', colocarBalda);
+// opiniones
+const fondos = ['#fff', 'var(--luna)', 'var(--piedra)', '#fff', 'var(--luna)'];
+$('#citas').innerHTML = K.opiniones.map((o, i) => `<li style="--i:${i};--fondo:${fondos[i % fondos.length]}"><blockquote>«${esc(o.texto.replace(/^«|»$/g, ''))}»</blockquote><cite><img src="web/marca/kalma-simbolo-negro.svg" alt="" width="26" height="26">Reseña en Google</cite></li>`).join('');
+// vales
+const V = K.vales; $('#titulo-vales').textContent = V.titulo; $('#texto-vales').textContent = V.texto;
+if (V.promo && V.promo.activa) { $('#promo s').textContent = V.promo.paga + ' €'; $('#recibe').textContent = V.promo.recibe; $('#texto-promo').textContent = V.promo.texto; }
+else { $('#promo').hidden = true; $('#texto-promo').hidden = true; }
+// horario
+const DL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], DLm = DL.map(d => d[0].toUpperCase() + d.slice(1));
+const H = K.horario, tramo = d => (H[d] && H[d].length === 2) ? H[d] : null, min = t => { const [h, m] = t.split(':'); return +h * 60 + +m; }, hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const fmt = t => hm(min(t));
+function filasHorario() {
+  const orden = [2, 3, 4, 5, 6, 0, 1], filas = [];
+  orden.forEach(d => { const t = tramo(d), txt = t ? fmt(t[0]) + ' a ' + fmt(t[1]) : 'Cerrado', u = filas[filas.length - 1]; if (u && u.txt === txt) u.dias.push(d); else filas.push({ dias: [d], txt }); });
+  return filas.map(f => ({ ...f, nombre: f.dias.length === 1 ? DLm[f.dias[0]] : f.dias.length === 2 ? DLm[f.dias[0]] + ' y ' + DL[f.dias[1]] : DLm[f.dias[0]] + ' a ' + DL[f.dias[f.dias.length - 1]] }));
+}
+const hoyD = new Date().getDay();
+$('#horario tbody').innerHTML = filasHorario().map(f => `<tr class="${f.dias.includes(hoyD) ? 'hoy' : ''}"><td>${f.nombre}</td><td>${f.txt}</td></tr>`).join('');
+$('#pie-horario').innerHTML = filasHorario().map(f => esc(f.nombre) + ': ' + f.txt).join('<br>');
+(() => { const t = tramo(hoyD), ahora = new Date(), m = ahora.getHours() * 60 + ahora.getMinutes(), ab = $('#abierto');
+  if (t && m >= min(t[0]) && m < min(t[1])) $('span', ab).textContent = 'Abierto ahora, hasta las ' + fmt(t[1]);
+  else { ab.classList.add('no'); let k = 0, d; do { k++; d = (hoyD + k) % 7; } while (!tramo(d) && k < 8); const hoyAntes = t && m < min(t[0]); $('span', ab).textContent = 'Cerrado ahora · abre ' + (hoyAntes ? 'hoy' : k === 1 ? 'mañana' : 'el ' + DL[d]) + ' a las ' + fmt((hoyAntes ? t : tramo(d))[0]); } })();
 
-// ---------- trabajos ----------
-const TRAB = [['balayage-castano', 'Balayage sobre castaño'], ['bob-borgona', 'Media melena borgoña'], ['coleta-burbujas', 'Coleta de burbujas'], ['ondas-cortas', 'Ondas en melena corta'],
-  ['balayage-largo', 'Balayage en pelo largo'], ['bob-gris', 'Melena gris matizada'], ['cobrizo-perfil', 'Cobrizo con ondas'], ['unas-coral', 'Manicura en coral'],
-  ['balayage-ondas-2', 'Rubio con ondas'], ['fachada-1', 'Recién salida del salón'], ['liso-largo', 'Alisado'], ['coleta-ondas', 'Coleta con ondas']];
-$('#rejilla-trabajos').innerHTML = TRAB.map(([f, n]) => `<figure class="aparece"><div class="f"><img src="${F(f)}" alt="${n}, trabajo de Kalma" width="900" height="1200" loading="lazy"></div><figcaption>${n}</figcaption></figure>`).join('');
+/* ================= portada: el espejo ================= */
+const ESP = K.portada.espejo, N = ESP.length, escena = $('#escena'), tira = $('#tira'), rayas = $('#rayas'), pieE = $('#pie-espejo');
+ESP.forEach((e, i) => { const im = new Image(900, 1200); im.src = foto(e.foto); im.alt = e.nombre + ' hecho en Kalma'; im.decoding = 'async'; if (i) im.loading = 'lazy'; else { im.className = 'ver'; im.fetchPriority = 'high'; } tira.appendChild(im); });
+if (QUIETO) escena.classList.add('reducido');
+rayas.innerHTML = ESP.map(e => `<button type="button" aria-label="Ver ${esc(e.nombre)}"><i></i></button>`).join('');
+const bts = [...rayas.children], ims = [...tira.children]; let ie = 0;
+function poner(k, dir) {
+  const antes = ie; ie = (k + N) % N;
+  pieE.innerHTML = `<b>${esc(ESP[ie].nombre)}</b><span>${esc(ESP[ie].precio)}</span>`;
+  if (antes !== ie) { ims.forEach(im => im.classList.remove('entra')); const n = ims[ie]; n.style.setProperty('--ox', dir < 0 ? '0%' : '100%'); n.classList.add('entra');
+    setTimeout(() => { ims.forEach((im, j) => { im.classList.toggle('ver', j === ie); if (j === ie) im.classList.remove('entra'); }); }, QUIETO ? 0 : 1100); }
+  bts.forEach((b, j) => { b.classList.toggle('hecha', j < ie); b.classList.remove('ahora'); b.setAttribute('aria-current', j === ie ? 'true' : 'false'); });
+  void bts[ie].offsetWidth; bts[ie].classList.add('ahora');
+}
+const ir = (k, dir = 1) => { if ((k + N) % N !== ie) poner(k, dir); };
+rayas.addEventListener('animationend', () => { if (!escena.classList.contains('quieto') && !document.hidden) ir(ie + 1); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !escena.classList.contains('quieto')) { bts[ie].classList.remove('ahora'); void bts[ie].offsetWidth; bts[ie].classList.add('ahora'); } });
+const tocar = () => escena.classList.add('quieto');
+bts.forEach((b, j) => b.addEventListener('click', () => { tocar(); ir(j, j < ie ? -1 : 1); }));
+const esp = $('#espejo');
+esp.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { tocar(); ir(ie + 1); } if (e.key === 'ArrowLeft') { tocar(); ir(ie - 1, -1); } });
+let x0 = null, y0 = 0, dx = 0, lateral = false;
+esp.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; lateral = false; });
+esp.addEventListener('pointermove', e => {
+  if (x0 === null) return; dx = e.clientX - x0;
+  if (!lateral && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { lateral = true; esp.setPointerCapture(e.pointerId); tira.classList.add('arrastrando'); }
+  if (lateral) tira.style.transform = `translateX(${dx * .3}px)`;
+});
+const soltar = () => { if (x0 === null) return; tira.classList.remove('arrastrando'); tira.style.transform = ''; if (lateral && Math.abs(dx) > 40) { tocar(); dx < 0 ? ir(ie + 1) : ir(ie - 1, -1); } x0 = null; };
+esp.addEventListener('pointerup', soltar); esp.addEventListener('pointercancel', soltar);
+poner(0, 1);
 
-// ---------- horario de hoy ----------
-(() => { const d = new Date().getDay(); const fila = document.querySelector(`#horario tr[data-d="${d === 1 ? 0 : d}"]`); if (fila) fila.classList.add('hoy'); })();
-
-// ---------- ficha de servicio ----------
+/* ================= ficha de servicio ================= */
 const TITULO = document.title;
 function ficha(id) {
   const s = S.find(x => x.id === id); if (!s) return false;
-  const f = FAM.find(x => x.id === s.fam);
-  const otros = S.filter(x => x.fam === s.fam && x.id !== s.id);
-  $('#ficha').innerHTML = `<div class="envoltura"><nav class="miga" aria-label="Estás en"><a href="#servicios">Servicios</a> / ${f.n}</nav>
-    <div class="rejilla"><figure><div class="circulo"></div><div class="f">${s.foto ? `<img src="${F(s.foto)}" alt="${s.n}, trabajo de Kalma" width="900" height="1200">` : `<img class="simb" src="web/marca/kalma-simbolo.svg" alt="" width="330" height="330">`}</div></figure>
-    <div><h2>${s.n}</h2><div class="precio-grande">${s.p}</div><p class="suave" style="margin-top:20px;font-size:18px">${s.txt}</p>
-    <dl class="datos"><dt>Duración</dt><dd>${s.dur}</dd><dt>Con</dt><dd>${quien(s).map(q => EQUIPO[q].n).join(', ') || 'El equipo de Kalma'}</dd><dt>Dónde</dt><dd>Calle Martín de Torres, 4, Elche</dd></dl>
-    <a class="boton" href="#reservar/${s.id}">${s.id === 'extensiones' ? 'Pedir la valoración' : 'Pedir cita'}</a></div></div>
-    ${otros.length ? `<div class="otros"><h3 style="margin-bottom:16px">Más de ${f.n.toLowerCase()}</h3><ul class="lista">${otros.map(o => `<li><a href="#servicio/${o.id}"><span class="nom">${o.n}</span><span class="pre">${o.p}</span><span class="dur">${o.dur}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
-  document.title = s.n + ' en Elche · Kalma Beauty Concept';
+  const f = K.familias.find(x => x.id === s.fam) || { nombre: '' }, otros = S.filter(x => x.fam === s.fam && x.id !== s.id), con = quien(s);
+  const trabajos = TR.filter(t => t.servicio === s.id);
+  $('#ficha').innerHTML = `<div class="envoltura"><nav class="miga" aria-label="Estás en"><a href="#servicios">Servicios</a> / ${esc(f.nombre)}</nav>
+    <div class="rejilla"><div class="ojo"><div>${s.foto ? `<img src="${foto(s.foto)}" alt="${esc(s.nombre)}, trabajo de Kalma" width="900" height="1200">` : '<img class="simb" src="web/marca/kalma-simbolo.svg" alt="" width="330" height="330">'}</div></div>
+    <div><div class="ceja">${esc(f.nombre)}</div><h1>${esc(s.nombre)}</h1><div class="precio-grande">${esc(s.precio)}</div><p class="suave" style="margin-top:22px;font-size:18px">${esc(s.texto)}</p>
+    <dl class="datos"><dt>Duración</dt><dd>${esc(s.dur)}</dd><dt>Con</dt><dd>${con.map(q => esc(EQ[q].nombre)).join(', ') || 'El equipo de Kalma'}</dd><dt>Dónde</dt><dd>${esc(K.salon.calle)}, Elche</dd></dl>
+    <a class="boton" href="#reservar/${s.id}">${s.id === 'extensiones' ? 'Pedir la valoración' : 'Pedir cita'} <span class="fl" aria-hidden="true">→</span></a></div></div>
+    ${trabajos.length > 1 ? `<div class="otros"><div class="ceja">Hechos en el salón</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">${trabajos.map(t => `<figure style="margin:0"><img src="${foto(t.foto)}" alt="${esc(t.nombre)}" width="900" height="1200" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;border-radius:4px"><figcaption class="suave" style="font-size:14px;margin-top:8px">${esc(t.nombre)}</figcaption></figure>`).join('')}</div></div>` : ''}
+    ${otros.length ? `<div class="otros"><div class="ceja">Más de ${esc(f.nombre.toLowerCase())}</div><ul class="lista" style="max-width:780px">${otros.map(o => `<li><a href="#servicio/${o.id}"><span class="nom">${esc(o.nombre)}</span><span class="pre">${esc(o.precio)}</span><span class="dur">${esc(o.dur)}</span></a></li>`).join('')}</ul></div>` : ''}</div>`;
+  document.title = s.nombre + ' en Elche · Kalma Beauty Concept';
   return true;
 }
 
-// ---------- reserva: el sistema de reservas de peluquerías, en demostración ----------
+/* ================= reserva: el sistema de reservas de peluquerías ================= */
 const R = { paso: 0, s: null, q: null, dia: null, hora: null, nombre: '', tel: '' };
-const NOMBRES_DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const DIAS_LARGOS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+const ND = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const azar = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
-function diasLibres() { const out = []; const d = new Date(); d.setHours(0, 0, 0, 0); for (let k = 0; out.length < 14 && k < 30; k++) { const x = new Date(d); x.setDate(d.getDate() + k); if (x.getDay() >= 2) out.push(x); } return out; }
+const citas = () => { try { return JSON.parse(localStorage.getItem('kalma-citas') || '[]'); } catch (e) { return []; } };
+const cerrados = new Set(K.cerrados || []);
+function diasLibres() { const out = [], d = new Date(); d.setHours(0, 0, 0, 0); for (let k = 0; out.length < 14 && k < 40; k++) { const x = new Date(d); x.setDate(d.getDate() + k); if (tramo(x.getDay()) && !cerrados.has(iso(x))) out.push(x); } return out; }
 function horasDe(dia, s, q) {
-  const cierre = dia.getDay() === 6 ? 14 * 60 : 20 * 60, ahora = new Date(), out = [];
-  for (let m = 9 * 60 + 30; m + s.min <= cierre; m += 30) {
+  const t = tramo(dia.getDay()); if (!t) return [];
+  const ahora = new Date(), out = [], ocupadas = citas().filter(c => c.dia === iso(dia) && c.estado !== 'cancelada');
+  const gente = q ? [q] : (quien(s).length ? quien(s) : ['equipo']);
+  for (let m = min(t[0]); m + s.min <= min(t[1]); m += 30) {
     if (dia.toDateString() === ahora.toDateString() && m <= ahora.getHours() * 60 + ahora.getMinutes() + 60) continue;
-    const libre = (q ? [q] : (quien(s).length ? quien(s) : ['equipo'])).some(p => azar(dia.toDateString() + p + m) > .42);
+    const libre = gente.some(p => azar(dia.toDateString() + p + m) > .42 && !ocupadas.some(c => (c.con === p || !c.con || p === 'equipo') && m < c.hora + c.min && c.hora < m + s.min));
     if (libre) out.push(m);
   }
   return out;
 }
 function pintarPaso() {
   const c = $('#cuerpo'), pie = $('#pie-hoja');
-  document.querySelectorAll('.pasos i').forEach((i, k) => i.classList.toggle('hecho', k <= Math.min(R.paso, 3)));
+  $$('.pasos i').forEach((i, k) => i.classList.toggle('hecho', k <= Math.min(R.paso, 3)));
   $('#atras').style.visibility = R.paso > 0 && R.paso < 4 ? 'visible' : 'hidden';
   if (R.paso === 0) {
-    c.innerHTML = `<h3 id="titulo-paso">¿Qué te hacemos?</h3><p class="ayuda">Elige un servicio. Los precios son los del salón.</p>` + FAM.map(f => `<div class="grupo-sel">${f.n}</div>` + S.filter(s => s.fam === f.id).map(s => `<button class="opcion ${R.s === s ? 'elegida' : ''}" data-s="${s.id}"><b>${s.n}</b><span class="p">${s.p}</span><small>${s.dur}</small></button>`).join('')).join('');
+    c.innerHTML = `<h3 id="titulo-paso">¿Qué te hacemos?</h3><p class="ayuda">Elige un servicio. Los precios son los del salón.</p>` + FAM.map(f => `<div class="grupo-sel">${esc(f.nombre)}</div>` + S.filter(s => s.fam === f.id).map(s => `<button class="opcion ${R.s === s ? 'elegida' : ''}" data-s="${s.id}"><b>${esc(s.nombre)}</b><span class="p">${esc(s.precio)}</span><small>${esc(s.dur)}</small></button>`).join('')).join('');
     pie.innerHTML = `<button class="boton" id="seguir" ${R.s ? '' : 'disabled'}>Seguir</button>`;
   } else if (R.paso === 1) {
-    const ps = quien(R.s);
-    c.innerHTML = `<h3 id="titulo-paso">¿Con quién?</h3><p class="ayuda">${R.s.n}</p>` +
+    c.innerHTML = `<h3 id="titulo-paso">¿Con quién?</h3><p class="ayuda">${esc(R.s.nombre)}</p>` +
       `<button class="opcion persona cualquiera ${R.q === '' ? 'elegida' : ''}" data-q=""><span class="ini"><img src="web/marca/kalma-simbolo.svg" alt="" width="30" height="30"></span><span><b>Sin preferencia</b><br><small>Te damos la primera hora libre del equipo</small></span></button>` +
-      ps.map(p => `<button class="opcion persona ${R.q === p ? 'elegida' : ''}" data-q="${p}"><span class="ini">${EQUIPO[p].ini}</span><span><b>${EQUIPO[p].n}</b><br><small>${EQUIPO[p].que}</small></span></button>`).join('');
+      quien(R.s).map(p => `<button class="opcion persona ${R.q === p ? 'elegida' : ''}" data-q="${p}"><span class="ini">${esc(EQ[p].nombre[0])}</span><span><b>${esc(EQ[p].nombre)}</b><br><small>${esc(EQ[p].que)}</small></span></button>`).join('');
     pie.innerHTML = `<button class="boton" id="seguir" ${R.q !== null ? '' : 'disabled'}>Seguir</button>`;
   } else if (R.paso === 2) {
     const dias = diasLibres(); if (!R.dia) R.dia = dias[0];
-    const hs = horasDe(R.dia, R.s, R.q);
-    c.innerHTML = `<h3 id="titulo-paso">¿Qué día y a qué hora?</h3><p class="ayuda">${R.s.n}${R.q ? ' con ' + EQUIPO[R.q].n : ''}</p>
-      <div class="dias" role="group" aria-label="Día">${dias.map((d, k) => `<button data-d="${k}" aria-pressed="${d.toDateString() === R.dia.toDateString()}"><small>${NOMBRES_DIA[d.getDay()]}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0, 3)}</small></button>`).join('')}</div>
-      <div class="grupo-sel">Horas libres el ${DIAS_LARGOS[R.dia.getDay()]} ${R.dia.getDate()}</div>
+    const hs = R.dia ? horasDe(R.dia, R.s, R.q) : [];
+    c.innerHTML = `<h3 id="titulo-paso">¿Qué día y a qué hora?</h3><p class="ayuda">${esc(R.s.nombre)}${R.q ? ' con ' + esc(EQ[R.q].nombre) : ''}</p>
+      <div class="dias" role="group" aria-label="Día">${dias.map((d, k) => `<button data-d="${k}" aria-pressed="${R.dia && d.toDateString() === R.dia.toDateString()}"><small>${ND[d.getDay()]}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0, 3)}</small></button>`).join('')}</div>
+      ${R.dia ? `<div class="grupo-sel">Horas libres el ${DL[R.dia.getDay()]} ${R.dia.getDate()}</div>` : ''}
       ${hs.length ? `<div class="horas" role="group" aria-label="Hora">${hs.map(m => `<button data-h="${m}" aria-pressed="${R.hora === m}">${hm(m)}</button>`).join('')}</div>` : `<p class="vacio">Ese día ya está completo. Prueba otro.</p>`}`;
     pie.innerHTML = `<button class="boton" id="seguir" ${R.hora !== null ? '' : 'disabled'}>Seguir</button>`;
-    const sel = c.querySelector('.dias [aria-pressed="true"]'); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const sel = $('.dias [aria-pressed="true"]', c); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   } else if (R.paso === 3) {
     c.innerHTML = `<h3 id="titulo-paso">Tus datos</h3><p class="ayuda">Solo para confirmarte la cita.</p>
-      <div class="resumen"><b>${R.s.n}</b><br>${DIAS_LARGOS[R.dia.getDay()]} ${R.dia.getDate()} de ${MESES[R.dia.getMonth()]}, a las ${hm(R.hora)}<br>${R.q ? 'Con ' + EQUIPO[R.q].n : 'Sin preferencia'} · ${R.s.p}</div>
-      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" value="${R.nombre}"></div>
-      <div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="${R.tel}"></div><div class="error" id="err" hidden></div>
+      <div class="resumen"><b>${esc(R.s.nombre)}</b><br>${DL[R.dia.getDay()]} ${R.dia.getDate()} de ${MESES[R.dia.getMonth()]}, a las ${hm(R.hora)}<br>${R.q ? 'Con ' + esc(EQ[R.q].nombre) : 'Sin preferencia'} · ${esc(R.s.precio)}</div>
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" value="${esc(R.nombre)}"></div>
+      <div class="campo"><label for="tel-cita">Teléfono</label><input id="tel-cita" type="tel" inputmode="tel" autocomplete="tel" value="${esc(R.tel)}"></div><div class="error" id="err" hidden></div>
       <p class="ayuda" style="margin:0">Si te surge algo, cambias o cancelas tu cita desde el enlace que te llega, sin llamar.</p>`;
     pie.innerHTML = `<button class="boton" id="seguir">Confirmar cita</button>`;
-    c.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { $('#err').hidden = true; }));
+    $$('input', c).forEach(i => i.addEventListener('input', () => { $('#err').hidden = true; }));
   } else {
-    c.innerHTML = `<div class="hecho-ok"><img src="web/marca/kalma-simbolo.svg" alt="" width="96" height="96"><h3 id="titulo-paso">Cita confirmada</h3><p class="ayuda">Te esperamos, ${R.nombre.split(' ')[0]}.</p>
-      <div class="resumen"><b>${R.s.n}</b><br>${DIAS_LARGOS[R.dia.getDay()]} ${R.dia.getDate()} de ${MESES[R.dia.getMonth()]}, a las ${hm(R.hora)}<br>${R.q ? 'Con ' + EQUIPO[R.q].n : 'Con el equipo de Kalma'}<br>Calle Martín de Torres, 4, Elche</div>
+    c.innerHTML = `<div class="hecho-ok"><img src="web/marca/kalma-simbolo.svg" alt="" width="96" height="96"><h3 id="titulo-paso">Cita confirmada</h3><p class="ayuda">Te esperamos, ${esc(R.nombre.split(' ')[0])}.</p>
+      <div class="resumen"><b>${esc(R.s.nombre)}</b><br>${DL[R.dia.getDay()]} ${R.dia.getDate()} de ${MESES[R.dia.getMonth()]}, a las ${hm(R.hora)}<br>${R.q ? 'Con ' + esc(EQ[R.q].nombre) : 'Con el equipo de Kalma'}<br>${esc(K.salon.calle)}, Elche</div>
       <p class="ayuda">Guárdala en tu calendario y tu móvil te avisará el día antes y dos horas antes.</p></div>`;
     pie.innerHTML = `<button class="boton" id="calendario">Guardar en mi calendario</button>`;
   }
@@ -638,12 +799,13 @@ $('#cuerpo').addEventListener('click', e => {
 $('#pie-hoja').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   if (b.id === 'calendario') return guardarCalendario();
-  if (R.paso === 1 && R.q === '') R.q = '';
   if (R.paso === 3) {
-    R.nombre = $('#nombre').value.trim(); R.tel = $('#tel').value.replace(/\s/g, '');
+    R.nombre = $('#nombre').value.trim(); R.tel = $('#tel-cita').value.replace(/\s/g, '');
     const err = $('#err');
     if (R.nombre.length < 2) { err.hidden = false; err.textContent = 'Escribe tu nombre.'; return $('#nombre').focus(); }
-    if (!/^(\+34)?[6789]\d{8}$/.test(R.tel)) { err.hidden = false; err.textContent = 'Escribe un teléfono de 9 cifras.'; return $('#tel').focus(); }
+    if (!/^(\+34)?[6789]\d{8}$/.test(R.tel)) { err.hidden = false; err.textContent = 'Escribe un teléfono de 9 cifras.'; return $('#tel-cita').focus(); }
+    const lista = citas(); lista.push({ id: Date.now().toString(36), servicio: R.s.id, nombreServicio: R.s.nombre, precio: R.s.precio, min: R.s.min, con: R.q || '', dia: iso(R.dia), hora: R.hora, nombre: R.nombre, tel: R.tel, creada: new Date().toISOString(), estado: 'confirmada', origen: 'web' });
+    try { localStorage.setItem('kalma-citas', JSON.stringify(lista)); } catch (x) { }
   }
   R.paso++; pintarPaso();
 });
@@ -652,7 +814,7 @@ function guardarCalendario() {
   const d = R.dia, ini = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(R.hora / 60), R.hora % 60), fin = new Date(ini.getTime() + R.s.min * 60000);
   const f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00';
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalma Beauty Concept//Reservas//ES', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@kalma', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(ini), 'DTEND:' + f(fin),
-    'SUMMARY:' + R.s.n + ' en Kalma', 'LOCATION:Calle Martín de Torres 4\\, 03202 Elche', 'DESCRIPTION:Para cambiar la cita: ' + TEL,
+    'SUMMARY:' + R.s.nombre + ' en Kalma', 'LOCATION:' + K.salon.calle.replace(/,/g, '\\,') + '\\, ' + K.salon.ciudad, 'DESCRIPTION:Para cambiar la cita: ' + K.salon.telefono,
     'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana tienes cita en Kalma', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Tu cita en Kalma es en 2 horas', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'cita-kalma.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -661,66 +823,214 @@ function abrirReserva(id) {
   Object.assign(R, { paso: 0, s: null, q: null, dia: null, hora: null });
   if (id) { R.s = S.find(s => s.id === id) || null; if (R.s) R.paso = 1; }
   const capa = $('#capa'); capa.hidden = false; requestAnimationFrame(() => capa.classList.add('abierta'));
-  document.body.style.overflow = 'hidden'; pintarPaso(); setTimeout(() => $('#cerrar').focus(), 50);
+  document.body.style.overflow = 'hidden'; if (lenis) lenis.stop(); pintarPaso(); setTimeout(() => $('#cerrar').focus(), 50);
 }
-function cerrarReserva() { const capa = $('#capa'); capa.classList.remove('abierta'); document.body.style.overflow = ''; setTimeout(() => { capa.hidden = true; }, 200); }
+function cerrarReserva() { const capa = $('#capa'); capa.classList.remove('abierta'); document.body.style.overflow = ''; if (lenis) lenis.start(); setTimeout(() => { capa.hidden = true; }, 250); }
 $('#cerrar').addEventListener('click', () => { history.length > 1 && antesDeReservar !== null ? history.back() : (location.hash = antesDeReservar || ''); });
 $('#capa').addEventListener('click', e => { if (e.target.id === 'capa') $('#cerrar').click(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#capa').hidden) $('#cerrar').click(); });
 
-// ---------- direcciones: inicio, #servicio/x, #reservar[/x] (solo hashchange) ----------
-const posiciones = {};
-let vistaAnterior = '';
+/* ================= movimiento ================= */
+let lenis = null;
+const partir = (el, modo) => {
+  if (el.dataset.partido) return $$('.letra,.palabra', el);
+  el.dataset.partido = '1'; const out = [];
+  const nodos = [...el.childNodes]; el.innerHTML = '';
+  nodos.forEach(n => {
+    if (n.nodeType === 1 && n.tagName === 'BR') { el.appendChild(document.createElement('br')); return; }
+    String(n.textContent).split(/(\s+)/).forEach(w => {
+      if (!w) return; if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(' ')); return; }
+      const pal = document.createElement('span'); pal.className = 'pal';
+      if (modo === 'palabras') { pal.classList.add('palabra'); pal.textContent = w; out.push(pal); }
+      else [...w].forEach(ch => { const r = document.createElement('span'); r.className = 'recorte'; const l = document.createElement('span'); l.className = 'letra'; l.textContent = ch; r.appendChild(l); pal.appendChild(r); out.push(l); });
+      el.appendChild(pal);
+    });
+  });
+  if (modo !== 'palabras') el.setAttribute('aria-label', el.textContent);
+  return out;
+};
+const cab = $('#cabecera');
+let ultimoY = 0;
+const alBajar = y => { cab.classList.toggle('solida', y > 20); cab.classList.toggle('escondida', y > 500 && y > ultimoY + 4 && $('#capa').hidden); if (y < ultimoY - 4) cab.classList.remove('escondida'); ultimoY = y; };
+addEventListener('scroll', () => alBajar(scrollY), { passive: true });
+
+const giro = { abrir: 0, cerrar: 0 };
+if (MOVER) {
+  gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(0);
+  document.documentElement.classList.add('con-pin');
+  if (FINO && window.Lenis) {
+    lenis = new Lenis({ duration: 1.1 }); document.documentElement.classList.add('lenis');
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href');
+      if (h.length < 2 || /^#(reservar|servicio\/)/.test(h) || !$('#ficha').hidden) return;
+      const d = document.getElementById(h.slice(1)); if (!d) return; e.preventDefault(); lenis.scrollTo(d, { duration: 1.3, offset: h === '#trabajos' ? 0 : -10 }); history.replaceState(null, '', h);
+    });
+  }
+  // entrada de la portada
+  gsap.from(partir($('#titulo-portada')), { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .035, delay: .15 });
+  gsap.from('.texto-portada .frase, .texto-portada .acciones, .texto-portada .nota-google', { y: 24, opacity: 0, duration: .9, ease: 'power3.out', stagger: .09, delay: .55 });
+  gsap.from('.controles', { y: 16, opacity: 0, duration: .8, ease: 'power3.out', delay: 1.6 });
+  gsap.from('.cabecera .envoltura > *', { y: -14, opacity: 0, duration: .7, ease: 'power3.out', stagger: .08, delay: .3 });
+  gsap.to(giro, { abrir: 1, duration: 2, ease: 'power3.inOut', delay: .7 });
+  gsap.fromTo('#espejo', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(50% at 50% 50%)', duration: 1.7, ease: 'power3.inOut', delay: .85, clearProps: 'clipPath' });
+  // al salir de la portada, la luna se cierra sobre el espejo
+  gsap.timeline({ scrollTrigger: { trigger: '#portada', start: 'top top', end: 'bottom top', scrub: true } })
+    .to(giro, { cerrar: 1, ease: 'none' }, 0)
+    .to('.texto-portada', { yPercent: -18, opacity: .2, ease: 'none' }, 0)
+    .to('#escena', { yPercent: 10, scale: .92, ease: 'none' }, 0);
+  ScrollTrigger.create({ trigger: '#portada', start: 'top top', end: 'bottom top', onLeave: () => escena.classList.add('cerrada'), onEnterBack: () => escena.classList.remove('cerrada') });
+  // tiras de servicios
+  $$('[data-tira]').forEach(t => {
+    const s = +t.dataset.tira, rango = () => Math.max(0, t.scrollWidth / 2 - innerWidth * .2);
+    gsap.fromTo(t, { x: () => s < 0 ? 0 : -rango() }, { x: () => s < 0 ? -rango() : 0, ease: 'none', scrollTrigger: { trigger: '#tiras', start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+  });
+  // títulos: las letras suben
+  $$('main [data-partir]:not(#titulo-portada)').forEach(h => gsap.from(partir(h), { yPercent: 115, duration: .9, ease: 'power4.out', stagger: .022, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
+  // texto que se enciende palabra a palabra
+  $$('[data-encender]').forEach(p => gsap.fromTo(partir(p, 'palabras'), { opacity: .14 }, { opacity: 1, ease: 'none', stagger: .5, scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true } }));
+  // retrato con profundidad
+  $$('[data-vel]').forEach(a => gsap.fromTo(a, { y: -(+a.dataset.vel) }, { y: +a.dataset.vel, ease: 'none', scrollTrigger: { trigger: '#eli', start: 'top bottom', end: 'bottom top', scrub: .8 } }));
+  gsap.from('#equipo > div', { y: 30, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '#equipo', start: 'top 88%', once: true } });
+  // láminas que suben y se abren
+  $$('[data-hoja]').forEach(h => gsap.fromTo(h, { '--recorte': '5%' }, { '--recorte': '0%', ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'top 35%', scrub: true } }));
+  // apartados de servicios
+  gsap.from('.familia', { y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: '#familias', start: 'top 85%', once: true } });
+  // trabajos: la pista pasa de lado
+  const pista = $('#pista'), rangoP = () => Math.max(0, pista.scrollWidth - innerWidth);
+  gsap.to(pista, { x: () => -rangoP(), ease: 'none', scrollTrigger: { trigger: '#trabajos', start: 'top top', end: () => '+=' + rangoP(), pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1,
+    onUpdate: st => { const n = Math.min(TR.length, Math.max(1, Math.round(st.progress * (TR.length - 1)) + 1)); $('#cont-n').textContent = String(n).padStart(2, '0'); $('#cont-barra').style.setProperty('--p', st.progress); } } });
+  $$('.obra img').forEach(im => gsap.fromTo(im, { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#trabajos', start: 'top top', end: () => '+=' + rangoP(), scrub: true } }));
+  // productos: los botes se colocan en la balda
+  gsap.from('.bote', { y: 80, opacity: 0, duration: 1, ease: 'power3.out', stagger: .09, scrollTrigger: { trigger: '#botes', start: 'top 85%', once: true } });
+  gsap.from('#balda', { scaleX: 0, duration: 1.2, ease: 'power3.inOut', scrollTrigger: { trigger: '#botes', start: 'top 85%', once: true } });
+  // opiniones: la nota cuenta
+  const nota = parseFloat(String(K.portada.nota).replace(',', '.')), cont = { v: 0 };
+  if (!isNaN(nota)) gsap.to(cont, { v: nota, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#cifra', start: 'top 85%', once: true }, onUpdate: () => { $('#cifra').textContent = cont.v.toFixed(1).replace('.', ','); } });
+  $$('.citas li').forEach((li, i, t) => { if (i < t.length - 1) gsap.to(li, { scale: .94, filter: 'brightness(.9)', ease: 'none', scrollTrigger: { trigger: t[i + 1], start: 'top bottom', end: 'top 30%', scrub: true } }); });
+  // vales: la cifra rueda
+  const rec = { v: 0 }, recibe = V.promo ? +V.promo.recibe : 0;
+  if (recibe) gsap.to(rec, { v: recibe, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '#promo', start: 'top 85%', once: true }, onUpdate: () => { $('#recibe').textContent = Math.round(rec.v); } });
+  gsap.from('#vale-3d img', { y: 80, rotate: -9, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#vales', start: 'top 70%', once: true } });
+  // final: el patrón se mueve
+  gsap.fromTo('#fondo-final', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '#cita', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener('load', () => { colocarBalda(); ScrollTrigger.refresh(); });
+} else { giro.abrir = 1; }
+// el vale se inclina con el ratón
+if (FINO && !QUIETO) { const v = $('#vale-3d'), im = $('img', v); v.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(); im.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg'); im.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 16 + 'deg'); }); v.addEventListener('pointerleave', () => { im.style.removeProperty('--ry'); im.style.removeProperty('--rx'); }); }
+
+/* ================= 3D: la luna del logo se abre como un espejo de bolsillo ================= */
+(function () {
+  if (!window.THREE || QUIETO) return;
+  const lienzo = $('#luna3d'); let r;
+  try { r = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return; }
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, FINO ? 2 : 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.02;
+  function entorno() {
+    const e = new THREE.Scene(); e.background = new THREE.Color(0x2a2624);
+    const pl = new THREE.PlaneGeometry(1, 1);
+    const panel = (c, f, x, y, z, an, al) => { const m = new THREE.Mesh(pl, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(f), side: THREE.DoubleSide })); m.position.set(x, y, z); m.scale.set(an, al, 1); m.lookAt(0, 0, 0); e.add(m); };
+    panel(0xfff6ee, 6, 0, 9, 3, 12, 6); panel(0xe9f0ee, 4, -9, 2, 4, 5, 9); panel(0xffffff, 3, 9, 3, 2, 4, 9); panel(0xd6c7bd, 2.4, 0, -8, 2, 12, 4); panel(0xffffff, 1.4, 0, 1, 11, 7, 7);
+    const pm = new THREE.PMREMGenerator(r), t = pm.fromScene(e, .04).texture; pm.dispose(); return t;
+  }
+  // las dos mitades salen del trazado del logo (versión luna): círculo partido por la onda
+  const bez = (p0, p1, p2, p3, t) => { const u = 1 - t; return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; };
+  const L = p => [(p[0] - 128) / 110, -(p[1] - 128) / 110];
+  function mitad(curva, arriba) {
+    const pts = []; for (let i = 0; i <= 600; i++) { const q = L(bez(...curva, i / 600)); if (Math.hypot(q[0], q[1]) < 1) pts.push(q); }
+    const aD = Math.atan2(pts[0][1], pts[0][0]), aI = Math.atan2(pts[pts.length - 1][1], pts[pts.length - 1][0]);
+    const s = new THREE.Shape(); s.moveTo(Math.cos(aD), Math.sin(aD)); pts.forEach(p => s.lineTo(p[0], p[1]));
+    let a0 = aI, a1 = aD; if (arriba) { if (a1 > a0) a1 -= Math.PI * 2; } else { if (a1 < a0) a1 += Math.PI * 2; }
+    for (let i = 0; i <= 120; i++) { const a = a0 + (a1 - a0) * i / 120; s.lineTo(Math.cos(a), Math.sin(a)); }
+    const g = new THREE.ExtrudeGeometry(s, { depth: .1, bevelEnabled: true, bevelThickness: .035, bevelSize: .028, bevelOffset: -.028, bevelSegments: 5, curveSegments: 1 });
+    g.computeVertexNormals(); return g;
+  }
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xC6CFCD, roughness: .32, metalness: .05, clearcoat: 1, clearcoatRoughness: .16, sheen: .3, sheenColor: new THREE.Color(0xffffff) });
+  const escenaG = new THREE.Scene(); escenaG.environment = entorno();
+  const luz = new THREE.DirectionalLight(0xffffff, 1.1); luz.position.set(-2, 4, 6); escenaG.add(luz);
+  const gArr = mitad([[256, 145.9], [164, 187.25], [82, 45.25], [0, 105.9]], true), gAb = mitad([[256, 150.1], [164, 204.75], [82, 62.75], [0, 110.1]], false);
+  const pieza = g => { const m = new THREE.Mesh(g, mat); m.geometry.translate(0, 0, -.05); return m; };
+  const arriba = pieza(gArr), abajo = pieza(gAb), todo = new THREE.Group(); todo.add(arriba, abajo); escenaG.add(todo);
+  const K3 = 1.5, cam = new THREE.PerspectiveCamera(28, 1, .1, 50);
+  cam.position.set(0, 0, K3 / Math.tan(28 * Math.PI / 360)); cam.lookAt(0, 0, 0);
+  function medir() { const w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  medir(); new ResizeObserver(() => { medir(); forzar = true; pintar(); }).observe(escena);
+  const raton = { x: 0, y: 0 }, suave = { x: 0, y: 0 };
+  if (FINO) addEventListener('pointermove', e => { raton.x = e.clientX / innerWidth * 2 - 1; raton.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const reloj = new THREE.Clock(); let visible = true, enMarcha = false, ultima = '', forzar = true;
+  function pintar() {
+    const t = reloj.getElapsedTime(), movil = innerWidth < 900;
+    suave.x += (raton.x - suave.x) * .05; suave.y += (raton.y - suave.y) * .05;
+    const o = giro.abrir * (1 - giro.cerrar), resp = FINO ? Math.sin(t * .9) * .025 * o : 0, k = movil ? .8 : 1;
+    arriba.position.set(.2 * o * k, (.27 * o + resp) * k, 0); abajo.position.set(-.2 * o * k, (-.27 * o - resp) * k, 0);
+    arriba.rotation.set(-.38 * o + resp, .3 * o, -.09 * o); abajo.rotation.set(.38 * o - resp, -.3 * o, -.09 * o);
+    todo.rotation.y = suave.x * .16 + (FINO ? Math.sin(t * .5) * .04 * o : 0); todo.rotation.x = suave.y * .1;
+    const clave = [o, suave.x, suave.y, FINO ? t : 0].map(v => v.toFixed(3)).join();
+    if (clave === ultima && !forzar) return; ultima = clave; forzar = false;
+    r.render(escenaG, cam);
+  }
+  function bucle() { if (!visible || document.hidden) { enMarcha = false; return; } pintar(); requestAnimationFrame(bucle); }
+  function arrancar() { if (!enMarcha && visible && !document.hidden) { enMarcha = true; requestAnimationFrame(bucle); } }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; arrancar(); }).observe(escena);
+  document.addEventListener('visibilitychange', arrancar);
+  pintar(); arrancar();
+})();
+
+/* ================= direcciones: inicio, #servicio/x, #reservar[/x] ================= */
+const posiciones = {}; let vistaAnterior = '';
 function ruta() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('reservar')) { if (antesDeReservar === null) antesDeReservar = vistaAnterior; abrirReserva(h.split('/')[1]); return; }
   if (!$('#capa').hidden) cerrarReserva();
   antesDeReservar = null;
   if (h.startsWith('servicio/') && ficha(h.split('/')[1])) {
-    if (!vistaAnterior.startsWith('servicio/')) posiciones.inicio = posiciones.inicio ?? scrollY;
-    $('#inicio').hidden = true; $('#ficha').hidden = false; scrollTo({ top: 0, behavior: 'instant' });
+    if (!vistaAnterior.startsWith('servicio/')) posiciones.inicio = scrollY;
+    if (MOVER) ScrollTrigger.getAll().forEach(st => st.disable(false));
+    $('#inicio').hidden = true; $('#ficha').hidden = false; $('#flotantes').classList.remove('oculto');
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); scrollTo({ top: 0, behavior: 'instant' });
+    if (MOVER) gsap.from('#ficha .ojo, #ficha .rejilla > div:last-child > *', { y: 30, opacity: 0, duration: .7, ease: 'power3.out', stagger: .06, clearProps: 'all' });
   } else {
     const deFicha = !$('#ficha').hidden; $('#ficha').hidden = true; $('#inicio').hidden = false; document.title = TITULO;
-    if (deFicha && !h) { scrollTo({ top: posiciones.inicio || 0, behavior: 'instant' }); }
-    else if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView({ behavior: deFicha ? 'instant' : 'smooth' });
-    posiciones.inicio = null;
+    if (deFicha && MOVER) { ScrollTrigger.getAll().forEach(st => st.enable()); ScrollTrigger.refresh(); }
+    const destino = h && document.getElementById(h);
+    if (deFicha && !destino) { const y = posiciones.inicio || 0; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); scrollTo({ top: y, behavior: 'instant' }); }
+    else if (destino && (deFicha || !lenis)) { if (lenis) lenis.scrollTo(destino, { immediate: deFicha, force: true }); else destino.scrollIntoView({ behavior: deFicha ? 'instant' : 'smooth' }); }
   }
   vistaAnterior = h;
 }
 addEventListener('hashchange', ruta); ruta();
 
-// ---------- botones flotantes: ocultos mientras se ve el hero ----------
-new IntersectionObserver(([e]) => $('#flotantes').classList.toggle('oculto', e.isIntersecting && $('#ficha').hidden), { threshold: .25 }).observe($('.hero'));
-addEventListener('hashchange', () => { if (!$('#ficha').hidden) $('#flotantes').classList.remove('oculto'); });
+/* botones flotantes: ocultos en la portada */
+new IntersectionObserver(([e]) => $('#flotantes').classList.toggle('oculto', e.isIntersecting && $('#ficha').hidden), { threshold: .2 }).observe($('#portada'));
 
-// ---------- aparecer ----------
-const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
-
-// ---------- asistente (responde solo con datos comprobados del salón) ----------
+/* ================= asistente (solo datos del salón) ================= */
+const horarioTxt = () => filasHorario().map(f => f.nombre + ', ' + (f.txt === 'Cerrado' ? 'cerrado' : 'de ' + f.txt.replace(' a ', ' a '))).join('; ') + '.';
+const precio = id => (S.find(s => s.id === id) || {}).precio || '';
 const RESP = [
-  [/horari|abr|cierr|hora(s)? (abr|cierr)|lunes|domingo|sábado|sabado/, 'Abrimos de martes a viernes de 9:30 a 20:00 y los sábados de 9:30 a 14:00. Domingo y lunes, cerrado.'],
-  [/dónde|donde|direcci|llegar|calle|ubica/, 'Estamos en la calle Martín de Torres, 4, en Elche (03202).'],
-  [/balayage|mecha|babylight|contouring/, 'Las mechas balayage y babylights cuestan desde 65 €, y el contouring desde 62 €. El balayage lleva unas 2 horas.'],
-  [/extensi/, 'Trabajamos extensiones adhesivas de pelo natural, de 30 a 60 cm. Primero hacemos una valoración gratis en el salón y te damos el presupuesto.'],
-  [/alisad|keratina|vegano/, 'El alisado con keratina cuesta desde 100 € y el vegano con ácido hialurónico desde 120 €. Llevan de 2 horas y media a 4 horas.'],
-  [/tinte|color|canas|raíz|raiz/, 'El tinte en raíz con lavado cuesta desde 22 €, el ecológico desde 25 € y el baño de color desde 22 €.'],
-  [/corte|cortar/, 'El corte con lavado cuesta desde 15 € con el pelo corto y desde 18 € con el pelo medio o largo.'],
-  [/uña|manicura|pedicura|semiperm/, 'La manicura semipermanente cuesta desde 18 €, la exprés desde 9 € y la pedicura completa desde 21 €.'],
-  [/ceja|pestañ|lifting|facial|limpieza/, 'Laminación de cejas, 25 €; lifting de pestañas, 30 €; limpieza facial profunda, 60 €.'],
-  [/madero|presoter|masaje|quiro|reflexo/, 'Maderoterapia desde 35 € (bono de 8 sesiones, 280 €). Quiromasaje de 1 hora, 45 €. Presoterapia desde 9 €.'],
-  [/vale|regalo|tarjeta/, 'Esta Navidad, la tarjeta regalo de 100 € lleva 15 € más de regalo. La pides por WhatsApp al 614 58 10 77.'],
-  [/reserv|cita|pedir/, 'Puedes pedir cita aquí mismo: pulsa «Pedir cita», eliges servicio, con quién y la hora.'],
-  [/tel|llamar|whats|contact/, 'Nos tienes en el 614 58 10 77, por llamada o WhatsApp.'],
-  [/eli|quién|quien|equipo/, 'Eli (Elisabet Almagro) lleva más de 25 años de oficio; Begoña hace manicura y pedicura, y Vanesa, maderoterapia.'],
+  [/horari|abr|cierr|lunes|domingo|sábado|sabado/, () => 'Nuestro horario: ' + horarioTxt()],
+  [/dónde|donde|direcci|llegar|calle|ubica/, () => 'Estamos en ' + K.salon.calle + ', ' + K.salon.ciudad + '.'],
+  [/balayage|mecha|babylight|contouring/, () => 'Mechas balayage ' + precio('balayage') + ', babylights ' + precio('babylights') + ' y contouring ' + precio('contouring') + '.'],
+  [/extensi/, () => 'Trabajamos extensiones adhesivas de pelo natural, de 30 a 60 cm. Primero hacemos una valoración gratis en el salón y te damos el presupuesto.'],
+  [/alisad|keratina|vegano/, () => 'Alisado con keratina ' + precio('keratina') + ' y vegano con ácido hialurónico ' + precio('vegano') + '.'],
+  [/tinte|color|canas|raíz|raiz/, () => 'Tinte en raíz con lavado ' + precio('tinte-raiz') + ', ecológico ' + precio('tinte-ecologico') + ' y baño de color ' + precio('bano-color') + '.'],
+  [/corte|cortar/, () => 'Corte y lavado ' + precio('corte') + '.'],
+  [/uña|manicura|pedicura|semiperm/, () => 'Manicura semipermanente ' + precio('manicura-semi') + ', exprés ' + precio('manicura-expres') + ' y pedicura completa ' + precio('pedicura') + '.'],
+  [/ceja|pestañ|lifting|facial|limpieza/, () => 'Laminación de cejas ' + precio('laminacion') + ', lifting de pestañas ' + precio('lifting') + ', limpieza facial ' + precio('facial') + '.'],
+  [/madero|presoter|masaje|quiro|reflexo/, () => 'Maderoterapia ' + precio('maderoterapia') + ', quiromasaje de 1 hora ' + precio('quiromasaje') + ', presoterapia ' + precio('presoterapia') + '.'],
+  [/producto|champ|nvnt|mascarilla|k18|comprar/, () => 'En el salón tenemos ' + K.productos.map(p => p.marca + ' ' + p.nombre + ' (' + p.precio + ')').join(', ') + '. Te los guardamos si nos escribes por WhatsApp.'],
+  [/vale|regalo|tarjeta/, () => (V.promo && V.promo.activa ? V.promo.texto + ' ' : '') + 'Lo pides por WhatsApp al ' + K.salon.telefono + '.'],
+  [/reserv|cita|pedir/, () => 'Puedes pedir cita aquí mismo: pulsa «Pedir cita», eliges servicio, con quién y la hora.'],
+  [/tel|llamar|whats|contact/, () => 'Nos tienes en el ' + K.salon.telefono + ', por llamada o WhatsApp.'],
+  [/eli|quién|quien|equipo/, () => K.equipo.map(p => p.nombre + ': ' + p.que.toLowerCase()).join('. ') + '.']
 ];
-function responder(t) { t = t.toLowerCase(); const r = RESP.find(([re]) => re.test(t)); return r ? r[1] : 'Eso prefiero que te lo diga Eli directamente: llámanos o escríbenos al 614 58 10 77.'; }
-function decir(texto, quienDice) { const m = document.createElement('div'); m.className = 'm ' + quienDice; m.textContent = texto; $('#mensajes').appendChild(m); $('#mensajes').scrollTop = 1e6; }
-$('#sugerencias').innerHTML = ['Horario', 'Precio del balayage', 'Extensiones', 'Vales regalo'].map(s => `<button type="button">${s}</button>`).join('');
+const responder = t => { t = t.toLowerCase(); const r = RESP.find(([re]) => re.test(t)); return r ? r[1]() : 'Eso prefiero que te lo diga Eli directamente: llámanos o escríbenos al ' + K.salon.telefono + '.'; };
+const decir = (texto, q) => { const m = document.createElement('div'); m.className = 'm ' + q; m.textContent = texto; $('#mensajes').appendChild(m); $('#mensajes').scrollTop = 1e6; };
+$('#sugerencias').innerHTML = ['Horario', 'Precio del balayage', 'Productos', 'Vales regalo'].map(s => `<button type="button">${s}</button>`).join('');
 $('#sugerencias').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { decir(b.textContent, 'yo'); setTimeout(() => decir(responder(b.textContent), 'ella'), 300); } });
 $('#form-chat').addEventListener('submit', e => { e.preventDefault(); const t = $('#pregunta').value.trim(); if (!t) return; decir(t, 'yo'); $('#pregunta').value = ''; setTimeout(() => decir(responder(t), 'ella'), 300); });
-$('#abrir-chat').addEventListener('click', () => { const ch = $('#chat'); ch.hidden = !ch.hidden; if (!ch.hidden && !$('#mensajes').children.length) decir('Hola, soy el asistente de Kalma. Te cuento precios, horario o cómo pedir cita.', 'ella'); if (!ch.hidden) $('#pregunta').focus({ preventScroll: true }); });
+$('#abrir-chat').addEventListener('click', () => { const ch = $('#chat'); ch.hidden = !ch.hidden; if (!ch.hidden && !$('#mensajes').children.length) decir('Hola, soy el asistente de Kalma. Te cuento precios, horario, productos o cómo pedir cita.', 'ella'); if (!ch.hidden) $('#pregunta').focus({ preventScroll: true }); });
 $('#cerrar-chat').addEventListener('click', () => { $('#chat').hidden = true; });
+});
 </script>
 
 <div style="background:#101010;color:#9a9a9a;font:13px/1.5 system-ui,sans-serif;padding:14px 20px;text-align:center;border-top:1px solid #2f2f2f">
