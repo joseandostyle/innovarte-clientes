@@ -907,7 +907,7 @@ if (MOVER) {
   // opiniones: la nota cuenta
   const nota = parseFloat(String(K.portada.nota).replace(',', '.')), cont = { v: 0 };
   if (!isNaN(nota)) gsap.to(cont, { v: nota, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '#cifra', start: 'top 85%', once: true }, onUpdate: () => { $('#cifra').textContent = cont.v.toFixed(1).replace('.', ','); } });
-  $$('.citas li').forEach((li, i, t) => { if (i < t.length - 1) gsap.to(li, { scale: .94, filter: 'brightness(.9)', ease: 'none', scrollTrigger: { trigger: t[i + 1], start: 'top bottom', end: 'top 30%', scrub: true } }); });
+  $$('.citas li').forEach((li, i, t) => { if (i < t.length - 1) gsap.fromTo(li, { scale: 1, filter: 'brightness(1)' }, { scale: .94, filter: 'brightness(.92)', ease: 'none', scrollTrigger: { trigger: t[i + 1], start: 'top bottom', end: 'top 30%', scrub: true } }); });
   // vales: la cifra rueda
   const rec = { v: 0 }, recibe = V.promo ? +V.promo.recibe : 0;
   if (recibe) gsap.to(rec, { v: recibe, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '#promo', start: 'top 85%', once: true }, onUpdate: () => { $('#recibe').textContent = Math.round(rec.v); } });
