@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel · Cerramientos Candela</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../web/marca/candela-simbolo.svg">
+<style>
+@font-face{font-family:"Red Hat Display";src:url(../web/letra/Red-Hat-Display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(../web/letra/Red-Hat-Text.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--granate:#851E31;--negro:#0A0A0A;--cal:#F5F4F1;--gris:#585C61;--raya:rgba(10,10,10,.13);--t:"Red Hat Display",system-ui,sans-serif;--c:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--cal);color:#1B1C1E;font:400 16px/1.5 var(--c);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3{font-family:var(--t);margin:0;letter-spacing:-.015em;line-height:1.1}
+.cab{position:sticky;top:0;z-index:20;background:var(--negro);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px}
+.cab img{height:26px;width:auto}
+.cab b{font-family:var(--t);font-weight:700;font-size:16px;margin-left:4px;color:#C9CDD1}
+.cab .der{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid var(--negro);background:#fff;font-weight:600;font-size:15px;border-radius:2px;text-decoration:none;color:var(--negro);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-g{background:var(--granate);border-color:var(--granate);color:#fff}
+.cab .btn{border-color:#fff;background:transparent;color:#fff}
+.cab .btn-g{background:var(--granate);border-color:var(--granate)}
+.btn[disabled]{opacity:.45;cursor:default}
+.marco{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 68px)}
+@media (min-width:900px){.marco{grid-template-columns:230px minmax(0,1fr)}}
+nav.pestanas{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--raya);background:#fff;scrollbar-width:none}
+@media (min-width:900px){nav.pestanas{flex-direction:column;border-bottom:0;border-right:1px solid var(--raya);padding:18px 12px}}
+nav.pestanas button{border:0;background:none;text-align:left;padding:10px 12px;min-height:44px;font-weight:600;white-space:nowrap;border-radius:2px;display:flex;justify-content:space-between;gap:10px}
+nav.pestanas button[aria-current="true"]{background:var(--cal);box-shadow:inset 3px 0 0 var(--granate)}
+nav.pestanas small{background:var(--granate);color:#fff;font-size:12px;padding:1px 7px;border-radius:9px;align-self:center}
+main{padding:22px 18px 120px;max-width:980px;width:100%}
+@media (min-width:900px){main{padding:34px 40px 120px}}
+main h1{font-size:30px;font-weight:800}
+.ayuda{color:var(--gris);margin-top:6px;max-width:62ch}
+.tarjeta{background:#fff;border:1px solid var(--raya);padding:18px;margin-top:16px}
+.campo{display:grid;gap:5px;margin-top:12px;font-weight:600;font-size:14.5px}
+.campo:first-child{margin-top:0}
+.campo input,.campo textarea,.campo select{font-weight:400;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid #B9BDC1;background:var(--cal);border-radius:2px;width:100%}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--negro);background:#fff}
+.dos{display:grid;gap:12px}
+@media (min-width:640px){.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos .campo{margin-top:0}}
+.fila-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fila-acc .btn{min-height:40px;font-size:14px;padding:0 12px}
+.peq{min-height:36px!important;padding:0 10px!important;font-size:13.5px!important}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.fotos button{position:relative;padding:0;border:2px solid transparent;background:#E6E5E1;aspect-ratio:4/3;overflow:hidden}
+.fotos button img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos button[aria-pressed="true"]{border-color:var(--granate)}
+.fotos button span{position:absolute;left:4px;top:4px;background:var(--granate);color:#fff;font-size:12px;font-weight:700;padding:0 6px}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:18px}
+.resumen button{background:#fff;border:1px solid var(--raya);padding:12px;text-align:left;border-radius:2px}
+.resumen button[aria-pressed="true"]{border-color:var(--negro);box-shadow:inset 0 -3px 0 var(--granate)}
+.resumen b{display:block;font-family:var(--t);font-size:28px;font-weight:900}
+.resumen span{font-size:13.5px;color:var(--gris)}
+.peticion{display:grid;gap:14px}
+@media (min-width:700px){.peticion{grid-template-columns:minmax(0,1fr) 220px}}
+.peticion h3{font-size:20px}
+.peticion .meta{color:var(--gris);font-size:14px;margin-top:2px}
+.peticion dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.peticion dt{color:var(--gris)}
+.peticion dd{margin:0}
+.peticion img{width:100%;max-height:200px;object-fit:cover;border:1px solid var(--raya)}
+.estado{font-size:12.5px;font-weight:700;padding:2px 8px;color:#fff;display:inline-block;margin-left:8px;vertical-align:3px}
+.e-nueva{background:var(--granate)}.e-visita{background:#B26A00}.e-enviado{background:#2F5D8A}.e-aceptado{background:#2E7D4F}.e-perdido{background:#777}
+.vacio{padding:28px;text-align:center;color:var(--gris);background:#fff;border:1px dashed #B9BDC1;margin-top:16px}
+.barra-guardar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--raya);padding:10px 18px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.barra-guardar p{margin-right:auto;color:var(--gris);font-size:14.5px}
+.aviso-demo{background:#FFF6E6;border-left:4px solid #B26A00;padding:12px 14px;margin-top:16px;font-size:14.5px}
+.mover{display:flex;gap:6px;margin-left:auto}
+.cabeza{display:flex;align-items:center;gap:10px}
+.cabeza h3{font-size:18px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;z-index:40;font-weight:600;font-size:15px}
+.toast[hidden]{display:none}
+:focus-visible{outline:2.5px solid var(--granate);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="cab"><img src="../web/marca/candela-logo-horizontal-blanco.svg" alt="Cerramientos Candela" width="157" height="26"><b>Panel</b><div class="der"><a class="btn" id="ver-web" href="#" target="_blank" rel="noopener">Ver la web</a></div></header>
+<div class="marco">
+  <nav class="pestanas" id="pestanas" aria-label="Secciones del panel"></nav>
+  <main id="zona"></main>
+</div>
+<div class="barra-guardar"><p id="estado-guardado">Sin cambios</p><button class="btn" id="deshacer" disabled>Deshacer</button><button class="btn btn-g" id="guardar" disabled>Guardar</button></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="../web/candela-datos.js"></script>
+<script>
+'use strict';
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const FOTOS = 'obra-pergola-lamas obra-cortina-pergola obra-pergola-terraza obra-atico-techo obra-toldo-terraza obra-ventanas obra-techo-cristal obra-bioclimatica obra-barandilla-piscina obra-barandilla-fachada obra-contraventanas p-cortinas p-cortinas-2 p-bioclimatica p-pergocan p-techos p-techo-plano p-techo-inclinado p-ventanas-alu p-ventanas-pvc p-toldos p-toldo-vertical p-toldo-vela p-estores p-mamparas'.split(' ');
+const F = id => '../web/fotos/' + id + '.webp';
+$('#ver-web').href = /\/panel\/(index\.html)?$/.test(location.pathname) ? '../' : '../cerramientos-candela-maqueta-v1-diciembre.html';
+
+const BASE = window.CANDELA_BASE;
+let D = JSON.parse(JSON.stringify(BASE));
+try { const c = JSON.parse(localStorage.getItem('candela-datos') || 'null'); if (c) for (const k in c) D[k] = c[k]; } catch (e) { }
+let guardado = JSON.stringify(D);
+const sucio = () => { const s = JSON.stringify(D) !== guardado; $('#guardar').disabled = !s; $('#deshacer').disabled = !s; $('#estado-guardado').textContent = s ? 'Hay cambios sin guardar' : 'Todo guardado'; };
+function avisar(t) { const x = $('#toast'); x.textContent = t; x.hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => x.hidden = true, 2200); }
+$('#guardar').onclick = () => {
+  const cambios = {}; for (const k in D) if (JSON.stringify(D[k]) !== JSON.stringify(BASE[k])) cambios[k] = D[k];
+  try { if (Object.keys(cambios).length) localStorage.setItem('candela-datos', JSON.stringify(cambios)); else localStorage.removeItem('candela-datos'); guardado = JSON.stringify(D); sucio(); avisar('Guardado. Ya se ve en la web.'); } catch (e) { avisar('No se ha podido guardar'); }
+};
+$('#deshacer').onclick = () => { D = JSON.parse(guardado); pintar(); sucio(); };
+addEventListener('beforeunload', e => { if (JSON.stringify(D) !== guardado) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- presupuestos ---------- */
+const ESTADOS = [['nueva', 'Nuevas'], ['visita', 'Visita'], ['enviado', 'Enviado'], ['aceptado', 'Aceptado'], ['perdido', 'Perdido']];
+const leerP = () => { try { return JSON.parse(localStorage.getItem('candela-presupuestos') || '[]'); } catch (e) { return []; } };
+const guardarP = l => localStorage.setItem('candela-presupuestos', JSON.stringify(l));
+let filtro = 'todas';
+const EJEMPLOS = [
+  { nombre: 'Ejemplo: Marta R.', telefono: '600 000 001', producto: 'Cortinas de cristal', poblacion: 'Elche', medidas: '6 × 2,4 m', mensaje: 'Terraza de un tercero, quiero cerrarla para el invierno.', estado: 'nueva' },
+  { nombre: 'Ejemplo: Paul W.', telefono: '600 000 002', producto: 'Pérgolas bioclimáticas', poblacion: 'Santa Pola', medidas: '5 × 4 m', mensaje: 'Casa con jardín. Prefer English if possible.', estado: 'visita' },
+  { nombre: 'Ejemplo: Antonio G.', telefono: '600 000 003', producto: 'Ventanas de aluminio y PVC', poblacion: 'Crevillente', medidas: '', mensaje: 'Cambiar 6 ventanas del piso.', estado: 'enviado' }
+];
+
+/* ---------- pestañas ---------- */
+const PEST = [
+  ['presupuestos', 'Presupuestos'], ['portada', 'Portada'], ['productos', 'Productos'], ['obras', 'Obras'], ['pasos', 'Cómo trabajamos'],
+  ['opiniones', 'Opiniones'], ['empresa', 'Exposición y contacto'], ['confianza', 'Datos destacados'], ['aviso', 'Aviso de arriba']
+];
+let actual = (location.hash.slice(1) && PEST.some(p => p[0] === location.hash.slice(1))) ? location.hash.slice(1) : 'presupuestos';
+function pintarPestanas() {
+  const nuevas = leerP().filter(p => p.estado === 'nueva').length;
+  $('#pestanas').innerHTML = PEST.map(([id, n]) => `<button type="button" data-id="${id}" aria-current="${id === actual}">${n}${id === 'presupuestos' && nuevas ? `<small>${nuevas}</small>` : ''}</button>`).join('');
+}
+$('#pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; actual = b.dataset.id; history.replaceState(null, '', '#' + actual); pintar(); scrollTo(0, 0); });
+
+/* campos ligados a D por ruta: "portada.titular", "productos.2.nombre" */
+const leer = r => r.split('.').reduce((o, k) => o == null ? o : o[k], D);
+function poner(r, v) { const k = r.split('.'), u = k.pop(), o = k.reduce((x, y) => x[y], D); o[u] = v; sucio(); }
+const campo = (et, r, tipo = 'text', extra = '') => tipo === 'area'
+  ? `<label class="campo">${et}<textarea data-r="${r}" ${extra}>${esc(leer(r))}</textarea></label>`
+  : `<label class="campo">${et}<input type="${tipo}" data-r="${r}" value="${esc(leer(r))}" ${extra}></label>`;
+document.addEventListener('input', e => {
+  const r = e.target.dataset.r; if (!r) return;
+  let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  if (e.target.dataset.lista) v = v.split('\n').map(s => s.trim()).filter(Boolean);
+  poner(r, v);
+});
+const accLista = (r, i, total) => `<div class="mover"><button class="btn peq" data-acc="subir" data-r="${r}" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Subir">↑</button><button class="btn peq" data-acc="bajar" data-r="${r}" data-i="${i}" ${i === total - 1 ? 'disabled' : ''} aria-label="Bajar">↓</button><button class="btn peq" data-acc="quitar" data-r="${r}" data-i="${i}">Quitar</button></div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acc]'); if (!b) return;
+  const acc = b.dataset.acc, r = b.dataset.r, i = +b.dataset.i, l = leer(r);
+  if (acc === 'subir' && i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]];
+  else if (acc === 'bajar' && i < l.length - 1) [l[i + 1], l[i]] = [l[i], l[i + 1]];
+  else if (acc === 'quitar') { if (!confirm('¿Quitar este elemento?')) return; l.splice(i, 1); }
+  else if (acc === 'anadir') l.push(JSON.parse(b.dataset.nuevo));
+  else if (acc === 'foto') { const f = b.dataset.f, fotos = leer(r); const k = fotos.indexOf(f); if (k >= 0) { if (fotos.length > 1) fotos.splice(k, 1); } else fotos.push(f); if (r.endsWith('.fotos')) { const p = leer(r.replace(/\.fotos$/, '')); p.foto = fotos[0]; } }
+  else if (acc === 'unafoto') { poner(r, b.dataset.f); }
+  sucio(); pintar();
+});
+
+function pintar() {
+  pintarPestanas();
+  const z = $('#zona');
+  if (actual === 'presupuestos') {
+    const l = leerP(), cuenta = id => l.filter(p => p.estado === id).length;
+    const vis = filtro === 'todas' ? l : l.filter(p => p.estado === filtro);
+    z.innerHTML = `<h1>Peticiones de presupuesto</h1><p class="ayuda">Lo que piden desde la web. Cambia el estado según avanza: así nadie se queda sin respuesta.</p>
+      <div class="resumen"><button type="button" data-f="todas" aria-pressed="${filtro === 'todas'}"><b>${l.length}</b><span>Todas</span></button>${ESTADOS.map(([id, n]) => `<button type="button" data-f="${id}" aria-pressed="${filtro === id}"><b>${cuenta(id)}</b><span>${n}</span></button>`).join('')}</div>
+      ${vis.length ? vis.map(p => {
+        const d = new Date(p.fecha), dias = Math.floor((Date.now() - d) / 864e5);
+        return `<article class="tarjeta peticion" data-id="${p.id}"><div><h3>${esc(p.nombre)}<span class="estado e-${esc(p.estado)}">${esc((ESTADOS.find(x => x[0] === p.estado) || ['', p.estado])[1])}</span></h3>
+          <p class="meta">${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}, ${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}${p.estado === 'nueva' && dias >= 2 ? ` · <b style="color:var(--granate)">lleva ${dias} días sin contestar</b>` : ''}</p>
+          <dl><dt>Teléfono</dt><dd><a href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${esc(p.telefono)}</a></dd><dt>Producto</dt><dd>${esc(p.producto)}</dd>${p.poblacion ? `<dt>Población</dt><dd>${esc(p.poblacion)}</dd>` : ''}${p.medidas ? `<dt>Medidas</dt><dd>${esc(p.medidas)}</dd>` : ''}${p.mensaje ? `<dt>Mensaje</dt><dd>${esc(p.mensaje)}</dd>` : ''}</dl>
+          <label class="campo">Nota interna<textarea data-nota="${p.id}" placeholder="Quién la lleva, cuándo se visita…">${esc(p.nota || '')}</textarea></label></div>
+          <div>${p.foto ? `<img src="${p.foto}" alt="Foto que mandó">` : ''}<label class="campo">Estado<select data-estado="${p.id}">${ESTADOS.map(([id, n]) => `<option value="${id}" ${p.estado === id ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+          <div class="fila-acc"><a class="btn peq" href="tel:${esc(p.telefono.replace(/\s/g, ''))}">Llamar</a><a class="btn peq" href="https://wa.me/34${esc(p.telefono.replace(/\D/g, '').slice(-9))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn peq" type="button" data-borrar="${p.id}">Borrar</button></div></div></article>`;
+      }).join('') : `<div class="vacio">${l.length ? 'No hay peticiones en este estado.' : 'Aún no ha llegado ninguna petición. Las que se envíen desde la web aparecerán aquí.'}<div class="fila-acc" style="justify-content:center">${l.length ? '' : '<button class="btn" type="button" id="ejemplos">Cargar tres de ejemplo</button>'}</div></div>`}
+      <p class="aviso-demo">Demostración: las peticiones se guardan en este navegador. En la web de verdad llegan a una base de datos y os avisa por correo o WhatsApp cada vez que entra una.</p>`;
+    $$('.resumen button', z).forEach(b => b.onclick = () => { filtro = b.dataset.f; pintar(); });
+    const ej = $('#ejemplos'); if (ej) ej.onclick = () => { const ahora = Date.now(); guardarP(EJEMPLOS.map((p, i) => Object.assign({ id: ahora - i, fecha: new Date(ahora - i * 864e5 * 1.5).toISOString(), foto: '', origen: 'ejemplo' }, p))); pintar(); };
+    $$('[data-estado]', z).forEach(s => s.onchange = () => { const l2 = leerP(), p = l2.find(x => x.id == s.dataset.estado); p.estado = s.value; guardarP(l2); pintar(); avisar('Estado cambiado'); });
+    $$('[data-nota]', z).forEach(t => t.onchange = () => { const l2 = leerP(), p = l2.find(x => x.id == t.dataset.nota); p.nota = t.value; guardarP(l2); avisar('Nota guardada'); });
+    $$('[data-borrar]', z).forEach(b => b.onclick = () => { if (!confirm('¿Borrar esta petición?')) return; guardarP(leerP().filter(x => x.id != b.dataset.borrar)); pintar(); });
+    return;
+  }
+  if (actual === 'portada') {
+    z.innerHTML = `<h1>Portada</h1><p class="ayuda">Lo primero que se ve. El titular, mejor corto: la última palabra sale en granate.</p><div class="tarjeta">${campo('Titular', 'portada.titular')}${campo('Frase de debajo', 'portada.frase', 'area')}${campo('Texto junto a la pérgola (ordenador)', 'portada.lamas', 'area')}</div>`;
+    return;
+  }
+  if (actual === 'productos') {
+    z.innerHTML = `<h1>Productos</h1><p class="ayuda">Cada uno tiene su página propia. Toca las fotos para ponerlas o quitarlas; la primera marcada es la principal.</p>` +
+      D.productos.map((p, i) => `<div class="tarjeta"><div class="cabeza"><h3>${esc(p.nombre)}</h3>${accLista('productos', i, D.productos.length)}</div>
+        <div class="dos" style="margin-top:12px">${campo('Nombre', `productos.${i}.nombre`)}${campo('Frase corta', `productos.${i}.corto`)}</div>
+        ${campo('Texto de la ficha', `productos.${i}.texto`, 'area')}
+        <label class="campo">Tipos (uno por línea)<textarea data-r="productos.${i}.tipos" data-lista="1">${esc(p.tipos.join('\n'))}</textarea></label>
+        <p class="campo" style="margin-bottom:0">Fotos</p><div class="fotos">${FOTOS.map(f => { const k = p.fotos.indexOf(f); return `<button type="button" data-acc="foto" data-r="productos.${i}.fotos" data-f="${f}" aria-pressed="${k >= 0}" aria-label="Foto ${f}"><img src="${F(f)}" alt="" loading="lazy">${k >= 0 ? `<span>${k + 1}</span>` : ''}</button>`; }).join('')}</div></div>`).join('') +
+      `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="productos" data-nuevo='${esc(JSON.stringify({ id: 'nuevo-' + Date.now(), nombre: 'Producto nuevo', corto: '', foto: 'p-cortinas', fotos: ['p-cortinas'], texto: '', tipos: [], visualizar: 'pergola' }))}'>Añadir producto</button></div>`;
+    return;
+  }
+  if (actual === 'obras') {
+    z.innerHTML = `<h1>Obras</h1><p class="ayuda">Las fotos de la pista «Obras nuestras». Para añadir fotos nuevas de obras, mandádnoslas y las subimos.</p>` +
+      D.obras.map((o, i) => `<div class="tarjeta"><div class="cabeza"><img src="${F(o.foto)}" alt="" width="96" height="50" style="object-fit:cover">${accLista('obras', i, D.obras.length)}</div>${campo('Qué se ve', `obras.${i}.titulo`)}
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Cambiar la foto</summary><div class="fotos">${FOTOS.filter(f => f.startsWith('obra-')).map(f => `<button type="button" data-acc="unafoto" data-r="obras.${i}.foto" data-f="${f}" aria-pressed="${o.foto === f}"><img src="${F(f)}" alt="" loading="lazy"></button>`).join('')}</div></details></div>`).join('') +
+      `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="obras" data-nuevo='${esc(JSON.stringify({ foto: 'obra-bioclimatica', titulo: 'Obra nueva' }))}'>Añadir obra</button></div>`;
+    return;
+  }
+  if (actual === 'pasos') {
+    z.innerHTML = `<h1>Cómo trabajamos</h1><p class="ayuda">Los pasos desde que alguien os llama hasta que la obra está montada.</p>` +
+      D.pasos.map((p, i) => `<div class="tarjeta"><div class="cabeza"><h3>Paso ${i + 1}</h3>${accLista('pasos', i, D.pasos.length)}</div>${campo('Título', `pasos.${i}.titulo`)}${campo('Texto', `pasos.${i}.texto`, 'area')}</div>`).join('') +
+      `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="pasos" data-nuevo='${esc(JSON.stringify({ titulo: 'Paso nuevo', texto: '' }))}'>Añadir paso</button></div>`;
+    return;
+  }
+  if (actual === 'opiniones') {
+    z.innerHTML = `<h1>Opiniones</h1><p class="ayuda">Copiadlas tal cual de Google, con el nombre y la fecha.</p>` +
+      D.opiniones.map((o, i) => `<div class="tarjeta"><div class="cabeza"><h3>Opinión ${i + 1}</h3>${accLista('opiniones', i, D.opiniones.length)}</div>${campo('Lo que dice', `opiniones.${i}.texto`, 'area')}<div class="dos" style="margin-top:12px">${campo('Quién', `opiniones.${i}.quien`)}${campo('Cuándo', `opiniones.${i}.cuando`)}</div></div>`).join('') +
+      `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="opiniones" data-nuevo='${esc(JSON.stringify({ texto: '', quien: 'Reseña de Google', cuando: '' }))}'>Añadir opinión</button></div>`;
+    return;
+  }
+  if (actual === 'empresa') {
+    z.innerHTML = `<h1>Exposición y contacto</h1><p class="ayuda">Teléfono, WhatsApp, dirección y horario. Se cambian en toda la web a la vez.</p>
+      <div class="tarjeta"><div class="dos">${campo('Teléfono', 'empresa.telefono', 'tel')}${campo('WhatsApp (con 34 delante)', 'empresa.whatsapp', 'tel')}</div>${campo('Correo', 'empresa.correo', 'email')}<div class="dos" style="margin-top:12px">${campo('Dirección', 'empresa.direccion')}${campo('Código postal y ciudad', 'empresa.cp')}</div></div>
+      <div class="tarjeta"><h3>Horario</h3>${D.empresa.horario.map((h, i) => `<div class="dos" style="margin-top:12px">${campo('Días', `empresa.horario.${i}.dias`)}${campo('Horas', `empresa.horario.${i}.horas`)}</div>`).join('')}</div>`;
+    return;
+  }
+  if (actual === 'confianza') {
+    z.innerHTML = `<h1>Datos destacados</h1><p class="ayuda">La nota de Google y las cifras que salen junto a la exposición. Solo datos que se puedan comprobar.</p>` +
+      D.confianza.map((c, i) => `<div class="tarjeta"><div class="cabeza"><h3>${esc(c.cifra)}</h3>${accLista('confianza', i, D.confianza.length)}</div><div class="dos" style="margin-top:12px">${campo('Cifra', `confianza.${i}.cifra`)}${campo('Texto', `confianza.${i}.texto`)}</div></div>`).join('') +
+      `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="confianza" data-nuevo='${esc(JSON.stringify({ cifra: '', texto: '' }))}'>Añadir dato</button></div>`;
+    return;
+  }
+  if (actual === 'aviso') {
+    z.innerHTML = `<h1>Aviso de arriba</h1><p class="ayuda">Una franja granate encima de la web para avisar de algo: vacaciones, una feria, una promoción.</p>
+      <div class="tarjeta"><label class="campo" style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-r="aviso.activo" ${D.aviso.activo ? 'checked' : ''} style="width:22px;min-height:22px;height:22px;accent-color:#851E31">Mostrar el aviso</label>${campo('Texto', 'aviso.texto')}${campo('Al pulsarlo lleva a (por ejemplo #presupuesto)', 'aviso.enlace')}</div>`;
+  }
+}
+pintar(); sucio();
+addEventListener('storage', e => { if (e.key === 'candela-presupuestos' && actual === 'presupuestos') pintar(); });
+</script>
+</body>
+</html>
