@@ -1,0 +1,147 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalma Beauty Concept · Tus citas, en calma</title><meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Tu propio sistema de reservas: tus clientas piden cita a cualquier hora y tú lo ves en el móvil. Pagas una vez y es tuyo.">
+<meta property="og:title" content="Kalma Beauty Concept · Tus citas, en calma"><meta property="og:description" content="Tu propio sistema de reservas, la web nueva y tu marca: cómo funciona y cuánto cuesta."><meta property="og:image" content="https://clientes.innovarteweb.com/kalma-beauty-concept/reservas/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
+<link rel="icon" href="a/kalma-simbolo.svg">
+<style>
+@font-face{font-family:Gilda;src:url(a/f/GildaDisplay-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(a/f/NunitoSans-var.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--negro:#010001;--luna:#C6CFCD;--arena:#B5A794;--piedra:#D6C7BD;--niebla:#DBD5D2;--fondo:#FAF8F6;--gris:#5B5653;--linea:#E7E1DC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--fondo);color:var(--negro);font:400 18px/1.6 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}figure{margin:0}figcaption{font-size:14.5px;color:var(--gris);margin-top:10px;line-height:1.45}
+.lam{min-height:100vh;display:flex;align-items:center;padding:9vh 6vw;border-bottom:1px solid var(--linea)}.lam>.in{width:100%;max-width:1240px;margin:auto}
+.et{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-bottom:18px;font-weight:700}.et b{color:var(--arena);margin-right:12px;font-weight:800}
+h1,h2,h3{font-family:Gilda,Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(44px,6.4vw,100px);line-height:1;margin-bottom:22px}
+h2{font-size:clamp(32px,4.2vw,58px);line-height:1.06;margin-bottom:22px;max-width:20ch}
+h3{font-size:25px;line-height:1.15;margin-bottom:8px}
+p{color:var(--gris);max-width:60ch;margin:0 0 16px}.lead{font-size:20px}strong{color:var(--negro)}
+.oscura{background:var(--negro);color:#fff;border-color:#222}.oscura p,.oscura .et,.oscura figcaption{color:#c9c4c0}.oscura strong{color:#fff}
+.portada{background:var(--negro) url(a/kalma-patron-negro-luna.svg) 0 0/280px;color:#fff;border:0}
+.placa{background:var(--negro);padding:clamp(28px,4vw,60px);max-width:780px;box-shadow:0 40px 90px rgba(0,0,0,.6)}.placa>img{width:min(300px,60vw);margin-bottom:34px}.placa p{color:#d4d0cc}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.dos>*,.movs>*,.g3>*{min-width:0}
+.movs{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px}
+.mov img{width:100%;border-radius:22px;border:6px solid var(--negro);box-shadow:0 20px 40px rgba(40,30,20,.16);background:#fff}
+.mov .n{font-family:Gilda;font-size:22px;color:var(--arena);margin-right:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lista{padding:0;margin:0;list-style:none}.lista li{padding:13px 0;border-bottom:1px solid var(--linea);color:var(--gris)}.lista li b{color:var(--negro)}
+.oscura .lista li{border-color:#2a2828;color:#c9c4c0}.oscura .lista li b{color:#fff}
+.version{background:#fff;border:1px solid var(--linea);padding:30px;display:flex;flex-direction:column;gap:14px}.version.rec{border:2px solid var(--negro)}
+.version img{width:62%;height:380px;object-fit:cover;object-position:top;margin:auto auto 0;border-radius:18px;border:5px solid var(--negro)}
+.precio{font-family:Gilda;font-size:44px;line-height:1}.precio small{font:600 15px Nunito;color:var(--gris);margin-left:6px}
+.ej{font-size:12.5px;color:var(--gris);letter-spacing:.03em}
+.cifra{font-family:Gilda;font-size:clamp(56px,8vw,112px);line-height:.95}.cifra small{display:block;font:15.5px/1.45 Nunito;color:var(--gris);margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:16.5px}td,th{text-align:left;padding:18px 20px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}td.p{font-family:Gilda;font-size:30px;white-space:nowrap;text-align:right}td b{font-family:Gilda;font-weight:400;font-size:23px;display:block;margin-bottom:4px}
+td small{display:block;color:var(--gris);font-size:14.5px;line-height:1.5}tr.total td{background:var(--negro);color:#fff;border:0}tr.total td small{color:#c9c4c0}tr.op td{background:#F6F3F0}
+.boton{display:inline-block;background:var(--negro);color:#fff;text-decoration:none;padding:16px 26px;font-weight:800;letter-spacing:.03em;margin:12px 12px 0 0}.boton:hover{background:var(--arena)}
+.boton.claro{background:#fff;color:var(--negro);border:1px solid var(--negro)}.oscura .boton{background:#fff;color:var(--negro)}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}.pasos div{background:#fff;border:1px solid var(--linea);padding:28px}
+.pasos div:before{counter-increment:p;content:counter(p);font-family:Gilda;font-size:44px;color:var(--arena);display:block;line-height:1;margin-bottom:12px}
+@media (max-width:900px){.dos,.pasos{grid-template-columns:1fr}.movs{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.lam{padding:8vh 6vw}td,th{padding:14px 12px}td.p{font-size:23px}.version img{width:70%}}
+</style></head><body>
+
+<section class="lam portada"><div class="in"><div class="placa">
+  <img src="a/kalma-logo-blanco.svg" alt="kalma beauty concept" width="300" height="139">
+  <h1>Tus citas, en calma.</h1>
+  <p class="lead">Tu propio sistema de reservas: tus clientas piden cita desde tu web o tu Instagram a cualquier hora, eligen con quién y cuándo, y tú lo ves en el móvil. Sin cuotas y sin comisiones por cita.</p>
+  <p>Kalma Beauty Concept · Elche · diciembre de 2026</p>
+</div></div></section>
+
+<section class="lam"><div class="in dos">
+  <div><div class="et"><b>01</b>Hoy</div><h2>Ahora las citas te llegan por WhatsApp y por Treatwell</h2>
+  <ul class="lista">
+    <li><b>Por WhatsApp</b> hay que contestar a mano, aunque estés con las manos en un tinte o el salón ya esté cerrado.</li>
+    <li><b>Por Treatwell</b> pagas comisión y la ficha de tus clientas está en su plataforma, no en tu casa.</li>
+    <li><b>Si una clienta quiere cambiar la hora</b>, vuelve a escribirte o a llamarte.</li>
+  </ul></div>
+  <div><div class="cifra">24 h<small>Con tu sistema propio, la agenda está abierta siempre: la clienta ve las horas libres de verdad y se apunta sola, también por la noche y en domingo.</small></div></div>
+</div></section>
+
+<section class="lam"><div class="in">
+  <div class="et"><b>02</b>Tu clienta</div><h2>Así pide cita una clienta</h2>
+  <p class="lead">Desde tu web nueva, con tus servicios y tus precios. Sin descargar ninguna aplicación y sin crearse una cuenta.</p>
+  <div class="movs">
+    <figure class="mov"><img src="a/reserva-0-servicio.webp" alt="Elegir el servicio" loading="lazy"><figcaption><span class="n">1</span>Elige el servicio, con su precio y lo que dura.</figcaption></figure>
+    <figure class="mov"><img src="a/reserva-1-quien.webp" alt="Elegir con quién" loading="lazy"><figcaption><span class="n">2</span>Elige contigo, con alguien de tu equipo o «sin preferencia».</figcaption></figure>
+    <figure class="mov"><img src="a/reserva-2-dia.webp" alt="Elegir día y hora" loading="lazy"><figcaption><span class="n">3</span>Solo ve las horas que de verdad tienes libres.</figcaption></figure>
+    <figure class="mov"><img src="a/reserva-3-datos.webp" alt="Nombre y teléfono" loading="lazy"><figcaption><span class="n">4</span>Deja su nombre y su teléfono.</figcaption></figure>
+    <figure class="mov"><img src="a/reserva-4-hecha.webp" alt="Cita confirmada" loading="lazy"><figcaption><span class="n">5</span>Cita confirmada, y se la guarda en su calendario.</figcaption></figure>
+  </div>
+  <p style="margin-top:24px">Si le surge algo, <strong>cambia o cancela su cita desde el enlace que le llega</strong>, sin llamarte. Y la hora vuelve a quedar libre para otra.</p>
+  <a class="boton" href="../#reservar">Pruébalo tú en tu web de ejemplo</a>
+</div></section>
+
+<section class="lam"><div class="in dos">
+  <div><div class="et"><b>03</b>Tú y tu equipo</div><h2>Y tú lo ves todo en el móvil</h2>
+  <ul class="lista">
+    <li><b>La tienes en el móvil como una app</b>: se añade desde el navegador a tu pantalla de inicio, con su icono, sin descargar nada de ninguna tienda. En Android y en iPhone.</li>
+    <li><b>Te avisa al momento</b> de cada cita nueva, cambio o cancelación, y por la tarde te deja el resumen de mañana.</li>
+    <li><b>Cada persona de tu equipo tiene su acceso</b> y puede ver solo su agenda. Tú decides quién toca qué.</li>
+    <li><b>Las citas que apuntáis en el salón</b>, por teléfono o en persona, van a la misma agenda.</li>
+    <li><b>Un WhatsApp a la clienta con un toque</b> desde la cita, y la ficha de cada clienta con su historial.</li>
+    <li><b>Tus clientas de ahora</b> las pasamos nosotros desde un Excel, para que no empieces de cero.</li>
+  </ul></div>
+  <div class="g3">
+    <figure class="mov"><img src="a/panel-agenda.webp" alt="La agenda del día en el móvil" loading="lazy"><figcaption>La agenda del día.</figcaption></figure>
+    <figure class="mov"><img src="a/panel-cita.webp" alt="Una cita, con WhatsApp y llamada" loading="lazy"><figcaption>Una cita, con WhatsApp y llamada.</figcaption></figure>
+    <figure class="mov"><img src="a/panel-equipo.webp" alt="Dar acceso a alguien del equipo" loading="lazy"><figcaption>Acceso para tu equipo.</figcaption></figure>
+  <p class="ej" style="grid-column:1/-1;margin:0">Capturas del panel con un salón de ejemplo y datos inventados.</p></div>
+</div></section>
+
+<section class="lam"><div class="in">
+  <div class="et"><b>04</b>Que no se le olvide</div><h2>Dos formas de tenerlo</h2>
+  <div class="dos" style="align-items:stretch;margin-top:10px">
+    <div class="version rec"><div class="et" style="margin:0">Pago único</div><h3>Con recordatorio en su calendario</h3>
+      <p style="margin:0">Al reservar, la clienta guarda la cita en su móvil con un toque, y el móvil le avisa <strong>el día antes y dos horas antes</strong>. Tú puedes mandarle un WhatsApp con un toque cuando quieras.</p>
+      <div class="precio">590 €<small>una vez · salón de 3 personas</small></div>
+      <img src="a/recordatorio-sin-cuota.webp" alt="Guardar el recordatorio en el calendario" loading="lazy"></div>
+    <div class="version"><div class="et" style="margin:0">Pago único + cuota</div><h3>Con recordatorios automáticos</h3>
+      <p style="margin:0">Además, a cada clienta le llega sola <strong>un WhatsApp (o un SMS) el día antes</strong>, con un botón para confirmar, cambiar o cancelar. Los mensajes los mandamos nosotros: no necesitas ninguna cuenta.</p>
+      <div class="precio">590 € <small>+ 30 € al mes, sin permanencia</small></div>
+      <img src="a/recordatorio-con-cuota.webp" alt="Ajustes de los recordatorios automáticos" loading="lazy"></div>
+  </div>
+  <p style="margin-top:20px">Si un día quitas la cuota, la agenda sigue funcionando igual, con el recordatorio en el calendario.</p>
+</div></section>
+
+<section class="lam oscura"><div class="in dos">
+  <div><div class="et"><b>05</b>Es tuyo</div><h2 style="color:#fff">Pagas una vez y es tuyo</h2>
+  <ul class="lista">
+    <li><b>Sin comisiones por cita</b> ni por clienta nueva.</li>
+    <li><b>Mantenerlo te cuesta 0 € al mes:</b> vive en una cuenta de alojamiento a tu nombre, en su plan gratuito. La abrimos contigo el día de la instalación.</li>
+    <li><b>Los datos de tus clientas son tuyos</b>, en tu cuenta y guardados en la Unión Europea.</li>
+    <li><b>Si Treatwell te trae clientas nuevas, puedes seguir en él.</b> Las citas que te entren por allí las apuntas en tu agenda, igual que las del teléfono, y así no se pisan.</li>
+    <li><b>Pasados los 3 meses de arreglos incluidos</b>, «Tranquilidad» (opcional, 90 € al año) cubre las actualizaciones y los cambios pequeños.</li>
+  </ul></div>
+  <div><div class="cifra" style="color:#fff">590 €<small style="color:#c9c4c0">una sola vez. Como referencia, una agenda con cuota como Booksy cuesta para 3 personas 611,88 € al año, cada año (su página de precios, 5 de octubre de 2026).</small></div></div>
+</div></section>
+
+<section class="lam"><div class="in">
+  <div class="et"><b>06</b>Inversión</div><h2>Todo lo que te hemos preparado</h2>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Qué</th><th style="text-align:right">Precio</th></tr>
+    <tr><td><b>Web nueva + tu marca</b><small>La web que has visto, con tus trabajos, tus precios, el asistente que contesta dudas y tu WhatsApp. Con el sistema para pedir reseñas (enlace directo, QR y mensajes). Y la propuesta de marca: tu palabra «kalma» de siempre con una luna nueva como símbolo, el patrón, los colores y las piezas del salón listas para imprimir.</small></td><td class="p">499 €</td></tr>
+    <tr><td><b>Sistema de reservas propio</b><small>Salón de 3 personas. Instalación, puesta en marcha, pasar tus clientas de ahora, media hora de formación para ti y tu equipo y 3 meses de arreglo de cualquier fallo.</small></td><td class="p">590 €</td></tr>
+    <tr class="total"><td><b style="color:#fff">Total, pago único</b><small>Nada por adelantado: lo pagas cuando la web y la agenda estén publicadas y funcionando.</small></td><td class="p">1.089 €</td></tr>
+    <tr class="op"><td><b>Opcional: recordatorios automáticos</b><small>WhatsApp o SMS el día antes a cada clienta. Sin permanencia.</small></td><td class="p">30 €/mes</td></tr>
+    <tr class="op"><td><b>Opcional: «Tranquilidad»</b><small>Actualizaciones, una copia de seguridad cada tres meses, ayuda por WhatsApp y cambios pequeños. La agenda funciona igual sin él.</small></td><td class="p">90 €/año</td></tr>
+  </table></div>
+  <p style="margin-top:16px"><strong>Se puede contratar por separado:</strong> solo la agenda, o solo la web y la marca. Precios sin IVA. La impresión de tarjetas, bolsas o vinilos va aparte: te pasamos los archivos listos para la imprenta que quieras.</p>
+</div></section>
+
+<section class="lam"><div class="in">
+  <div class="et"><b>07</b>Cómo seguimos</div><h2>Cómo seguiríamos</h2>
+  <div class="pasos">
+    <div><h3>Lo miras con calma</h3><p>La web, tu marca y esto. Nos dices qué cambiarías: textos, fotos, precios o lo que sea.</p></div>
+    <div><h3>Lo dejamos funcionando</h3><p>Ponemos la web en tu dominio de siempre, instalamos tu agenda y os enseñamos a usarla.</p></div>
+    <div><h3>Lo pagas cuando funciona</h3><p>Con todo publicado y las primeras citas entrando. Ni un euro antes.</p></div>
+  </div>
+  <div style="margin-top:30px"><a class="boton" href="../">Ver tu web de ejemplo</a><a class="boton claro" href="../marca/">Ver tu marca</a></div>
+</div></section>
+
+<section class="lam portada"><div class="in"><div class="placa">
+  <img src="a/kalma-logo-blanco.svg" alt="kalma beauty concept" width="300" height="139">
+  <p class="lead">Gracias por tu tiempo, Eli. Cualquier duda, nos escribes o nos llamas.</p>
+  <p>Innovarte · Jose · 634 45 25 34 · innovarte.sl@gmail.com · innovarteweb.com</p>
+</div></div></section>
+</body></html>

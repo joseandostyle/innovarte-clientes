@@ -585,6 +585,7 @@ function pintarPaso() {
       <div class="campo"><label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" value="${R.tel}"></div><div class="error" id="err" hidden></div>
       <p class="ayuda" style="margin:0">Si te surge algo, cambias o cancelas tu cita desde el enlace que te llega, sin llamar.</p>`;
     pie.innerHTML = `<button class="boton" id="seguir">Confirmar cita</button>`;
+    c.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { $('#err').hidden = true; }));
   } else {
     c.innerHTML = `<div class="hecho-ok"><img src="web/marca/kalma-simbolo.svg" alt="" width="96" height="96"><h3 id="titulo-paso">Cita confirmada</h3><p class="ayuda">Te esperamos, ${R.nombre.split(' ')[0]}.</p>
       <div class="resumen"><b>${R.s.n}</b><br>${DIAS_LARGOS[R.dia.getDay()]} ${R.dia.getDate()} de ${MESES[R.dia.getMonth()]}, a las ${hm(R.hora)}<br>${R.q ? 'Con ' + EQUIPO[R.q].n : 'Con el equipo de Kalma'}<br>Calle Martín de Torres, 4, Elche</div>
