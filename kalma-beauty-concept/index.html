@@ -72,16 +72,16 @@ p{margin:0 0 14px}
 .hero .acciones{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .nota-google{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:15px;color:var(--gris)}
 .nota-google b{font-family:Gilda;font-weight:400;font-size:30px;color:var(--negro);line-height:1}
-.espejo{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.04;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:none}
+.espejo{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.04;container-type:inline-size;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:none}
 .espejo .luna{position:absolute;left:5%;top:0;width:90%;aspect-ratio:1;border-radius:50%;background:var(--luna);overflow:hidden}
 .espejo .sombra{position:absolute;inset:0;border-radius:50%;background:var(--piedra);transform:translateX(-102%)}
 .espejo .marco{position:absolute;left:21%;top:9%;width:58%;aspect-ratio:3/4;background:var(--niebla);box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
 .espejo .marco{transition:transform .5s var(--ease)}.espejo .marco.arrastrando{transition:none}
 .espejo .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);-webkit-user-drag:none;pointer-events:none}
 .espejo .marco img.ver{opacity:1}
-.espejo .pie{position:absolute;left:21%;width:58%;bottom:0;top:auto;height:auto;padding:0;max-width:none;margin:0;background:none;border:0;font-size:14px;color:var(--gris);line-height:1.3;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.espejo .pie{position:absolute;left:21%;width:58%;top:calc(86.7cqw + 30px);bottom:auto;height:auto;padding:0;max-width:none;margin:0;background:none;border:0;font-size:14px;color:var(--gris);line-height:1.3;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .espejo .pie b{display:inline;font-family:Gilda;font-weight:400;font-size:22px;color:var(--negro)}
-.espejo .rayas{position:absolute;left:21%;width:58%;bottom:34px;display:flex;gap:6px}
+.espejo .rayas{position:absolute;left:21%;width:58%;top:calc(86.7cqw + 4px);display:flex;gap:6px}
 .espejo .rayas button{flex:1;height:22px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
 .espejo .rayas i{display:block;position:relative;width:100%;height:2px;background:rgba(1,0,1,.14);overflow:hidden}
 .espejo .rayas i:after{content:"";position:absolute;inset:0;background:var(--negro);transform:scaleX(0);transform-origin:left}
@@ -93,11 +93,14 @@ p{margin:0 0 14px}
 @media (hover:hover) and (pointer:fine){.espejo .rayas button:hover i{background:rgba(1,0,1,.3)}}
 
 @media (max-width:900px){
-  .hero{min-height:auto;padding:22px 0 56px}
-  .hero .envoltura{grid-template-columns:1fr;gap:30px}
-  .hero p.frase{margin:16px 0 22px;font-size:18px}
-  .espejo{width:min(100%,430px)}
-  .nota-google{margin-top:22px}
+  .hero{min-height:calc(100svh - var(--cab));padding:16px 0 12px}
+  .hero h1{font-size:clamp(38px,11vw,46px)}
+  .hero .acciones{gap:18px}
+  .hero .envoltura{grid-template-columns:1fr;gap:14px}
+  .hero p.frase{margin:10px 0 16px;font-size:17px}
+  .espejo{width:min(100%,430px,calc((100svh - var(--cab) - 330px) / 1.04));min-width:240px}
+  .nota-google{margin-top:14px}
+  .nota-google b{font-size:26px}
 }
 
 /* secciones */
@@ -281,21 +284,6 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
 .chat input{flex:1;min-width:0;font-size:16px;border:1px solid #cfc7c0;border-radius:2px;padding:0 12px;min-height:44px}
 .chat form button{min-height:44px;padding:0 14px;border:0;background:var(--negro);color:#fff;border-radius:2px;font-weight:700}
 
-/* la marca en la web: red modular con piezas (08/12/2026) */
-.detalles .cabeza{margin-bottom:34px}
-.red{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;aspect-ratio:4/3}
-.red>*{position:relative;overflow:hidden;margin:0;min-height:0}
-.red img{width:100%;height:100%;object-fit:cover;display:block}
-.red .grande{grid-column:span 2;grid-row:span 2}.red .doble{grid-column:span 2}
-.red .ficha-luna{display:flex;align-items:center;justify-content:center}
-.red .ficha-luna svg{width:62%;height:auto}
-.red .ficha-luna.mitad svg{width:78%}
-.red .banda{background:#010001 url(web/marca/kalma-patron-negro-luna.svg) 0 0/120px;display:flex;align-items:center;justify-content:center}
-.red .banda span{background:#010001;padding:18px 28px;display:flex}
-.red .banda img{width:clamp(120px,16vw,210px);height:auto}
-.red figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:13px;padding:4px 9px;color:var(--negro)}
-.red .ej{position:absolute;right:8px;top:8px;font-size:11px;background:rgba(1,0,1,.55);color:#fff;padding:2px 7px}
-@media (max-width:760px){.red{grid-template-columns:repeat(2,minmax(0,1fr));aspect-ratio:auto;grid-auto-rows:42vw}.red .grande{grid-column:span 2;grid-row:span 2}}
 .vale-real{width:100%;height:auto;box-shadow:0 30px 60px -32px rgba(40,30,20,.5)}
 .final{background:var(--negro) url(web/marca/kalma-patron-negro-luna.svg) 0 0/240px}
 .final .envoltura .panel{background:var(--negro);padding:clamp(26px,4vw,52px);max-width:620px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -323,9 +311,9 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
     <div class="envoltura">
       <div>
         <h1>Tu pelo,<br>en calma.</h1>
-        <p class="frase">Color, extensiones y cuidado en Elche, con el tiempo que tu pelo necesita.</p>
+        <p class="frase">Peluquería, color, extensiones, uñas y estética, en Elche.</p>
         <div class="acciones"><a class="boton" href="#reservar">Pedir cita</a><a class="enlace" href="#servicios">Ver precios</a></div>
-        <div class="nota-google"><b>4,9</b><span>151 reseñas en Google,<br>todas respondidas</span></div>
+        <div class="nota-google"><b>4,9</b><span>151 reseñas<br>en Google</span></div>
       </div>
       <div class="espejo" id="espejo" role="region" aria-roledescription="carrusel" aria-label="Trabajos reales del salón. Desliza o usa las flechas para cambiar de foto." tabindex="0">
         <div class="luna"><div class="sombra" id="sombra"></div></div>
@@ -376,22 +364,6 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
         <blockquote>«Cercanía y profesionalidad a partes iguales.»<cite>Reseña en Google</cite></blockquote>
         <blockquote>«Eli supo crear un ambiente realmente de calma.»<cite>Reseña en Google</cite></blockquote>
         <blockquote>«Mi peluquería de confianza… Eli da justo en el clavo.»<cite>Reseña en Google</cite></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloque detalles" id="marca">
-    <div class="envoltura">
-      <div class="cabeza aparece"><h2>Kalma, en cada detalle</h2><p>La luna de Kalma, partida por un mechón de pelo: en la pared del salón, en la tarjeta de tu próxima cita, en la bolsa y en la caja de tu vale regalo.</p></div>
-      <div class="red aparece">
-        <figure class="grande"><img src="web/marca/piezas/pared-patron.webp" alt="Zona de lavado con la pared de medias lunas de Kalma" width="1376" height="768" loading="lazy"><span class="ej">Imagen de ejemplo</span></figure>
-        <div class="ficha-luna" style="background:#010001"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw1"><circle cx="128" cy="128" r="110"/></clipPath></defs><g clip-path="url(#lw1)" fill="#C6CFCD"><path d="M0,0 L256,0 L256,145.9 C164,187.25 82,45.25 0,105.9 Z"/><path d="M0,256 L256,256 L256,150.1 C164,204.75 82,62.75 0,110.1 Z"/></g></svg></div>
-        <figure><img src="web/marca/piezas/bolsa-patron.webp" alt="Bolsa negra de Kalma con el patrón" width="800" height="993" loading="lazy"><figcaption>La bolsa</figcaption></figure>
-        <div class="ficha-luna mitad" style="background:#D6C7BD"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw2"><circle cx="128" cy="128" r="110"/></clipPath></defs><path clip-path="url(#lw2)" fill="#fff" d="M0,0 L256,0 L256,145.9 C164,187.25 82,45.25 0,105.9 Z"/></svg></div>
-        <figure><img src="web/marca/piezas/tarjeta.webp" alt="Tarjeta de Kalma en la mano" width="800" height="993" loading="lazy"><figcaption>Tu próxima cita</figcaption></figure>
-        <figure><img src="web/marca/piezas/caja-patron.webp" alt="Caja del vale regalo de Kalma" width="800" height="993" loading="lazy"><figcaption>La caja del vale</figcaption></figure>
-        <div class="ficha-luna mitad" style="background:#C6CFCD"><svg viewBox="17 17 222 222" aria-hidden="true"><defs><clipPath id="lw3"><circle cx="128" cy="128" r="110"/></clipPath></defs><path clip-path="url(#lw3)" fill="#010001" d="M0,256 L256,256 L256,150.1 C164,204.75 82,62.75 0,110.1 Z"/></svg></div>
-        <div class="banda doble"><span><img src="web/marca/kalma-logo-blanco.svg" alt="kalma beauty concept" width="210" height="97" loading="lazy"></span></div>
       </div>
     </div>
   </section>
