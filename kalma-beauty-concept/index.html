@@ -72,15 +72,26 @@ p{margin:0 0 14px}
 .hero .acciones{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .nota-google{display:flex;align-items:center;gap:12px;margin-top:34px;font-size:15px;color:var(--gris)}
 .nota-google b{font-family:Gilda;font-weight:400;font-size:30px;color:var(--negro);line-height:1}
-.espejo{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.04}
+.espejo{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.04;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:none}
 .espejo .luna{position:absolute;left:5%;top:0;width:90%;aspect-ratio:1;border-radius:50%;background:var(--luna);overflow:hidden}
 .espejo .sombra{position:absolute;inset:0;border-radius:50%;background:var(--piedra);transform:translateX(-102%)}
-.espejo .marco{position:absolute;left:21%;top:13%;width:58%;aspect-ratio:3/4;background:var(--niebla);box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
-.espejo .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s var(--ease)}
+.espejo .marco{position:absolute;left:21%;top:9%;width:58%;aspect-ratio:3/4;background:var(--niebla);box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
+.espejo .marco{transition:transform .5s var(--ease)}.espejo .marco.arrastrando{transition:none}
+.espejo .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease);-webkit-user-drag:none;pointer-events:none}
 .espejo .marco img.ver{opacity:1}
-.espejo .pie{position:absolute;left:21%;right:21%;bottom:0;top:auto;height:auto;padding:0;max-width:none;white-space:nowrap;margin:0;background:none;border:0;font-size:14px;color:var(--gris);line-height:1.35;display:flex;align-items:baseline;gap:10px}
+.espejo .pie{position:absolute;left:21%;width:58%;bottom:0;top:auto;height:auto;padding:0;max-width:none;margin:0;background:none;border:0;font-size:14px;color:var(--gris);line-height:1.3;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .espejo .pie b{display:inline;font-family:Gilda;font-weight:400;font-size:22px;color:var(--negro)}
-.espejo .pausa{position:absolute;right:calc(21% - 48px);bottom:-6px;width:36px;height:36px;border:1px solid rgba(1,0,1,.18);border-radius:50%;background:transparent;display:grid;place-items:center}
+.espejo .rayas{position:absolute;left:21%;width:58%;bottom:34px;display:flex;gap:6px}
+.espejo .rayas button{flex:1;height:22px;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+.espejo .rayas i{display:block;position:relative;width:100%;height:2px;background:rgba(1,0,1,.14);overflow:hidden}
+.espejo .rayas i:after{content:"";position:absolute;inset:0;background:var(--negro);transform:scaleX(0);transform-origin:left}
+.espejo .rayas .hecha i:after{transform:none}
+.espejo .rayas .ahora i:after{animation:raya 5s linear forwards}
+.espejo.quieto .rayas .ahora i:after,.espejo.reducido .rayas .ahora i:after{animation:none;transform:none}
+.espejo:hover .rayas .ahora i:after,.espejo:focus-within .rayas .ahora i:after{animation-play-state:paused}
+@keyframes raya{to{transform:none}}
+@media (hover:hover) and (pointer:fine){.espejo .rayas button:hover i{background:rgba(1,0,1,.3)}}
+
 @media (max-width:900px){
   .hero{min-height:auto;padding:22px 0 56px}
   .hero .envoltura{grid-template-columns:1fr;gap:30px}
@@ -316,11 +327,11 @@ section{scroll-margin-top:calc(var(--cab) + 8px)}
         <div class="acciones"><a class="boton" href="#reservar">Pedir cita</a><a class="enlace" href="#servicios">Ver precios</a></div>
         <div class="nota-google"><b>4,9</b><span>151 reseñas en Google,<br>todas respondidas</span></div>
       </div>
-      <div class="espejo" id="espejo" aria-label="Trabajos reales del salón">
+      <div class="espejo" id="espejo" role="region" aria-roledescription="carrusel" aria-label="Trabajos reales del salón. Desliza o usa las flechas para cambiar de foto." tabindex="0">
         <div class="luna"><div class="sombra" id="sombra"></div></div>
         <div class="marco" id="marco"></div>
-        <p class="pie" id="pie-espejo"></p>
-        <button class="pausa" id="pausa" aria-label="Pausar el cambio de fotos" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#010001"/><rect x="9.5" y="2" width="3.5" height="12" fill="#010001"/></svg></button>
+        <div class="rayas" id="rayas" role="group" aria-label="Elegir foto"></div>
+        <p class="pie" id="pie-espejo" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -515,23 +526,43 @@ const ESPEJO = [['balayage-rubio-ondas', 'Balayage', 'desde 65 €'], ['cobrizo-
 (() => {
   const marco = $('#marco'), pie = $('#pie-espejo'), sombra = $('#sombra');
   ESPEJO.forEach(([f, n], i) => { const im = new Image(900, 1200); im.src = F(f); im.alt = n + ' hecho en Kalma'; if (i) im.loading = 'lazy'; else { im.className = 'ver'; im.fetchPriority = 'high'; } marco.appendChild(im); });
-  let i = 0, parado = false, t;
-  const poner = k => { pie.innerHTML = `<b>${ESPEJO[k][1]}</b>${ESPEJO[k][2]}`; marco.querySelectorAll('img').forEach((im, j) => im.classList.toggle('ver', j === k)); };
-  poner(0);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pasar = () => {
-    if (parado || document.hidden) return;
-    i = (i + 1) % ESPEJO.length;
-    if (!reduce) sombra.animate([{ transform: 'translateX(-102%)' }, { transform: 'translateX(0)', offset: .5 }, { transform: 'translateX(102%)' }], { duration: 1400, easing: 'cubic-bezier(.65,0,.35,1)' });
-    setTimeout(() => poner(i), reduce ? 0 : 520);
+  const esp = $('#espejo'), rayas = $('#rayas'), N = ESPEJO.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) esp.classList.add('reducido');
+  rayas.innerHTML = ESPEJO.map(([, n], k) => `<button type="button" aria-label="Ver ${n}"><i></i></button>`).join('');
+  const bts = [...rayas.children]; let i = 0;
+  const poner = k => {
+    i = (k + N) % N;
+    pie.innerHTML = `<b>${ESPEJO[i][1]}</b>${ESPEJO[i][2]}`;
+    marco.querySelectorAll('img').forEach((im, j) => im.classList.toggle('ver', j === i));
+    bts.forEach((b, j) => { b.classList.toggle('hecha', j < i); b.classList.remove('ahora'); b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    void bts[i].offsetWidth; bts[i].classList.add('ahora');
   };
-  t = setInterval(pasar, 5000);
-  const esp = $('#espejo'), bt = $('#pausa');
-  const fijar = v => { parado = v; bt.setAttribute('aria-pressed', v); bt.setAttribute('aria-label', v ? 'Seguir cambiando las fotos' : 'Pausar el cambio de fotos');
-    bt.innerHTML = v ? '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="#010001"/></svg>' : '<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#010001"/><rect x="9.5" y="2" width="3.5" height="12" fill="#010001"/></svg>'; };
-  bt.addEventListener('click', () => fijar(!parado));
-  esp.addEventListener('mouseenter', () => { if (!parado) { parado = 'raton'; } });
-  esp.addEventListener('mouseleave', () => { if (parado === 'raton') parado = false; });
+  const ir = (k, dir = 1) => {
+    if ((k + N) % N === i) return;
+    if (!reduce) sombra.animate([{ transform: `translateX(${-102 * dir}%)` }, { transform: 'translateX(0)', offset: .5 }, { transform: `translateX(${102 * dir}%)` }], { duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)' });
+    setTimeout(() => poner(k), reduce ? 0 : 420);
+  };
+  // la rayita que se llena marca el tiempo: al acabar, pasa sola (salvo que la clienta ya haya tocado)
+  rayas.addEventListener('animationend', () => { if (!esp.classList.contains('quieto') && !document.hidden) ir(i + 1); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !esp.classList.contains('quieto')) poner(i); });
+  const tocar = () => esp.classList.add('quieto');
+  bts.forEach((b, j) => b.addEventListener('click', () => { tocar(); ir(j, j < i ? -1 : 1); }));
+  esp.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { tocar(); ir(i + 1); } if (e.key === 'ArrowLeft') { tocar(); ir(i - 1, -1); } });
+  // deslizar con el dedo (o arrastrar con el ratón): la foto acompaña al dedo
+  let x0 = null, y0 = 0, dx = 0, lateral = false;
+  esp.addEventListener('pointerdown', e => { if (e.target.closest('.rayas')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; lateral = false; });
+  esp.addEventListener('pointermove', e => {
+    if (x0 === null) return; dx = e.clientX - x0;
+    if (!lateral && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { lateral = true; esp.setPointerCapture(e.pointerId); marco.classList.add('arrastrando'); }
+    if (lateral) marco.style.transform = `translateX(${dx * .35}px) rotate(${dx * .01}deg)`;
+  });
+  const soltar = () => {
+    if (x0 === null) return; marco.classList.remove('arrastrando'); marco.style.transform = '';
+    if (lateral && Math.abs(dx) > 40) { tocar(); dx < 0 ? ir(i + 1) : ir(i - 1, -1); }
+    x0 = null;
+  };
+  esp.addEventListener('pointerup', soltar); esp.addEventListener('pointercancel', soltar);
+  poner(0);
 })();
 
 // ---------- servicios ----------
