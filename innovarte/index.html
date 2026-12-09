@@ -151,12 +151,15 @@ button,a,input,textarea{touch-action:manipulation}
 .ficha-cab small{font:600 10.5px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--sobre-negro-2)}
 .ficha-cab b{font:700 clamp(14px,1.35vw,18px)/1.1 var(--texto);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ficha-cab .sello{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1.5px solid var(--sobre-negro);border-radius:999px;font:600 11px/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ficha-enlace{color:var(--sobre-negro);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ficha-enlace:hover{color:var(--cielo)}
 .ficha-texto{padding:2px clamp(14px,2vw,26px) 14px;color:var(--sobre-negro-2);font-weight:500;font-size:16px;line-height:1.45;max-width:60em}
 .ficha-fotos{overflow:hidden;padding:0 clamp(14px,2vw,26px) clamp(14px,2vw,26px)}
 .ficha-fotos>div{display:flex;gap:12px;width:max-content;will-change:transform}
 .ficha-fotos img{height:var(--alto-img);width:auto;border-radius:16px;background:#fff}
 @media (max-width:759px){
   .pila{--cab:54px;--alto-img:min(27svh,220px)}
+  @media (max-height:740px){.pila{--cab:48px;--alto-img:min(24svh,170px)}}
   .ficha{border-radius:22px;margin-bottom:16px}
   .ficha-cab .sello{height:28px;padding:0 10px;font-size:10px}
   .ficha-texto{font-size:15px;line-height:1.4;padding-bottom:10px}
@@ -281,7 +284,7 @@ button,a,input,textarea{touch-action:manipulation}
   <nav class="menu" aria-label="Secciones">
     <a href="#nosotros">Nosotros</a>
     <a href="#servicios">Servicios</a>
-    <a href="#trabajos">Trabajos</a>
+    <a href="#trabajos">Trabajos y propuestas</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <h1 class="portada-titulo" aria-label="Hola, somos Innovarte">
@@ -303,28 +306,28 @@ button,a,input,textarea{touch-action:manipulation}
 <!-- ========== TIRAS ========== -->
 <section class="tiras" aria-label="Lo que hacemos">
   <div class="tira-texto" data-tira="-1" aria-hidden="true">
-    <span>Branding</span><i></i><span>Webs</span><i></i><span>Reservas</span><i></i><span>Pedidos online</span><i></i><span>Vídeos</span><i></i><span>Asistentes con IA</span><i></i><span>Automatizaciones</span><i></i><span>Redes</span><i></i><span>SEO</span><i></i><span>Anuncios</span><i></i><span>Branding</span><i></i><span>Webs</span>
+    <span>Pedidos online</span><i></i><span>Reservas</span><i></i><span>Webs</span><i></i><span>Branding</span><i></i><span>Vídeos</span><i></i><span>Asistentes con IA</span><i></i><span>Automatizaciones</span><i></i><span>Redes</span><i></i><span>SEO</span><i></i><span>Anuncios</span><i></i><span>Pedidos online</span><i></i><span>Reservas</span>
   </div>
-  <p class="oculto-visual">Branding, webs, sistemas de reservas, pedidos online, vídeos, asistentes con IA, automatizaciones, redes, SEO y anuncios.</p>
+  <p class="oculto-visual">Pedidos online, sistemas de reservas, webs, branding, vídeos, asistentes con IA, automatizaciones, redes, SEO y anuncios.</p>
   <div class="tira-fotos" data-tira="-1">
+    <img src="assets/img/vg-logo-cuad.webp" width="640" height="640" loading="lazy" decoding="async" alt="Villa Gadea: logo de nuestra propuesta de marca">
     <img src="assets/img/c1-pan.webp" width="698" height="640" loading="lazy" decoding="async" alt="Chakal: el nombre marcado en el pan de una hamburguesa">
-    <img src="assets/img/p2-aceitunas.webp" width="640" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: el trazo del logo sobre unas manos con aceitunas">
-    <img src="assets/img/c3-env-negro.webp" width="556" height="640" loading="lazy" decoding="async" alt="Chakal: envoltorio negro con el logo de la hamburguesa">
-    <img src="assets/img/c1-rollos.webp" width="586" height="640" loading="lazy" decoding="async" alt="Chakal: rollos de pegatinas con el chacal">
-    <img src="assets/img/p1-relieve.webp" width="1004" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: logo en relieve sobre verde">
-    <img src="assets/img/c3-env-hamburguesas.webp" width="572" height="640" loading="lazy" decoding="async" alt="Chakal: papel de envolver con estampado de hamburguesas">
-    <img src="assets/img/c3-bambas.webp" width="1358" height="640" loading="lazy" decoding="async" alt="Chakal: zapatillas con el estampado de la marca">
+    <img src="assets/img/tanni-logo.webp" width="640" height="640" loading="lazy" decoding="async" alt="Tanni Sushi: logo de nuestra propuesta de rebranding, una espiral y el nombre">
+    <img src="assets/img/p1-relieve-cuad.webp" width="640" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: logo en relieve sobre verde">
+    <img src="assets/img/eh-logo.webp" width="640" height="640" loading="lazy" decoding="async" alt="Electro House: logo de nuestra propuesta, EH con corona">
     <img src="assets/img/c1-ilicitano.webp" width="710" height="640" loading="lazy" decoding="async" alt="Chakal: pegatina «Sabor ilicitano» con el chacal y una bandera">
+    <img src="assets/img/c3-logo.webp" width="726" height="640" loading="lazy" decoding="async" alt="Chakal: el logo con la hamburguesa en la H">
+    <img src="assets/img/vg-bolsa.webp" width="866" height="640" loading="lazy" decoding="async" alt="Villa Gadea: bolsa de tela con el logo">
   </div>
   <div class="tira-fotos" data-tira="1">
-    <img src="assets/img/p2-almazara.webp" width="638" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: «Nuestra historia en cada gota» sobre una almazara">
-    <img src="assets/img/c3-env-gotas.webp" width="562" height="640" loading="lazy" decoding="async" alt="Chakal: envoltorio amarillo con el nombre repetido">
-    <img src="assets/img/c1-sobre.webp" width="466" height="640" loading="lazy" decoding="async" alt="Chakal: sobre de papel cerrado con una pegatina de la marca">
+    <img src="assets/img/p1-firma-cuad.webp" width="640" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: isotipo y nombre de la primera propuesta">
     <img src="assets/img/c3-icono.webp" width="556" height="599" loading="lazy" decoding="async" alt="Chakal: la H convertida en hamburguesa, como isotipo">
-    <img src="assets/img/c2-colores.webp" width="1600" height="463" loading="lazy" decoding="async" alt="Chakal: los cuatro colores de la marca, tomate, pan, queso y lechuga">
-    <img src="assets/img/c3-env-red.webp" width="452" height="640" loading="lazy" decoding="async" alt="Chakal: envoltorio con la red modular de siluetas">
-    <img src="assets/img/p1-firma.webp" width="1220" height="398" loading="lazy" decoding="async" alt="La aceitera de la Abuela: isotipo y nombre de la primera propuesta">
-    <img src="assets/img/p2-nombre.webp" width="776" height="334" loading="lazy" decoding="async" alt="La aceitera de la Abuela: el nombre en letra caligráfica">
+    <img src="assets/img/p2-aceitunas.webp" width="640" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: el trazo del logo sobre unas manos con aceitunas">
+    <img src="assets/img/c1-mascota.webp" width="814" height="640" loading="lazy" decoding="async" alt="Chakal: el chacal junto a las letras del nombre">
+    <img src="assets/img/p2-nombre-cuad.webp" width="640" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela: el nombre en letra caligráfica">
+    <img src="assets/img/c2-colores-cuad.webp" width="552" height="640" loading="lazy" decoding="async" alt="Chakal: los cuatro colores de la marca, tomate, pan, queso y lechuga">
+    <img src="assets/img/vg-amenities.webp" width="708" height="640" loading="lazy" decoding="async" alt="Villa Gadea: frascos de amenities y colgador de puerta con el isotipo">
+    <img src="assets/img/c3-env-negro.webp" width="556" height="640" loading="lazy" decoding="async" alt="Chakal: envoltorio negro con el logo de la hamburguesa">
   </div>
 </section>
 
@@ -345,12 +348,12 @@ button,a,input,textarea{touch-action:manipulation}
 <section class="hoja blanca servicios" id="servicios" data-hoja>
   <h2 class="titulo" data-partir>Servicios</h2>
   <ol class="lista">
-    <li><a class="serv" href="#servicio/branding" data-titulo="Branding"><span class="num" aria-hidden="true">01</span><div><h3>Marca y branding</h3><p>El logo, los colores, las letras y todo lo que toca tu cliente: envases, cartelería y redes. Lo dibuja a mano nuestro diseñador, sin inteligencia artificial.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li><a class="serv" href="#servicio/webs" data-titulo="Webs"><span class="num" aria-hidden="true">02</span><div><h3>Webs que venden</h3><p>Rápida en el móvil, preparada para salir en Google cuando te buscan en tu ciudad y con el WhatsApp siempre a la vista.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li><a class="serv" href="#servicio/programas" data-titulo="Programas a medida"><span class="num" aria-hidden="true">03</span><div><h3>Programas a medida</h3><p>Sistemas de reservas, pedidos online, paneles y tarjetas de fidelización, hechos para tu negocio.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li><a class="serv" href="#servicio/ia" data-titulo="IA y automatizaciones"><span class="num" aria-hidden="true">04</span><div><h3>Asistentes y automatizaciones con IA</h3><p>Un asistente que contesta con la información real de tu negocio, y las tareas de cada semana hechas solas: recordar la cita, pedir la reseña o preparar el presupuesto.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li><a class="serv" href="#servicio/videos" data-titulo="Vídeos y redes"><span class="num" aria-hidden="true">05</span><div><h3>Vídeos y contenido para redes</h3><p>Vídeos verticales para Reels y TikTok, e historias listas para publicar hechas con tus productos y tus fotos reales.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-    <li><a class="serv" href="#servicio/publicidad" data-titulo="Publicidad y SEO"><span class="num" aria-hidden="true">06</span><div><h3>Publicidad y SEO</h3><p>Revisamos tus campañas de Google y Meta con los datos de tu propia cuenta y trabajamos para que te encuentren en tu ciudad.</p></div><span class="serv-ir"><span>Ver trabajos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/branding" data-titulo="Branding"><span class="num" aria-hidden="true">01</span><div><h3>Marca y branding</h3><p>El logo, los colores, las letras y todo lo que toca tu cliente: envases, cartelería y redes. Lo dibuja a mano nuestro diseñador, sin inteligencia artificial.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/webs" data-titulo="Webs"><span class="num" aria-hidden="true">02</span><div><h3>Webs que venden</h3><p>Rápida en el móvil, preparada para salir en Google cuando te buscan en tu ciudad y con el WhatsApp siempre a la vista.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/programas" data-titulo="Programas a medida"><span class="num" aria-hidden="true">03</span><div><h3>Programas a medida</h3><p>Sistemas de reservas, pedidos online, paneles y tarjetas de fidelización, hechos para tu negocio.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/ia" data-titulo="IA y automatizaciones"><span class="num" aria-hidden="true">04</span><div><h3>Asistentes y automatizaciones con IA</h3><p>Un asistente que contesta con la información real de tu negocio, y las tareas de cada semana hechas solas: recordar la cita, pedir la reseña o preparar el presupuesto.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/videos" data-titulo="Vídeos y redes"><span class="num" aria-hidden="true">05</span><div><h3>Vídeos y contenido para redes</h3><p>Vídeos verticales para Reels y TikTok, e historias listas para publicar hechas con tus productos y tus fotos reales.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <li><a class="serv" href="#servicio/publicidad" data-titulo="Publicidad y SEO"><span class="num" aria-hidden="true">06</span><div><h3>Publicidad y SEO</h3><p>Revisamos tus campañas de Google y Meta con los datos de tu propia cuenta y trabajamos para que te encuentren en tu ciudad.</p></div><span class="serv-ir"><span>Ver</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
   </ol>
 </section>
 
@@ -358,12 +361,24 @@ button,a,input,textarea{touch-action:manipulation}
 <section class="hoja negra trabajos" id="trabajos" data-hoja>
   <div class="trabajos-cab">
     <img class="pegatina" src="assets/img/c2-pelo.webp" width="562" height="640" loading="lazy" decoding="async" alt="Pegatina de Chakal: el chacal con el pelo de punta">
-    <h2 class="titulo" data-partir>Trabajos</h2>
-    <p><strong>Dos marcas, cinco propuestas.</strong> Todas dibujadas a mano por nuestro diseñador, sin inteligencia artificial. Son propuestas de marca: los caminos que le presentamos a cada negocio.</p>
+    <h2 class="titulo" data-partir>Trabajos y propuestas</h2>
+    <p><strong>Un cliente y seis propuestas de marca.</strong> La web de Kaoba Sofás, que está funcionando. Las propuestas están dibujadas a mano por nuestro diseñador, sin inteligencia artificial: los caminos que le presentamos a cada negocio, y una que hicimos por nuestra cuenta.</p>
   </div>
   <div class="pila">
-    <article class="ficha" data-servicio="branding" style="--i:0">
-      <header class="ficha-cab"><span class="num" aria-hidden="true">01</span><div class="quien"><small>Cliente</small><b>Chakal</b></div><span class="sello">Propuesta 1 de 3</span></header>
+    <article class="ficha" data-servicio="webs" style="--i:0">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">01</span><div class="quien"><small>Cliente</small><b>Kaoba Sofás</b></div><span class="sello">Web</span></header>
+      <p class="ficha-texto">Tienda de sofás y colchones en Elche. Una ficha por modelo con fotos, vídeo y precio, WhatsApp a un toque y un visualizador: subes una foto de tu salón y la IA te enseña el sofá en él, del color que elijas. <a class="ficha-enlace" href="https://kaobasofas.es" target="_blank" rel="noopener">Ver la web de Kaoba<span aria-hidden="true"> ↗</span></a></p>
+      <div class="ficha-fotos"><div>
+        <img src="assets/img/k-portada.webp" width="1024" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: portada de la web, «El sofá de tus sueños te espera»">
+        <img src="assets/img/k-movil-portada.webp" width="296" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: la portada en el móvil">
+        <img src="assets/img/k-ficha.webp" width="1024" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: ficha del sofá Italia con fotos, vídeo, precio y características">
+        <img src="assets/img/k-visualiza.webp" width="1024" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: visualizador, elige el sofá y el color y sube una foto de tu salón">
+        <img src="assets/img/k-movil-ficha.webp" width="296" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: ficha del sofá Italia en el móvil">
+        <img src="assets/img/k-categoria.webp" width="1024" height="640" loading="lazy" decoding="async" alt="Kaoba Sofás: catálogo de sofás deslizantes con precio">
+      </div></div>
+    </article>
+    <article class="ficha" data-servicio="branding" style="--i:1">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">02</span><div class="quien"><small>Propuesta de marca</small><b>Chakal</b></div><span class="sello">Propuesta 1 de 3</span></header>
       <p class="ficha-texto">Hamburguesas en Elche. El chacal se convierte en personaje: reparte pizzas en moto y presume de sabor ilicitano.</p>
       <div class="ficha-fotos"><div>
         <img src="assets/img/c1-mascota.webp" width="814" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 1: el chacal junto a las letras del nombre">
@@ -373,8 +388,8 @@ button,a,input,textarea{touch-action:manipulation}
         <img src="assets/img/c1-bolsas.webp" width="748" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 1: bolsas de papel">
       </div></div>
     </article>
-    <article class="ficha" data-servicio="branding" style="--i:1">
-      <header class="ficha-cab"><span class="num" aria-hidden="true">02</span><div class="quien"><small>Cliente</small><b>Chakal</b></div><span class="sello">Propuesta 2 de 3</span></header>
+    <article class="ficha" data-servicio="branding" style="--i:2">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">03</span><div class="quien"><small>Propuesta de marca</small><b>Chakal</b></div><span class="sello">Propuesta 2 de 3</span></header>
       <p class="ficha-texto">Los colores salen de la propia hamburguesa: tomate, pan, queso y lechuga. Las letras se vuelven un laberinto.</p>
       <div class="ficha-fotos"><div>
         <img src="assets/img/c2-portada.webp" width="960" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 2: el logo sobre una hamburguesa, «Momentos sabrosos»">
@@ -383,8 +398,8 @@ button,a,input,textarea{touch-action:manipulation}
         <img src="assets/img/c2-pegatinas.webp" width="1300" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 2: pegatinas redondas">
       </div></div>
     </article>
-    <article class="ficha" data-servicio="branding" style="--i:2">
-      <header class="ficha-cab"><span class="num" aria-hidden="true">03</span><div class="quien"><small>Cliente</small><b>Chakal</b></div><span class="sello">Propuesta 3 de 3</span></header>
+    <article class="ficha" data-servicio="branding" style="--i:3">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">04</span><div class="quien"><small>Propuesta de marca</small><b>Chakal</b></div><span class="sello">Propuesta 3 de 3</span></header>
       <p class="ficha-texto">La hamburguesa se esconde dentro del nombre: la H funciona sola como isotipo y una red modular cubre todo el envase.</p>
       <div class="ficha-fotos"><div>
         <img src="assets/img/c3-logo.webp" width="726" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 3: el logo con la hamburguesa en la H">
@@ -394,8 +409,8 @@ button,a,input,textarea{touch-action:manipulation}
         <img src="assets/img/c3-takeaway.webp" width="838" height="640" loading="lazy" decoding="async" alt="Chakal, propuesta 3: cartelería de comida para llevar">
       </div></div>
     </article>
-    <article class="ficha" data-servicio="branding" style="--i:3">
-      <header class="ficha-cab"><span class="num" aria-hidden="true">04</span><div class="quien"><small>Cliente</small><b>La aceitera de la Abuela</b></div><span class="sello">Propuesta 1 de 2</span></header>
+    <article class="ficha" data-servicio="branding" style="--i:4">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">05</span><div class="quien"><small>Propuesta de marca</small><b>La aceitera de la Abuela</b></div><span class="sello">Propuesta 1 de 2</span></header>
       <p class="ficha-texto">Aceite con más de cien años de historia. Un logo cubista, de círculos y líneas rectas, que se repite y forma el estampado de la botella.</p>
       <div class="ficha-fotos"><div>
         <img src="assets/img/p1-redes.webp" width="642" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 1: el logo sobre un olivo con la frase «Nuestra historia en cada gota»">
@@ -405,14 +420,25 @@ button,a,input,textarea{touch-action:manipulation}
         <img src="assets/img/p1-papel.webp" width="632" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 1: el logo en relieve sobre papel">
       </div></div>
     </article>
-    <article class="ficha" data-servicio="branding" style="--i:4">
-      <header class="ficha-cab"><span class="num" aria-hidden="true">05</span><div class="quien"><small>Cliente</small><b>La aceitera de la Abuela</b></div><span class="sello">Propuesta 2 de 2</span></header>
+    <article class="ficha" data-servicio="branding" style="--i:5">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">06</span><div class="quien"><small>Propuesta de marca</small><b>La aceitera de la Abuela</b></div><span class="sello">Propuesta 2 de 2</span></header>
       <p class="ficha-texto">Un solo trazo para dibujar a quien lo empezó todo. Letra caligráfica y tres colores de campo: oliva, blanco y verde oscuro.</p>
       <div class="ficha-fotos"><div>
         <img src="assets/img/p2-oro.webp" width="642" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 2: el rostro de la abuela en dorado">
         <img src="assets/img/p2-botella.webp" width="724" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 2: botella de aceite con la etiqueta">
         <img src="assets/img/p2-tarjeta.webp" width="728" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 2: tarjeta con el logo">
         <img src="assets/img/p2-relieve.webp" width="1004" height="640" loading="lazy" decoding="async" alt="La aceitera de la Abuela, propuesta 2: etiqueta en relieve">
+      </div></div>
+    </article>
+    <article class="ficha" data-servicio="branding" style="--i:6">
+      <header class="ficha-cab"><span class="num" aria-hidden="true">07</span><div class="quien"><small>Propuesta de marca</small><b>Villa Gadea</b></div><span class="sello">Propuesta</span></header>
+      <p class="ficha-texto">Un hotel de cinco estrellas en Altea. La V y la G se esconden en dos triángulos, con los colores de la arena y el mar. Ejercicio de marca hecho por nuestra cuenta, sin encargo del hotel.</p>
+      <div class="ficha-fotos"><div>
+        <img src="assets/img/vg-logo.webp" width="1120" height="590" loading="lazy" decoding="async" alt="Villa Gadea: isotipo de triángulos con la V y la G, el nombre y cinco estrellas">
+        <img src="assets/img/vg-estrella.webp" width="908" height="640" loading="lazy" decoding="async" alt="Villa Gadea: muestras de arena, mar y piedra sobre la orilla, «La Estrella de Altea»">
+        <img src="assets/img/vg-senales.webp" width="1586" height="640" loading="lazy" decoding="async" alt="Villa Gadea: señalética del cóctel bar y de los aseos con figuras de triángulos">
+        <img src="assets/img/vg-boutique.webp" width="1408" height="640" loading="lazy" decoding="async" alt="Villa Gadea: tres fotos de moda de la boutique con el isotipo">
+        <img src="assets/img/vg-toalla.webp" width="972" height="640" loading="lazy" decoding="async" alt="Villa Gadea: toalla con cenefa azul de triángulos y el logo bordado">
       </div></div>
     </article>
   </div>
@@ -448,7 +474,7 @@ button,a,input,textarea{touch-action:manipulation}
   <div class="pie-arriba">
     <p class="pie-marca">Innovarte <span>Agency</span></p>
     <div class="pie-cols">
-      <div><h3>Secciones</h3><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#contacto">Contacto</a></div>
+      <div><h3>Secciones</h3><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos y propuestas</a><a href="#contacto">Contacto</a></div>
       <div><h3>Contacto</h3><a href="https://wa.me/34634452534" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+34634452534">634 45 25 34</a><a href="mailto:innovarte.sl@gmail.com">innovarte.sl@gmail.com</a></div>
     </div>
   </div>

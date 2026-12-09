@@ -71,7 +71,7 @@ var WEB_DEFECTO={
   marcas:"Balay, AEG, Candy, LG, Bosch, Electrolux, Fagor, Hoover, Grundig, Edesa, Aristón, Junkers, Braun",
   escaparate:["frigorifico-combi-no-frost","lavavajillas-60-13","freidora-aire-5-5l"],
   destacados:["lavadora-8kg","placa-induccion-3","cafetera-superautomatica","campana-60","microondas-20l","freidora-aire-4l"],
-  tienda:{telefono:"865 53 59 40",whatsapp:"",direccion:"C/ Obispo Rocamora, 32",cp:"03300 Orihuela (Alicante)",horario:""},
+  tienda:{telefono:"865 53 59 40",whatsapp:"",direccion:"C/ Obispo Rocamora, 32",cp:"03300 Orihuela (Alicante)",horario:"Lunes a viernes: 9:30 a 14:00 y 17:00 a 20:30\nSábados: 10:00 a 14:00\nDomingos: cerrado"},
   envios:{zonas:[{n:"Orihuela y Vega Baja",precio:"",plazo:"24/48 h"},{n:"Resto de Alicante",precio:"",plazo:"24/48 h"},{n:"Región de Murcia",precio:"",plazo:"24/48 h"}],retirada:"",horaLimite:"",gratisDesde:""},
   financiacion:"",
   cocinas:[],
