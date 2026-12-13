@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de pedidos · Macadamia &amp; Go</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../web/marca/macadamia-logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Bagel';src:url(../web/letra/Bagel-Fat-One-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Quicksand';src:url(../web/letra/Quicksand-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--cacao:#55321A;--hondo:#3D2313;--rosa:#F6E8E1;--papel:#FBF3EE;--caramelo:#C98A4B;--linea:#E6D2C6;--suave:#8A6B58;--verde:#6E8A34}
+*{box-sizing:border-box;margin:0}
+body{background:var(--rosa);color:var(--cacao);font:500 16px/1.5 'Quicksand',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--caramelo);outline-offset:2px;border-radius:6px}
+h1,h2{font-family:'Bagel',ui-rounded,sans-serif;font-weight:400;line-height:1.05}
+.cab{background:var(--hondo);color:var(--papel);padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
+.cab img{width:74px}
+.cab b{font-size:17px}
+.cab small{display:block;color:#D9BBA6;font-size:13px}
+.cab .der{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pest{display:flex;gap:6px;padding:14px 20px 0;overflow-x:auto}
+.pest button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--linea);background:var(--papel);font-weight:700;white-space:nowrap}
+.pest button[aria-pressed="true"]{background:var(--cacao);color:var(--papel);border-color:var(--cacao)}
+.pest .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--caramelo);color:#fff;font-size:12.5px;margin-left:6px;padding:0 6px}
+main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
+.aviso-demo{background:var(--papel);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14.5px;margin-bottom:16px;border:1.5px dashed var(--caramelo)}
+.dias-f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dias-f button{min-height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--linea);background:transparent;font-weight:700;font-size:14.5px}
+.dias-f button[aria-pressed="true"]{background:var(--papel);border-color:var(--cacao)}
+.columnas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col h2{font-size:24px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.col h2 span{font-family:'Quicksand';font-size:14px;font-weight:700;color:var(--suave)}
+.ped{background:var(--papel);border-radius:16px;padding:14px;margin-bottom:10px;border-left:6px solid var(--c,var(--caramelo))}
+.ped .arr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ped .num{font-family:'Bagel';font-size:24px}
+.ped .hora{font-weight:700;font-variant-numeric:tabular-nums}
+.ped .quien{font-weight:700;margin-top:2px}
+.ped .quien a{color:inherit}
+.ped ul{list-style:none;padding:0;margin:8px 0;font-size:14.5px;display:grid;gap:3px}
+.ped .nota{background:#FFF1D9;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:600;margin-bottom:8px}
+.ped .tot{display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--linea);padding-top:8px}
+.ped .acc{display:flex;gap:6px;margin-top:10px}
+.ped .acc button{flex:1;min-height:42px;border-radius:10px;border:0;background:var(--cacao);color:var(--papel);font-weight:700;font-size:14.5px}
+.ped .acc button.claro{flex:none;background:transparent;color:var(--cacao);border:2px solid var(--linea);padding:0 10px}
+.vacio{color:var(--suave);font-weight:600;font-size:14.5px;padding:10px 2px}
+.tabla{background:var(--papel);border-radius:16px;overflow:hidden}
+.fila{display:grid;grid-template-columns:52px minmax(0,1fr) 120px 150px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea)}
+.fila:last-child{border-bottom:0}
+.fila img,.fila .sin{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--rosa)}
+.fila b{display:block}
+.fila small{color:var(--suave);font-weight:600}
+.fila input[type=number]{width:100%;min-height:42px;border-radius:10px;border:2px solid var(--linea);background:#fff;padding:0 10px;font-weight:700;text-align:right}
+.interruptor{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;cursor:pointer}
+.interruptor input{appearance:none;width:46px;height:28px;border-radius:14px;background:#D8C3B5;position:relative;transition:background .2s;flex:none;cursor:pointer}
+.interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.interruptor input:checked{background:var(--verde)}
+.interruptor input:checked::after{transform:translateX(18px)}
+.bloque{background:var(--papel);border-radius:16px;padding:18px;margin-bottom:14px;display:grid;gap:12px}
+.bloque h2{font-size:24px}
+.bloque label{display:grid;gap:5px;font-weight:700}
+.bloque input[type=date],.bloque input[type=text],.bloque textarea{min-height:46px;border-radius:10px;border:2px solid var(--linea);background:#fff;padding:8px 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;border-radius:10px;border:0;background:var(--rosa);padding:0 10px;font-weight:700;font-size:14.5px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--cacao);color:var(--papel);font-weight:700}
+.btn.claro{background:transparent;border:2px solid var(--papel);color:var(--papel)}
+.resumen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.resumen div{background:var(--papel);border-radius:14px;padding:12px 14px}
+.resumen b{font-family:'Bagel';font-weight:400;font-size:30px;display:block;line-height:1.1}
+.resumen span{font-size:14px;font-weight:600;color:var(--suave)}
+.obrador{background:var(--papel);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.obrador h2{font-size:24px}
+.obrador p{font-size:14.5px;font-weight:600;color:var(--suave);margin:2px 0 10px}
+.obrador ul{list-style:none;padding:0;display:grid;gap:6px}
+.obrador li{display:grid;grid-template-columns:minmax(0,220px) 1fr 40px;gap:12px;align-items:center;font-weight:700;font-size:15px}
+.obrador li i{height:12px;border-radius:6px;background:var(--rosa);position:relative;overflow:hidden}
+.obrador li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--caramelo);border-radius:6px}
+.obrador li b{font-family:'Bagel';font-weight:400;font-size:22px;text-align:right}
+@media (max-width:899px){.obrador li{grid-template-columns:minmax(0,1fr) 70px 32px}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--hondo);color:var(--papel);padding:12px 18px;border-radius:12px;font-weight:700;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:899px){
+  .columnas{grid-template-columns:minmax(0,1fr)}
+  .fila{grid-template-columns:44px minmax(0,1fr) 90px;row-gap:6px}
+  .fila img,.fila .sin{width:44px;height:44px}
+  .fila .interruptor{grid-column:2/-1}
+  .resumen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cab .der .ver{display:none}
+}
+</style>
+</head>
+<body>
+<header class="cab">
+  <img src="../web/marca/macadamia-logo-crema.svg" alt="Macadamia" width="74" height="56">
+  <span><b>Pedidos para recoger</b><small>Macadamia &amp; Go, Carrer Santa Anna, 5</small></span>
+  <div class="der"><a class="btn claro ver" href="../" style="display:inline-grid;place-items:center;text-decoration:none">Ver la web</a></div>
+</header>
+<nav class="pest" aria-label="Secciones del panel">
+  <button type="button" data-p="pedidos" aria-pressed="true">Pedidos<span class="n" id="n-nuevos" hidden>0</span></button>
+  <button type="button" data-p="productos" aria-pressed="false">Qué queda hoy y precios</button>
+  <button type="button" data-p="ajustes" aria-pressed="false">Días cerrados y aviso</button>
+</nav>
+<main>
+  <p class="aviso-demo">Demostración: el panel lee los pedidos hechos en la web desde este mismo navegador. En la versión de verdad llegan al móvil de la tienda en cuanto se hacen.</p>
+  <section id="p-pedidos"></section>
+  <section id="p-productos" hidden></section>
+  <section id="p-ajustes" hidden></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="../web/macadamia-datos.js"></script>
+<script>
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',') + ' €';
+const B = window.MACA_BASE;
+let extra = {}; try { extra = JSON.parse(localStorage.getItem('macadamia-datos') || '{}'); } catch (e) {}
+const guardarExtra = () => localStorage.setItem('macadamia-datos', JSON.stringify(extra));
+let tt; const avisar = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); };
+const leerPedidos = () => { try { return JSON.parse(localStorage.getItem('macadamia-pedidos') || '[]'); } catch (e) { return []; } };
+const guardarPedidos = l => localStorage.setItem('macadamia-pedidos', JSON.stringify(l));
+const clave = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const fechaCorta = k => { const [y, m, d] = k.split('-').map(Number); const f = new Date(y, m - 1, d); return k === clave(new Date()) ? 'Hoy' : DIAS[f.getDay()] + ' ' + d + '/' + m; };
+
+/* pestañas */
+$$('.pest button').forEach(b => b.addEventListener('click', () => { $$('.pest button').forEach(x => x.setAttribute('aria-pressed', x === b)); ['pedidos', 'productos', 'ajustes'].forEach(p => $('#p-' + p).hidden = p !== b.dataset.p); }));
+
+/* pedidos */
+const ESTADOS = [['nuevo', 'Nuevos', '#C98A4B', 'Empezar'], ['preparando', 'Preparando', '#B9A23A', 'Está listo'], ['listo', 'Listos para recoger', '#6E8A34', 'Recogido'], ['recogido', 'Recogidos', '#B8A497', null]];
+let diaFiltro = 'todos';
+/* lista para el obrador: cuántos de cada cosa hay que tener listos, sumando cajas y sueltos */
+const NOMBRE = Object.fromEntries(B.productos.map(p => [p.id, p.nombre]));
+function obrador(lista) {
+  const dia = diaFiltro === 'todos' ? clave(new Date()) : diaFiltro;
+  const ps = lista.filter(p => p.recogida.dia === dia && p.estado !== 'recogido');
+  const cuenta = {};
+  ps.forEach(p => p.lineas.forEach(l => { if (l.items) l.items.forEach(id => cuenta[NOMBRE[id] || id] = (cuenta[NOMBRE[id] || id] || 0) + 1); else cuenta[l.nombre] = (cuenta[l.nombre] || 0) + l.n; }));
+  const filas = Object.entries(cuenta).sort((a, b) => b[1] - a[1]);
+  if (!filas.length) return '';
+  const max = filas[0][1];
+  return `<div class="obrador"><h2>Para el obrador, ${fechaCorta(dia).toLowerCase()}</h2><p>Lo que falta por entregar ese día, sumando las cajas.</p>
+    <ul>${filas.map(([n, c]) => `<li><span>${esc(n)}</span><i style="--w:${Math.round(c / max * 100)}%"></i><b>${c}</b></li>`).join('')}</ul></div>`;
+}
+function pintarPedidos() {
+  const lista = leerPedidos(), z = $('#p-pedidos');
+  const nuevos = lista.filter(p => p.estado === 'nuevo').length;
+  $('#n-nuevos').hidden = !nuevos; $('#n-nuevos').textContent = nuevos;
+  const dias = [...new Set(lista.filter(p => p.estado !== 'recogido').map(p => p.recogida.dia))].sort();
+  const hoyK = clave(new Date()), deHoy = lista.filter(p => p.recogida.dia === hoyK);
+  const filtrados = lista.filter(p => diaFiltro === 'todos' || p.recogida.dia === diaFiltro).sort((a, b) => (a.recogida.dia + a.recogida.hora.padStart(5, '0')).localeCompare(b.recogida.dia + b.recogida.hora.padStart(5, '0')));
+  z.innerHTML = `<div class="resumen"><div><b>${deHoy.length}</b><span>pedidos para hoy</span></div><div><b>${eur(deHoy.reduce((s, p) => s + p.total, 0))}</b><span>a cobrar hoy al recoger</span></div><div><b>${lista.filter(p => p.estado !== 'recogido').length}</b><span>sin recoger todavía</span></div></div>
+    <div class="dias-f" role="group" aria-label="Filtrar por día"><button type="button" data-d="todos" aria-pressed="${diaFiltro === 'todos'}">Todos</button>${dias.map(d => `<button type="button" data-d="${d}" aria-pressed="${diaFiltro === d}">${fechaCorta(d)}</button>`).join('')}</div>
+    ${obrador(lista)}
+    ${lista.length ? '' : '<p class="vacio">Todavía no hay pedidos. Haz uno desde la web (botón «Ver la web») y aparece aquí.</p>'}
+    <div class="columnas">${ESTADOS.map(([e, t, c, sig]) => { const ps = filtrados.filter(p => p.estado === e); return `<div class="col"><h2>${t} <span>${ps.length}</span></h2>${ps.map(p => `
+      <article class="ped" style="--c:${c}"><div class="arr"><span class="num">${esc(p.num)}</span><span class="hora">${fechaCorta(p.recogida.dia)}, ${esc(p.recogida.hora)}</span></div>
+        <p class="quien">${esc(p.nombre)}, <a href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${esc(p.telefono)}</a></p>
+        <ul>${p.lineas.map(l => `<li>${l.n} × ${esc(l.nombre)}</li>`).join('')}</ul>
+        ${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ''}
+        <div class="tot"><span>A cobrar</span><span>${eur(p.total)}</span></div>
+        <div class="acc">${sig ? `<button type="button" data-avanza="${esc(p.num)}">${sig}</button>` : ''}${e !== 'nuevo' ? `<button type="button" class="claro" data-atras="${esc(p.num)}" aria-label="Volver al paso anterior">Atrás</button>` : ''}</div>
+      </article>`).join('') || '<p class="vacio">Ninguno.</p>'}</div>`; }).join('')}</div>`;
+}
+$('#p-pedidos').addEventListener('click', e => {
+  const d = e.target.closest('[data-d]'); if (d) { diaFiltro = d.dataset.d; pintarPedidos(); return; }
+  const a = e.target.closest('[data-avanza]'), r = e.target.closest('[data-atras]'); if (!a && !r) return;
+  const lista = leerPedidos(), p = lista.find(x => x.num === (a || r).dataset[a ? 'avanza' : 'atras']); if (!p) return;
+  const i = ESTADOS.findIndex(x => x[0] === p.estado); p.estado = ESTADOS[Math.max(0, Math.min(3, i + (a ? 1 : -1)))][0];
+  guardarPedidos(lista); pintarPedidos();
+});
+addEventListener('storage', e => { if (e.key === 'macadamia-pedidos') { pintarPedidos(); avisar('Ha entrado un pedido'); } });
+
+/* productos: queda / no queda y precio */
+function pintarProductos() {
+  const cam = extra.productosCambios || {};
+  $('#p-productos').innerHTML = `<p style="font-weight:600;margin-bottom:12px">Lo que apagues deja de salir en la web al momento. Los precios, igual.</p><div class="tabla">${B.productos.map(p => { const c = cam[p.id] || {}, disp = c.disponible !== false, precio = c.precio ?? p.precio; return `
+    <div class="fila">${p.foto ? `<img src="../web/${p.foto}" alt="" width="52" height="52" loading="lazy">` : '<span class="sin"></span>'}<span><b>${esc(p.nombre)}</b><small>${esc(p.grupo)}</small></span>
+      <input type="number" step="0.10" min="0" value="${precio.toFixed(2)}" data-precio="${p.id}" aria-label="Precio de ${esc(p.nombre)}">
+      <label class="interruptor"><input type="checkbox" data-disp="${p.id}" ${disp ? 'checked' : ''}>${disp ? 'Queda' : 'No queda'}</label></div>`; }).join('')}</div>`;
+}
+$('#p-productos').addEventListener('change', e => {
+  const cam = extra.productosCambios = extra.productosCambios || {};
+  const d = e.target.closest('[data-disp]'), pr = e.target.closest('[data-precio]');
+  if (d) { cam[d.dataset.disp] = { ...(cam[d.dataset.disp] || {}), disponible: d.checked }; d.parentElement.lastChild.textContent = d.checked ? 'Queda' : 'No queda'; }
+  if (pr) { const v = Math.round(parseFloat(pr.value.replace(',', '.')) * 100) / 100; if (!(v >= 0)) return; cam[pr.dataset.precio] = { ...(cam[pr.dataset.precio] || {}), precio: v }; }
+  guardarExtra(); avisar('Guardado. La web ya lo muestra');
+});
+
+/* ajustes: días cerrados y aviso */
+function pintarAjustes() {
+  const cerrados = (extra.pedidos && extra.pedidos.cerrados) || B.pedidos.cerrados, aviso = extra.aviso || B.aviso, abiertos = extra.pedidos && 'abiertos' in extra.pedidos ? extra.pedidos.abiertos : B.pedidos.abiertos;
+  $('#p-ajustes').innerHTML = `
+    <div class="bloque"><h2>Días sin recogida</h2><p style="font-weight:600">Festivos, vacaciones o un día de mucho lío: ese día no se puede elegir en la web.</p>
+      <div class="chips">${cerrados.map(k => `<button type="button" data-quitar="${k}" aria-label="Quitar ${k}">${fechaCorta(k)} (${k.split('-').reverse().join('/')}) ✕</button>`).join('') || '<span class="vacio">Ninguno.</span>'}</div>
+      <label>Añadir un día<span style="display:flex;gap:8px"><input type="date" id="nuevo-dia"><button class="btn" type="button" id="anadir-dia">Añadir</button></span></label></div>
+    <div class="bloque"><h2>Aviso arriba de la web</h2>
+      <label class="interruptor"><input type="checkbox" id="aviso-on" ${aviso.activo ? 'checked' : ''}>Enseñar el aviso</label>
+      <label>Texto<input type="text" id="aviso-txt" value="${esc(aviso.texto)}" placeholder="Ej.: El 24 cerramos a las 14:00"></label>
+      <button class="btn" type="button" id="guardar-aviso" style="justify-self:start">Guardar el aviso</button></div>`;
+}
+$('#p-ajustes').addEventListener('click', e => {
+  const base = (extra.pedidos && extra.pedidos.cerrados) || [...B.pedidos.cerrados];
+  const q = e.target.closest('[data-quitar]');
+  if (q) { extra.pedidos = { ...(extra.pedidos || {}), cerrados: base.filter(k => k !== q.dataset.quitar) }; guardarExtra(); pintarAjustes(); avisar('Día quitado'); }
+  if (e.target.id === 'anadir-dia') { const v = $('#nuevo-dia').value; if (!v) return; extra.pedidos = { ...(extra.pedidos || {}), cerrados: [...new Set([...base, v])].sort() }; guardarExtra(); pintarAjustes(); avisar('Día cerrado'); }
+  if (e.target.id === 'guardar-aviso') { extra.aviso = { activo: $('#aviso-on').checked, texto: $('#aviso-txt').value.trim() }; guardarExtra(); avisar('Aviso guardado'); }
+});
+
+pintarPedidos(); pintarProductos(); pintarAjustes();
+</script>
+</body>
+</html>
