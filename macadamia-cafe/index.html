@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cafetería y obrador en Elche · Macadamia Café</title>
-<meta name="description" content="Croissants rellenos, cookies, tartas de queso y café en Elche. Arma tu caja, elige día y hora y recógela en Macadamia & Go. Carta completa con alérgenos.">
+<meta name="description" content="Croissants rellenos, cookies, tartas de queso y café en Elche. Crea tu caja, elige día y hora y recógela en Macadamia & Go. Carta completa con alérgenos.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://clientes.innovarteweb.com/macadamia-cafe/">
 <meta name="theme-color" content="#FBEEF4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Macadamia Café · Cafetería y obrador en Elche">
-<meta property="og:description" content="Arma tu caja de croissants y cookies y recógela en Macadamia & Go. Y la carta de la cafetería, entera.">
+<meta property="og:description" content="Crea tu caja de croissants y cookies y recógela en Macadamia & Go. Y la carta de la cafetería, entera.">
 <meta property="og:image" content="https://clientes.innovarteweb.com/macadamia-cafe/og.jpg">
 <meta property="og:url" content="https://clientes.innovarteweb.com/macadamia-cafe/">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,7 +97,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .hero .plato{position:absolute;width:min(78vw,640px);aspect-ratio:1;border-radius:50%;background:var(--papel);opacity:.75}
 .hero h1{position:relative;z-index:2;width:min(62vw,520px)}
 .hero h1 img{width:100%}
-.hero .dulce{position:absolute;z-index:3;width:var(--w);left:var(--x);top:var(--y);transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--g) + var(--dg,0deg)));filter:drop-shadow(0 18px 18px rgba(92,14,24,.22));will-change:transform;pointer-events:none}
+.hero .dulce{position:absolute;z-index:3;width:var(--w);left:var(--x);top:var(--y);transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--g) + var(--dg,0deg)));filter:drop-shadow(0 3px 3px rgba(92,14,24,.16)) drop-shadow(0 22px 22px rgba(92,14,24,.16));will-change:transform;pointer-events:none}
 .js .hero .dulce{animation:cae .9s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:var(--d)}
 @keyframes cae{from{opacity:0;translate:0 -40px;scale:.9}}
 .hero .texto{position:relative;z-index:4;text-align:center;display:grid;justify-items:center;gap:16px}
@@ -109,6 +109,9 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 @media (max-width:899px){
   .hero h1{width:min(78vw,380px)}
   .hero .plato{width:min(96vw,460px)}
+  .hero .dulce{--w:clamp(96px,25vw,190px)!important}
+  .hero .dulce.arr{--y:13%!important}
+  .hero .dulce.aba{--y:88%!important}
   .hero .dulce.solo-ord{display:none}
 }
 
@@ -175,8 +178,8 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .hueco img.recorte{object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 6px rgba(92,14,24,.35))}
 .hueco img.cae{animation:enlacaja .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes enlacaja{from{transform:translateY(-60px) scale(.8);opacity:0}}
-.tapa{position:absolute;inset:0;overflow:hidden;border-radius:20px;background:var(--papel);display:grid;place-items:center;align-content:center;gap:8px;text-align:center;color:var(--cacao);transform:translateY(-104%);transition:transform .55s cubic-bezier(.3,1.25,.5,1);border:0;width:100%;padding:16px;box-shadow:inset 0 -6px 0 #E7BAC0}
-.tapa img{height:min(62%,170px);width:auto}
+.tapa{position:absolute;inset:0;overflow:hidden;border-radius:20px;background:var(--papel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--cacao);transform:translateY(-104%);transition:transform .55s cubic-bezier(.3,1.25,.5,1);border:0;width:100%;padding:16px;box-shadow:inset 0 -6px 0 #E7BAC0}
+.tapa img{height:calc(100% - 34px);max-height:170px;min-height:0;width:auto}
 .tapa small{font-size:13.5px;font-weight:700;color:var(--suave)}
 .bandeja.cerrada .tapa{transform:none}
 .contador{display:flex;align-items:baseline;gap:8px;margin-top:20px}
@@ -499,9 +502,8 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .entrada svg.velo-i{position:absolute;inset:0;width:100%;height:100%}
 .entrada .disco{position:relative;width:min(44vw,210px);aspect-ratio:1;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s}
 .entrada .disco svg{width:100%;height:100%;overflow:visible}
-.entrada .cuenta{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(16px,4vh,40px);font-family:var(--t);font-size:clamp(64px,12vw,140px);line-height:.9;color:var(--cacao);font-variant-numeric:tabular-nums;transition:opacity .2s}
 .entrada .miga{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cacao);left:50%;top:50%;pointer-events:none}
-.entrada.fuera .disco,.entrada.fuera .cuenta{opacity:0}
+.entrada.fuera .disco{opacity:0}
 .entrada.fuera .disco{transform:scale(.85)}
 
 /* la caja que se cierra al cambiar de página */
@@ -549,7 +551,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
     <a class="logo" href="#" aria-label="Macadamia Café, inicio"><img src="web/marca/macadamia-horizontal.svg" alt="Macadamia Café" width="173" height="58"></a>
     <nav aria-label="Principal">
       <a href="#vitrina" data-sec>La vitrina</a>
-      <a href="#caja" data-sec>Arma tu caja</a>
+      <a href="#caja" data-sec>Crea tu caja</a>
       <a href="#carta" id="nav-carta">La carta</a>
       <a href="#casas" data-sec>Dónde estamos</a>
     </nav>
@@ -562,7 +564,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 </header>
 <nav class="menu-movil" id="menu-movil" hidden aria-label="Menú">
   <a href="#vitrina" data-sec>La vitrina</a>
-  <a href="#caja" data-sec>Arma tu caja</a>
+  <a href="#caja" data-sec>Crea tu caja</a>
   <a href="#cuando" data-sec>Elige cuándo</a>
   <a href="#carta">La carta</a>
   <a href="#casas" data-sec>Dónde estamos</a>
@@ -573,18 +575,18 @@ h2{font-size:clamp(34px,5.4vw,62px)}
   <section class="hero" id="inicio" aria-label="Portada">
     <div class="lienzo" id="lienzo">
       <div class="plato" aria-hidden="true"></div>
-      <h1><img src="web/marca/macadamia-logo.svg" alt="Macadamia Café" width="520" height="318"></h1>
-      <img class="dulce" src="web/recortes/croissant-pistacho.webp" alt="" width="400" height="400" style="--w:clamp(120px,17vw,250px);--x:16%;--y:26%;--g:-24deg;--d:.05s" data-k="-1,-0.6">
-      <img class="dulce" src="web/recortes/croissant-kinder.webp" alt="" width="400" height="400" style="--w:clamp(110px,15vw,220px);--x:85%;--y:22%;--g:14deg;--d:.15s" data-k="1,-0.7">
-      <img class="dulce" src="web/recortes/croissant-choco.webp" alt="" width="400" height="400" style="--w:clamp(130px,18vw,270px);--x:84%;--y:80%;--g:-8deg;--d:.25s" data-k="1,0.6">
-      <img class="dulce" src="web/recortes/tarta-porcion.webp" alt="" width="400" height="400" style="--w:clamp(110px,15vw,220px);--x:15%;--y:80%;--g:6deg;--d:.35s" data-k="-1,0.6">
-      <img class="dulce solo-ord" src="web/recortes/cheesecake-original.webp" alt="" width="400" height="400" style="--w:clamp(90px,10vw,160px);--x:5%;--y:52%;--g:-4deg;--d:.45s" data-k="-1.2,0">
-      <img class="dulce solo-ord" src="web/recortes/croissant-pistacho-web.webp" alt="" width="400" height="400" style="--w:clamp(90px,10vw,170px);--x:96%;--y:52%;--g:10deg;--d:.55s" data-k="1.2,0">
+      <h1><img src="web/marca/macadamia-sello-portada.svg" alt="Macadamia Café" width="520" height="480"></h1>
+      <img class="dulce arr" src="web/recortes/croissant-pistacho.webp" alt="" width="400" height="400" style="--w:clamp(120px,17vw,250px);--x:16%;--y:26%;--g:-24deg;--d:.05s" data-k="-1,-0.6">
+      <img class="dulce arr" src="web/recortes/croissant-kinder.webp" alt="" width="400" height="400" style="--w:clamp(110px,15vw,220px);--x:85%;--y:22%;--g:14deg;--d:.15s" data-k="1,-0.7">
+      <img class="dulce aba" src="web/recortes/croissant-choco.webp" alt="" width="400" height="400" style="--w:clamp(130px,18vw,270px);--x:84%;--y:80%;--g:-8deg;--d:.25s" data-k="1,0.6">
+      <img class="dulce aba" src="web/recortes/tarta-porcion.webp" alt="" width="400" height="400" style="--w:clamp(110px,15vw,220px);--x:15%;--y:80%;--g:6deg;--d:.35s" data-k="-1,0.6">
+      <img class="dulce solo-ord" src="web/recortes/cheesecake-original.webp" alt="" width="400" height="400" style="--w:clamp(90px,9.5vw,150px);--x:6%;--y:53%;--g:-4deg;--d:.45s" data-k="-1.2,0">
+      <img class="dulce solo-ord" src="web/recortes/croissant-pistacho-web.webp" alt="" width="400" height="400" style="--w:clamp(90px,9vw,140px);--x:93.5%;--y:51%;--g:10deg;--d:.55s" data-k="1.2,0">
     </div>
     <div class="texto env">
       <p class="frase">Cafetería y obrador en Elche. Pide tus dulces y recógelos en Macadamia &amp; Go.</p>
       <div class="botones">
-        <a class="btn" href="#caja" data-sec>Arma tu caja</a>
+        <a class="btn" href="#caja" data-sec>Crea tu caja</a>
         <a class="btn claro" href="#carta">Ver la carta</a>
       </div>
       <p class="abierto" id="abierto-hero"></p>
@@ -607,7 +609,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
   <section class="caja-sec" id="caja" aria-labelledby="t-caja">
     <div class="env">
       <p class="ante"><svg width="30" height="14" style="color:#DAA5AC;--g-linea:#5C0E18"><use href="#granos"/></svg>Para llevar</p>
-      <h2 id="t-caja">Arma tu caja</h2>
+      <h2 id="t-caja">Crea tu caja</h2>
       <p class="intro">Elige de 4 o de 6 y mézclalos como quieras. La caja se llena mientras eliges; la recoges en Macadamia &amp; Go.</p>
       <div class="caja-rejilla">
         <div class="bandeja-zona">
@@ -876,7 +878,7 @@ pintarCaja();
 
 /* «Ármamela tú»: dices para quién es o qué te apetece y la caja se llena sola.
    En la web definitiva lo contesta una IA con la carta del día; aquí, unas reglas con los mismos datos. */
-const ARM = `<label for="armamela-txt"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 1.5l1.6 4.4 4.4 1.6-4.4 1.6L10 13.5 8.4 9.1 4 7.5l4.4-1.6zM16 12l.8 2.2 2.2.8-2.2.8L16 18l-.8-2.2-2.2-.8 2.2-.8z" fill="#B9D08A"/></svg>Ármamela tú</label>
+const ARM = `<label for="armamela-txt"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 1.5l1.6 4.4 4.4 1.6-4.4 1.6L10 13.5 8.4 9.1 4 7.5l4.4-1.6zM16 12l.8 2.2 2.2.8-2.2.8L16 18l-.8-2.2-2.2-.8 2.2-.8z" fill="#B9D08A"/></svg>Créamela tú</label>
   <div class="fila"><input id="armamela-txt" placeholder="Para 6, con mucho pistacho" autocomplete="off"><button type="button" id="armamela-btn">Llenar</button></div><p id="armamela-res">Dime para cuántos es o qué os gusta, y la lleno con lo que hay hoy.</p>`;
 const enMovil = matchMedia('(max-width: 899px)');
 function colocarArmamela() { const ord = $('#armamela-ord'), mov = $('#armamela-movil'); const val = $('#armamela-txt') ? $('#armamela-txt').value : ''; ord.innerHTML = ''; mov.innerHTML = ''; (enMovil.matches ? mov : ord).innerHTML = ARM; mov.hidden = !enMovil.matches; $('#armamela-txt').value = val; $('#armamela-btn').addEventListener('click', armamela); $('#armamela-txt').addEventListener('keydown', e => { if (e.key === 'Enter') armamela(); }); }
@@ -972,7 +974,7 @@ $('#pie-rejilla').innerHTML = `
   <div><img class="logo" src="web/marca/macadamia-sello-crema.svg" alt="Macadamia Café" width="170" height="145" loading="lazy"><p style="margin-top:12px">Cafetería y obrador en Elche desde ${E.desde}.</p></div>
   <div><h4>La cafetería</h4><p>${esc(CAFE.direccion)}<br>${esc(CAFE.cp)}</p><p>${CAFE.horario.map(h => esc(h.dias) + ': ' + esc(h.horas)).join('<br>')}</p><p><a href="${telHref(CAFE.telefono)}">${esc(CAFE.telefono)}</a></p></div>
   <div><h4>Macadamia &amp; Go</h4><p>${esc(GO.direccion)}<br>${esc(GO.cp)}</p><p>${GO.horario.map(h => esc(h.dias) + ': ' + esc(h.horas)).join('<br>')}</p><p><a href="${telHref(GO.telefono)}">${esc(GO.telefono)}</a></p></div>
-  <div><h4>Más</h4><ul><li><a href="#carta">La carta</a></li><li><a href="#caja">Arma tu caja</a></li><li><a href="${E.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${E.glovo}" target="_blank" rel="noopener">A domicilio, en Glovo</a></li></ul></div>`;
+  <div><h4>Más</h4><ul><li><a href="#carta">La carta</a></li><li><a href="#caja">Crea tu caja</a></li><li><a href="${E.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${E.glovo}" target="_blank" rel="noopener">A domicilio, en Glovo</a></li></ul></div>`;
 
 /* ---------- la carta ---------- */
 let filtroAl = new Set(), busca = '';
@@ -1084,11 +1086,10 @@ function pintarFicha(id) {
   const NS = 'http://www.w3.org/2000/svg';
   const el = document.createElement('div'); el.className = 'entrada'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<svg class="velo-i" preserveAspectRatio="none"><defs><mask id="m-pantalla"><rect width="100%" height="100%" fill="#fff"/><g id="g-pantalla"></g></mask></defs><rect width="100%" height="100%" fill="#FBEEF4" mask="url(#m-pantalla)"/></svg>
-    <div class="disco"><svg viewBox="0 0 200 200"><defs><mask id="m-disco"><circle cx="100" cy="100" r="100" fill="#fff"/><g id="g-disco"></g></mask></defs><g mask="url(#m-disco)"><circle cx="100" cy="100" r="100" fill="#801622"/><image href="web/marca/mascota-pegatina.svg" x="30" y="28" width="140" height="141"/></g></svg></div>
-    <span class="cuenta">00</span>`;
+    <div class="disco"><svg viewBox="0 0 200 200"><defs><mask id="m-disco"><circle cx="100" cy="100" r="100" fill="#fff"/><g id="g-disco"></g></mask></defs><g mask="url(#m-disco)"><circle cx="100" cy="100" r="100" fill="#801622"/><image href="web/marca/mascota-pegatina.svg" x="30" y="28" width="140" height="141"/></g></svg></div>`;
   document.body.append(el);
   document.body.style.overflow = 'hidden';
-  const gD = el.querySelector('#g-disco'), cuenta = el.querySelector('.cuenta'), disco = el.querySelector('.disco');
+  const gD = el.querySelector('#g-disco'), disco = el.querySelector('.disco');
   // bocados en el borde del disco: [ángulo, radio, cuándo]
   const bocados = [[-35, 30, .28], [30, 26, .5], [205, 34, .72], [120, 28, .9]];
   const puestos = new Set();
@@ -1103,7 +1104,6 @@ function pintarFicha(id) {
   let terminado = false;
   function paso(t) {
     const p = Math.min(1, (t - t0) / DUR);
-    cuenta.textContent = String(Math.round(p * 100)).padStart(2, '0');
     bocados.forEach((b, i) => { if (p >= b[2] && !puestos.has(i)) { puestos.add(i); bocado(i); } });
     if (p < 1) requestAnimationFrame(paso); else setTimeout(irse, 180);
   }
@@ -1121,7 +1121,7 @@ function pintarFicha(id) {
       if (q < 1) requestAnimationFrame(crece); else { el.remove(); document.body.style.overflow = ''; }
     })(s0);
   }
-  el.addEventListener('click', () => { if (!terminado) { cuenta.textContent = '100'; irse(); } });
+  el.addEventListener('click', () => { if (!terminado) irse(); });
   requestAnimationFrame(paso);
 })();
 
@@ -1232,7 +1232,7 @@ function pintarPedido() {
   const dentro = $('#cajon-dentro'), pie = $('#cajon-pie');
   if (pasoPedido === 'hecho') return;
   $('#t-pedido').textContent = 'Mi pedido';
-  if (!piezas()) { dentro.innerHTML = `<div class="vacio"><p>Todavía no hay nada.</p><a class="btn" href="#caja" data-sec id="vacio-caja">Arma tu caja</a></div>`; pie.innerHTML = ''; $('#vacio-caja').addEventListener('click', cerrarPedido); return; }
+  if (!piezas()) { dentro.innerHTML = `<div class="vacio"><p>Todavía no hay nada.</p><a class="btn" href="#caja" data-sec id="vacio-caja">Crea tu caja</a></div>`; pie.innerHTML = ''; $('#vacio-caja').addEventListener('click', cerrarPedido); return; }
   const total = `<div class="tot"><span>Total</span><span class="precio">${eur(totalPedido())}</span></div>`;
   if (pasoPedido === 'lista') {
     const lineas = pedido.lineas.map((l, i) => { const p = P[l.id]; return `<div class="linea">${p.foto ? `<img src="web/${p.foto}" alt="" width="56" height="56">` : '<span class="sin"><svg width="30" height="14"><use href="#granos"/></svg></span>'}<div><b>${esc(p.nombre)}</b><small>${eur(p.precio)} la unidad</small></div><div class="der"><span class="precio">${eur(p.precio * l.n)}</span><div class="stepper"><button type="button" data-l-menos="${i}" aria-label="Uno menos">−</button><span>${l.n}</span><button type="button" data-l-mas="${i}" aria-label="Uno más">+</button></div></div></div>`; }).join('');
@@ -1330,7 +1330,7 @@ function responder(t) {
   if (/donde|direcc|llegar|calle|ubic/.test(q)) return `La cafetería está en ${CAFE.direccion} y Macadamia &amp; Go en ${GO.direccion}, las dos junto al Puente de la Virgen. <a href="#casas">Ver en el mapa</a>.`;
   if (/gluten|celiac/.test(q)) return `Sin gluten, para llevar: ${D.productos.filter(p => p.sinGluten).map(p => p.nombre.toLowerCase() + ' (' + eur(p.precio) + ')').join(', ')}. En la carta puedes quitar el gluten con un filtro: <a href="#carta">abrir la carta</a>.`;
   if (/alerg|lactosa|huevo|frutos secos|soja/.test(q)) return `En la <a href="#carta">carta</a> cada cosa lleva sus alérgenos y puedes filtrar «sin lácteos», «sin frutos secos»… Si tienes una alergia, dilo al pedir y te lo confirmamos (${GO.telefono}).`;
-  if (/pedir|pedido|encarg|recog|llevar|caja/.test(q)) return `Arma tu caja o añade lo que quieras, elige día y hora, y lo recoges en Macadamia &amp; Go. Se paga al recogerlo. <a href="#caja">Empezar</a>.`;
+  if (/pedir|pedido|encarg|recog|llevar|caja/.test(q)) return `Crea tu caja o añade lo que quieras, elige día y hora, y lo recoges en Macadamia &amp; Go. Se paga al recogerlo. <a href="#caja">Empezar</a>.`;
   if (/domicilio|glovo|envio|casa/.test(q)) return `A domicilio, por <a href="${E.glovo}" target="_blank" rel="noopener">Glovo</a>. Desde aquí se pide para recoger.`;
   if (/tarta|cumple|boda|celebr/.test(q)) return `Las tartas por encargo se hablan por teléfono: ${CAFE.telefono}. Para llevar hay mini tartas de queso desde ${eur(P['tarta-queso'].precio)}.`;
   if (/telefono|llamar|whats/.test(q)) return `Cafetería: <a href="${telHref(CAFE.telefono)}">${CAFE.telefono}</a>. Macadamia &amp; Go: <a href="${telHref(GO.telefono)}">${GO.telefono}</a>.`;
