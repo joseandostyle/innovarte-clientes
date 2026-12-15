@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panel de pedidos · Macadamia &amp; Go</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="../web/marca/macadamia-logo.svg" type="image/svg+xml">
+<link rel="icon" href="../web/marca/macadamia-galleta.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../web/marca/icono-180.png">
 <style>
 @font-face{font-family:'Bagel';src:url(../web/letra/Bagel-Fat-One-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Quicksand';src:url(../web/letra/Quicksand-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
-:root{--cacao:#55321A;--hondo:#3D2313;--rosa:#F6E8E1;--papel:#FBF3EE;--caramelo:#C98A4B;--linea:#E6D2C6;--suave:#8A6B58;--verde:#6E8A34}
+:root{--cacao:#801622;--hondo:#5C0E18;--rosa:#FBEEF4;--papel:#FFF7FA;--caramelo:#C98A4B;--tostado:#9E6229;--linea:#EFD3DC;--suave:#8E4652;--verde:#6E8A34}
 *{box-sizing:border-box;margin:0}
 body{background:var(--rosa);color:var(--cacao);font:500 16px/1.5 'Quicksand',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}
@@ -18,14 +19,14 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--caramelo);outline-offset:2px;border-radius:6px}
 h1,h2{font-family:'Bagel',ui-rounded,sans-serif;font-weight:400;line-height:1.05}
 .cab{background:var(--hondo);color:var(--papel);padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
-.cab img{width:74px}
+.cab img{height:44px;width:auto}
 .cab b{font-size:17px}
-.cab small{display:block;color:#D9BBA6;font-size:13px}
+.cab small{display:block;color:#DAA5AC;font-size:13px}
 .cab .der{margin-left:auto;display:flex;gap:8px;align-items:center}
 .pest{display:flex;gap:6px;padding:14px 20px 0;overflow-x:auto}
 .pest button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--linea);background:var(--papel);font-weight:700;white-space:nowrap}
 .pest button[aria-pressed="true"]{background:var(--cacao);color:var(--papel);border-color:var(--cacao)}
-.pest .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--caramelo);color:#fff;font-size:12.5px;margin-left:6px;padding:0 6px}
+.pest .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--tostado);color:#fff;font-size:12.5px;margin-left:6px;padding:0 6px}
 main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 .aviso-demo{background:var(--papel);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14.5px;margin-bottom:16px;border:1.5px dashed var(--caramelo)}
 .dias-f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -55,7 +56,7 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 .fila small{color:var(--suave);font-weight:600}
 .fila input[type=number]{width:100%;min-height:42px;border-radius:10px;border:2px solid var(--linea);background:#fff;padding:0 10px;font-weight:700;text-align:right}
 .interruptor{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;cursor:pointer}
-.interruptor input{appearance:none;width:46px;height:28px;border-radius:14px;background:#D8C3B5;position:relative;transition:background .2s;flex:none;cursor:pointer}
+.interruptor input{appearance:none;width:46px;height:28px;border-radius:14px;background:#D9B4B9;position:relative;transition:background .2s;flex:none;cursor:pointer}
 .interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .interruptor input:checked{background:var(--verde)}
 .interruptor input:checked::after{transform:translateX(18px)}
@@ -94,7 +95,7 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 </head>
 <body>
 <header class="cab">
-  <img src="../web/marca/macadamia-logo-crema.svg" alt="Macadamia" width="74" height="56">
+  <img src="../web/marca/macadamia-horizontal-crema.svg" alt="Macadamia" width="131" height="44">
   <span><b>Pedidos para recoger</b><small>Macadamia &amp; Go, Carrer Santa Anna, 5</small></span>
   <div class="der"><a class="btn claro ver" href="../" style="display:inline-grid;place-items:center;text-decoration:none">Ver la web</a></div>
 </header>
@@ -129,7 +130,7 @@ const fechaCorta = k => { const [y, m, d] = k.split('-').map(Number); const f = 
 $$('.pest button').forEach(b => b.addEventListener('click', () => { $$('.pest button').forEach(x => x.setAttribute('aria-pressed', x === b)); ['pedidos', 'productos', 'ajustes'].forEach(p => $('#p-' + p).hidden = p !== b.dataset.p); }));
 
 /* pedidos */
-const ESTADOS = [['nuevo', 'Nuevos', '#C98A4B', 'Empezar'], ['preparando', 'Preparando', '#B9A23A', 'Está listo'], ['listo', 'Listos para recoger', '#6E8A34', 'Recogido'], ['recogido', 'Recogidos', '#B8A497', null]];
+const ESTADOS = [['nuevo', 'Nuevos', '#C98A4B', 'Empezar'], ['preparando', 'Preparando', '#B9A23A', 'Está listo'], ['listo', 'Listos para recoger', '#6E8A34', 'Recogido'], ['recogido', 'Recogidos', '#B9969B', null]];
 let diaFiltro = 'todos';
 /* lista para el obrador: cuántos de cada cosa hay que tener listos, sumando cajas y sueltos */
 const NOMBRE = Object.fromEntries(B.productos.map(p => [p.id, p.nombre]));
