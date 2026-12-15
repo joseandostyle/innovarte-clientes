@@ -659,7 +659,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
   <section class="llevar" id="llevar" aria-labelledby="t-llevar">
     <div class="env">
       <div class="cabeza">
-        <div><p class="ante"><svg width="30" height="14"><use href="#granos"/></svg>Macadamia &amp; Go</p><h2 id="t-llevar">Todo lo de la vitrina</h2></div>
+        <div><p class="ante"><svg width="30" height="14"><use href="#granos"/></svg>Todo lo de la vitrina</p><h2 id="t-llevar">Macadamia &amp; Go</h2></div>
         <button class="btn claro" type="button" id="ver-pedido-2">Ver mi pedido</button>
       </div>
       <div class="pestanas" id="pestanas" role="group" aria-label="Tipo de producto"></div>
@@ -891,7 +891,7 @@ function armamela() {
   const q = ($('#armamela-txt').value || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const res = $('#armamela-res');
   if (/sin (frutos secos|nueces|cacahuete)|alergi.*frutos/.test(q)) { res.textContent = 'Los croissants rellenos llevan frutos secos según la carta, y de las cookies no tenemos el dato: para alguien con alergia, mejor pregúntalo en la tienda (' + GO.telefono + ').'; return; }
-  if (/sin gluten|celiac/.test(q)) { res.innerHTML = 'Las de la caja llevan gluten. Sin gluten tenemos cookies y brownie: están en <a href="#llevar" style="color:#B9D08A">Todo lo de la vitrina</a>.'; return; }
+  if (/sin gluten|celiac/.test(q)) { res.innerHTML = 'Las de la caja llevan gluten. Sin gluten tenemos cookies y brownie: están en <a href="#llevar" style="color:#B9D08A">Macadamia &amp; Go</a>.'; return; }
   const num = +(q.match(/\b(\d+)\b/) || [])[1] || (/\bseis\b/.test(q) ? 6 : /\bcuatro\b/.test(q) ? 4 : 0);
   caja.tam = num > 4 ? 6 : 4; $$('.tamanos button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.tam === caja.tam));
   const claves = [['pistacho', ['croissant-pistacho', 'cookie-pistacho']], ['kinder', ['croissant-kinder', 'cookie-kinder']], ['blanco', ['croissant-choco-blanco']], ['oreo', ['cookies-and-cream']], ['chocolate', ['croissant-chocolate', 'cookie-tres-chocolates']], ['choco', ['croissant-chocolate', 'cookie-tres-chocolates']], ['cookie', ['cookie-tres-chocolates', 'cookie-kinder', 'cookie-pistacho', 'cookies-and-cream']], ['croissant', ['croissant-pistacho', 'croissant-kinder', 'croissant-chocolate', 'croissant-choco-blanco']], ['cruasan', ['croissant-pistacho', 'croissant-kinder', 'croissant-chocolate', 'croissant-choco-blanco']]];
