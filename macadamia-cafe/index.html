@@ -32,6 +32,7 @@
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"14:00"}]}
 ]}
 </script>
+<link rel="preload" as="image" href="web/marca/mascota-pegatina.svg" fetchpriority="high">
 <style>
 @font-face{font-family:'Bagel';src:url(web/letra/Bagel-Fat-One-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Quicksand';src:url(web/letra/Quicksand-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -537,6 +538,11 @@ h2{font-size:clamp(34px,5.4vw,62px)}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 </style>
+<script>
+/* sin parpadeo: si va a salir la galleta, la pantalla nace rosa (la misma comprobación que la entrada) */
+try { if (sessionStorage.getItem('maca-intro') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 5000); } } catch (e) {}
+</script>
+<style>html.intro{background:#FBEEF4}html.intro body{visibility:hidden}html.intro .entrada{visibility:visible}</style>
 </head>
 <body class="en-hero">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1085,7 +1091,7 @@ function pintarFicha(id) {
 /* ---------- entrada: el logo se muerde mientras carga (una vez por visita) ---------- */
 (function () {
   let visto = false; try { visto = sessionStorage.getItem('maca-intro') === '1'; } catch (e) {}
-  if (visto || reducido || location.hash) return;
+  if (visto || reducido || location.hash || !document.documentElement.classList.contains('intro')) { document.documentElement.classList.remove('intro'); return; }
   try { sessionStorage.setItem('maca-intro', '1'); } catch (e) {}
   const NS = 'http://www.w3.org/2000/svg';
   const el = document.createElement('div'); el.className = 'entrada'; el.setAttribute('aria-hidden', 'true');
@@ -1104,14 +1110,15 @@ function pintarFicha(id) {
     disco.style.transform = 'scale(.96) rotate(' + (i % 2 ? 3 : -3) + 'deg)'; setTimeout(() => disco.style.transform = '', 120);
     for (let k = 0; k < 6; k++) { const m = document.createElement('i'); m.className = 'miga'; el.append(m); const dR = disco.getBoundingClientRect(); const px = dR.left + dR.width / 2 + Math.cos(rad) * dR.width / 2, py = dR.top + dR.height / 2 + Math.sin(rad) * dR.height / 2; m.style.left = px + 'px'; m.style.top = py + 'px'; m.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(rad) * 60 + (Math.random() - .5) * 50}px,${Math.sin(rad) * 40 + 70 + Math.random() * 50}px) scale(.4)`, opacity: 0 }], { duration: 600 + Math.random() * 300, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' }); }
   }
-  const t0 = performance.now(), DUR = 1300;
+  let t0 = 0; const DUR = 1300;
   let terminado = false;
   function paso(t) {
-    const p = Math.min(1, (t - t0) / DUR);
+    const p = Math.max(0, Math.min(1, (t - t0) / DUR));
     bocados.forEach((b, i) => { if (p >= b[2] && !puestos.has(i)) { puestos.add(i); bocado(i); } });
     if (p < 1) requestAnimationFrame(paso); else setTimeout(irse, 180);
   }
   function irse() {
+    document.documentElement.classList.remove('intro');
     if (terminado) return; terminado = true;
     el.classList.add('fuera');
     const g = el.querySelector('#g-pantalla'), W = innerWidth, H = innerHeight, diag = Math.hypot(W, H);
@@ -1126,7 +1133,10 @@ function pintarFicha(id) {
     })(s0);
   }
   el.addEventListener('click', () => { if (!terminado) irse(); });
-  requestAnimationFrame(paso);
+  // la galleta sale cuando ya tiene su mascota (como mucho espera 2 s)
+  disco.style.opacity = '0'; let salio = false;
+  const sale = () => { if (salio || terminado) return; salio = true; disco.style.opacity = ''; t0 = performance.now(); requestAnimationFrame(paso); };
+  const im = new Image(); im.onload = im.onerror = sale; im.src = 'web/marca/mascota-pegatina.svg'; setTimeout(sale, 2000);
 })();
 
 /* ---------- el dulce vuela a su hueco ---------- */
