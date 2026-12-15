@@ -779,6 +779,15 @@ $('#modal-ok').onclick = cerrarModal;
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) cerrarModal(); else if (!$('#chat').hidden) cerrarChat(); } });
 
+/* Si en este aparato están activados los avisos del panel, salta la notificación de la petición. */
+async function avisarPanel(p) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted' || localStorage.getItem('candela-avisos') !== '1') return;
+    const base = new URL('panel/', location.href), reg = await navigator.serviceWorker.getRegistration(base.href);
+    if (reg) await reg.showNotification('Nueva petición de presupuesto', { body: [p.producto, p.poblacion, p.medidas].filter(Boolean).join(' · '), icon: new URL('iconos/icono-192.png', base).href, badge: new URL('iconos/insignia-96.png', base).href, lang: 'es', tag: 'candela-' + p.id });
+  } catch (e) { }
+}
+
 /* ---------- presupuesto (en la demostración se guarda en este navegador y lo ve el panel) ---------- */
 $('#form-presu').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, err = $('#presu-error');
@@ -791,6 +800,7 @@ $('#form-presu').addEventListener('submit', e => {
     try { localStorage.setItem('candela-presupuestos', JSON.stringify(l)); } catch (x) { l[0].foto = ''; try { localStorage.setItem('candela-presupuestos', JSON.stringify(l)); } catch (y) { } }
     $('#presu-zona').innerHTML = `<div class="hecho" tabindex="-1" id="hecho"><h3>Recibido, ${esc(f.nombre.value.trim().split(' ')[0])}</h3><p>Te llamamos al ${esc(f.telefono.value.trim())} para quedar y medir. Si es urgente, llama al ${esc(E.telefono)}.</p><p style="font-size:14px">Esto es una demostración: la petición se ha guardado en este navegador y aparece en el panel.</p></div>`;
     $('#hecho').focus();
+    avisarPanel(l[0]);
   };
   const ar = f.foto.files[0];
   if (ar && /^image\//.test(ar.type)) { const img = new Image(), r = new FileReader(); r.onload = () => { img.onload = () => { const cv = document.createElement('canvas'), k = Math.min(1, 640 / Math.max(img.width, img.height)); cv.width = img.width * k; cv.height = img.height * k; cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); guardar(cv.toDataURL('image/jpeg', .7)); }; img.src = r.result; }; r.readAsDataURL(ar); }

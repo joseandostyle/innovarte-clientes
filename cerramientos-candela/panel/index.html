@@ -6,6 +6,12 @@
 <title>Panel · Cerramientos Candela</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="../web/marca/candela-simbolo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Candela">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0A0A0A">
 <style>
 @font-face{font-family:"Red Hat Display";src:url(../web/letra/Red-Hat-Display.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Red Hat Text";src:url(../web/letra/Red-Hat-Text.woff2) format("woff2");font-weight:300 700;font-display:swap}
@@ -77,6 +83,13 @@ main h1{font-size:30px;font-weight:800}
 .cabeza h3{font-size:18px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--negro);color:#fff;padding:10px 16px;z-index:40;font-weight:600;font-size:15px}
 .toast[hidden]{display:none}
+.app-fila{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.app-fila img{width:56px;height:56px;border-radius:12px;display:block}
+.app-fila h2{font-size:19px}
+.app-fila p{margin:4px 0 0;color:var(--gris);font-size:15px}
+.app-pasos{margin:10px 0 0;padding-left:20px;font-size:15px}
+.app-pasos li{margin-top:4px}
+.app-ok{color:#2E7D4F!important;font-weight:700}
 :focus-visible{outline:2.5px solid var(--granate);outline-offset:2px}
 </style>
 </head>
@@ -121,10 +134,62 @@ const EJEMPLOS = [
   { nombre: 'Ejemplo: Antonio G.', telefono: '600 000 003', producto: 'Ventanas de aluminio y PVC', poblacion: 'Crevillente', medidas: '', mensaje: 'Cambiar 6 ventanas del piso.', estado: 'enviado' }
 ];
 
+/* ---------- app y avisos ----------
+   En la demostración el aviso salta en el mismo aparato en el que se prueba la web. En la web de verdad lo manda el
+   servidor a todos los móviles del equipo, aunque la app esté cerrada. */
+const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const esApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let instalar = null, swListo = null;
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  swListo = navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).catch(() => null);
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'presupuestos') { actual = 'presupuestos'; filtro = 'todas'; pintar(); scrollTo(0, 0); } });
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; repintarApp(); });
+addEventListener('appinstalled', () => { instalar = null; avisar('Ya tienes el panel como app'); repintarApp(); });
+const repintarApp = () => { if (actual === 'app' || actual === 'presupuestos') { const c = $('#caja-app'); if (c) c.innerHTML = cajaApp(); } };
+const leerAvisos = () => { try { return localStorage.getItem('candela-avisos') === '1'; } catch (e) { return false; } };
+const avisosPuestos = () => 'Notification' in window && Notification.permission === 'granted' && leerAvisos();
+function cajaApp() {
+  const app = esApp(), hay = 'Notification' in window && !!swListo;
+  const paso1 = app ? '<p class="app-ok">Ya lo estás usando como app.</p>'
+    : instalar ? '<p>Se queda en la pantalla de inicio con vuestro icono, como cualquier otra app.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="instalar">Instalar la app</button></div>'
+    : esIphone ? '<ol class="app-pasos"><li>Abre esta página en Safari.</li><li>Toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.</li><li>Ábrela desde el icono de Candela.</li></ol>'
+    : '<ol class="app-pasos"><li>Abre esta página en Chrome.</li><li>En el menú <b>⋮</b>, toca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
+  const paso2 = !hay ? (esIphone && !app ? '<p>En el iPhone se activan desde la app: primero añádela a la pantalla de inicio y ábrela desde su icono.</p>' : '<p>Este navegador no admite avisos. Prueba con Chrome.</p>')
+    : Notification.permission === 'denied' ? '<p>Los avisos están bloqueados. Permítelos en los ajustes del móvil o del navegador y vuelve aquí.</p>'
+    : avisosPuestos() ? '<p class="app-ok">Activados en este aparato.</p><div class="fila-acc"><button class="btn" type="button" data-app="probar">Probar un aviso</button><button class="btn" type="button" data-app="quitar">Desactivar</button></div>'
+    : '<p>El móvil os avisa cuando alguien pide presupuesto. Cada persona decide si los quiere en el suyo.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="activar">Activar los avisos</button></div>';
+  return `<div class="app-fila"><img src="iconos/icono-192.png" alt=""><div><h2>El panel, como app en el móvil</h2>${paso1}</div></div>
+    <div style="border-top:1px solid var(--raya);margin:16px 0"></div><div class="app-fila"><span></span><div><h2>Avisos en el móvil</h2>${paso2}</div></div>`;
+}
+async function avisoMovil(titulo, cuerpo, tag) {
+  const reg = await swListo; if (!reg) throw new Error('sin service worker');
+  return reg.showNotification(titulo, { body: cuerpo, icon: new URL('iconos/icono-192.png', location.href).href, badge: new URL('iconos/insignia-96.png', location.href).href, lang: 'es', tag });
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-app]'); if (!b) return;
+  const q = b.dataset.app;
+  try {
+    if (q === 'instalar' && instalar) { const i = instalar; instalar = null; i.prompt(); await i.userChoice; }
+    if (q === 'activar') {
+      const permiso = await Notification.requestPermission();
+      if (permiso === 'granted') { localStorage.setItem('candela-avisos', '1'); await avisoMovil('Avisos activados', 'Así os llegará cada petición de presupuesto.', 'candela-activados'); }
+      else avisar('Sin tu permiso no se pueden activar');
+    }
+    if (q === 'quitar') { localStorage.removeItem('candela-avisos'); avisar('Avisos desactivados aquí'); }
+    if (q === 'probar') {
+      const p = Object.assign({ id: Date.now(), fecha: new Date().toISOString(), foto: '', origen: 'ejemplo' }, EJEMPLOS[Math.floor(Math.random() * EJEMPLOS.length)], { estado: 'nueva' });
+      guardarP([p, ...leerP()]); pintar();
+      await avisoMovil('Nueva petición de presupuesto', [p.producto, p.poblacion, p.medidas].filter(Boolean).join(' · '), 'candela-' + p.id);
+    }
+  } catch (x) { avisar('No se ha podido. Recarga la página y prueba otra vez.'); }
+  repintarApp();
+});
+
 /* ---------- pestañas ---------- */
 const PEST = [
   ['presupuestos', 'Presupuestos'], ['portada', 'Portada'], ['productos', 'Productos'], ['obras', 'Obras'], ['pasos', 'Cómo trabajamos'],
-  ['opiniones', 'Opiniones'], ['empresa', 'Exposición y contacto'], ['confianza', 'Datos destacados'], ['aviso', 'Aviso de arriba']
+  ['opiniones', 'Opiniones'], ['empresa', 'Exposición y contacto'], ['confianza', 'Datos destacados'], ['aviso', 'Aviso de arriba'], ['app', 'App y avisos']
 ];
 let actual = (location.hash.slice(1) && PEST.some(p => p[0] === location.hash.slice(1))) ? location.hash.slice(1) : 'presupuestos';
 function pintarPestanas() {
@@ -166,6 +231,7 @@ function pintar() {
     const vis = filtro === 'todas' ? l : l.filter(p => p.estado === filtro);
     z.innerHTML = `<h1>Peticiones de presupuesto</h1><p class="ayuda">Lo que piden desde la web. Cambia el estado según avanza: así nadie se queda sin respuesta.</p>
       <div class="resumen"><button type="button" data-f="todas" aria-pressed="${filtro === 'todas'}"><b>${l.length}</b><span>Todas</span></button>${ESTADOS.map(([id, n]) => `<button type="button" data-f="${id}" aria-pressed="${filtro === id}"><b>${cuenta(id)}</b><span>${n}</span></button>`).join('')}</div>
+      ${esApp() && avisosPuestos() ? '' : `<div class="tarjeta" id="caja-app">${cajaApp()}</div>`}
       ${vis.length ? vis.map(p => {
         const d = new Date(p.fecha), dias = Math.floor((Date.now() - d) / 864e5);
         return `<article class="tarjeta peticion" data-id="${p.id}"><div><h3>${esc(p.nombre)}<span class="estado e-${esc(p.estado)}">${esc((ESTADOS.find(x => x[0] === p.estado) || ['', p.estado])[1])}</span></h3>
@@ -175,7 +241,7 @@ function pintar() {
           <div>${p.foto ? `<img src="${p.foto}" alt="Foto que mandó">` : ''}<label class="campo">Estado<select data-estado="${p.id}">${ESTADOS.map(([id, n]) => `<option value="${id}" ${p.estado === id ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
           <div class="fila-acc"><a class="btn peq" href="tel:${esc(p.telefono.replace(/\s/g, ''))}">Llamar</a><a class="btn peq" href="https://wa.me/34${esc(p.telefono.replace(/\D/g, '').slice(-9))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn peq" type="button" data-borrar="${p.id}">Borrar</button></div></div></article>`;
       }).join('') : `<div class="vacio">${l.length ? 'No hay peticiones en este estado.' : 'Aún no ha llegado ninguna petición. Las que se envíen desde la web aparecerán aquí.'}<div class="fila-acc" style="justify-content:center">${l.length ? '' : '<button class="btn" type="button" id="ejemplos">Cargar tres de ejemplo</button>'}</div></div>`}
-      <p class="aviso-demo">Demostración: las peticiones se guardan en este navegador. En la web de verdad llegan a una base de datos y os avisa por correo o WhatsApp cada vez que entra una.</p>`;
+      <p class="aviso-demo">Demostración: las peticiones se guardan en este navegador. En la web de verdad entran de todos los clientes, se guardan en vuestra base de datos y os llega un aviso al móvil aunque la app esté cerrada.</p>`;
     $$('.resumen button', z).forEach(b => b.onclick = () => { filtro = b.dataset.f; pintar(); });
     const ej = $('#ejemplos'); if (ej) ej.onclick = () => { const ahora = Date.now(); guardarP(EJEMPLOS.map((p, i) => Object.assign({ id: ahora - i, fecha: new Date(ahora - i * 864e5 * 1.5).toISOString(), foto: '', origen: 'ejemplo' }, p))); pintar(); };
     $$('[data-estado]', z).forEach(s => s.onchange = () => { const l2 = leerP(), p = l2.find(x => x.id == s.dataset.estado); p.estado = s.value; guardarP(l2); pintar(); avisar('Estado cambiado'); });
@@ -228,12 +294,18 @@ function pintar() {
       `<div class="fila-acc"><button class="btn" type="button" data-acc="anadir" data-r="confianza" data-nuevo='${esc(JSON.stringify({ cifra: '', texto: '' }))}'>Añadir dato</button></div>`;
     return;
   }
+  if (actual === 'app') {
+    z.innerHTML = `<h1>App y avisos</h1><p class="ayuda">Lleva el panel en el móvil y entérate en el momento de cada petición.</p><div class="tarjeta" id="caja-app">${cajaApp()}</div>
+      <p class="aviso-demo">Para probarlo: activa los avisos, abre la web de ejemplo en este mismo aparato y pide un presupuesto. En la web de verdad el aviso llega a todos los móviles del equipo que lo tengan activado, venga de donde venga la petición.</p>`;
+    return;
+  }
   if (actual === 'aviso') {
     z.innerHTML = `<h1>Aviso de arriba</h1><p class="ayuda">Una franja granate encima de la web para avisar de algo: vacaciones, una feria, una promoción.</p>
       <div class="tarjeta"><label class="campo" style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-r="aviso.activo" ${D.aviso.activo ? 'checked' : ''} style="width:22px;min-height:22px;height:22px;accent-color:#851E31">Mostrar el aviso</label>${campo('Texto', 'aviso.texto')}${campo('Al pulsarlo lleva a (por ejemplo #presupuesto)', 'aviso.enlace')}</div>`;
   }
 }
 pintar(); sucio();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && actual === 'presupuestos' && !document.activeElement.matches('textarea')) pintar(); });
 addEventListener('storage', e => { if (e.key === 'candela-presupuestos' && actual === 'presupuestos') pintar(); });
 </script>
 </body>
