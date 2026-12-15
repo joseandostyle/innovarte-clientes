@@ -128,8 +128,19 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .vitrina .cabeza h2{max-width:13ch}
 .vitrina .cabeza p{max-width:34ch;font-weight:600}
 .escena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:440px}
-.arco{display:block;border-radius:999px 999px 26px 26px;overflow:hidden;background:rgba(255,255,255,.35);aspect-ratio:4/5;width:min(100%,420px);margin-inline:auto;box-shadow:0 30px 50px -30px rgba(92,14,24,.45)}
-.arco img{width:100%;height:100%;object-fit:cover}
+/* el escaparate: marco vino, glaseado que gotea por dentro, cristal y repisa con la macadamia asomada */
+.ventana{--m:14px;position:relative;width:min(100% - 56px,430px);margin:8px auto 0;padding-bottom:50px}
+.arco{display:block;position:relative;border-radius:999px 999px 0 0;overflow:hidden;background:var(--cacao);padding:var(--m) var(--m) 0;aspect-ratio:4/5;box-shadow:0 0 0 5px var(--papel),0 0 0 8px var(--cacao)}
+.arco>img:first-child{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0;background:#EBCFC4}
+.arco .goteo{position:absolute;left:calc(var(--m) - 1.5px);top:calc(var(--m) - 1.5px);max-width:none;width:calc(100% - 2*var(--m) + 3px);height:auto;transform-origin:50% 0;filter:drop-shadow(0 5px 4px rgba(60,8,14,.28));pointer-events:none}
+.arco .cristal{position:absolute;inset:var(--m) var(--m) 0;border-radius:999px 999px 0 0;overflow:hidden;pointer-events:none;background:linear-gradient(118deg,transparent 12%,rgba(255,255,255,.2) 12.2% 21%,transparent 21.2% 24%,rgba(255,255,255,.13) 24.2% 27%,transparent 27.2%);box-shadow:inset 0 0 34px rgba(60,8,14,.3)}
+.arco .cristal::after{content:"";position:absolute;top:-20%;bottom:-20%;width:24%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg)}
+.entra~.cristal::after{animation:brillo .9s .15s ease-out both}
+.repisa{position:absolute;left:-26px;right:-26px;bottom:0;height:50px;border-radius:9px 9px 14px 14px;background:linear-gradient(#94202E,var(--cacao) 16%,var(--cacao) 72%,var(--hondo) 73%);box-shadow:0 20px 26px -14px rgba(92,14,24,.6);display:grid;place-items:center;padding-bottom:10px;pointer-events:none}
+.repisa img{height:25px;width:auto}
+.asoma{position:absolute;right:-30px;bottom:43px;width:27%;max-width:118px;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(60,8,14,.3))}
+.salta .asoma{animation:saluda .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes saluda{from{transform:translateY(16px) rotate(9deg) scale(.86)}}
 .escena .foto{position:relative}
 .escena .foto img.entra{animation:sube .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(26px) scale(.98)}}
@@ -144,7 +155,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .sabores{display:flex;gap:10px;overflow-x:auto;padding:30px 2px 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
 .sabores::-webkit-scrollbar{display:none}
 .sabor{flex:none;scroll-snap-align:start;width:96px;border:2px solid transparent;background:rgba(255,255,255,.45);border-radius:16px;padding:8px 6px 9px;display:grid;justify-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1.2;text-align:center;position:relative;overflow:hidden}
-.sabor img{width:62px;height:62px;object-fit:cover;border-radius:12px}
+.sabor img{width:66px;height:66px;object-fit:cover;object-position:50% 62%;border-radius:12px}
 .sabor[aria-pressed="true"]{border-color:currentColor;background:rgba(255,255,255,.7)}
 .sabor .barra{position:absolute;left:0;bottom:0;height:3px;width:0;background:currentColor}
 .sabor[aria-pressed="true"] .barra{animation:llena var(--dur,5s) linear forwards}
@@ -156,7 +167,8 @@ h2{font-size:clamp(34px,5.4vw,62px)}
   .vitrina .cabeza{display:block}
   .vitrina .cabeza p{margin-top:10px}
   .escena{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0}
-  .arco{width:min(74vw,330px)}
+  .ventana{--m:11px;width:min(76vw,350px);padding-bottom:44px}
+  .repisa{left:-20px;right:-20px;height:44px}.repisa img{height:22px}.asoma{right:-24px;bottom:37px}
   .escena .texto{text-align:left}
 }
 
@@ -171,16 +183,19 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .tamanos{display:flex;gap:8px;margin-bottom:16px}
 .tamanos button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #7B434A;background:transparent;color:var(--papel);font-weight:700}
 .tamanos button[aria-pressed="true"]{background:var(--papel);color:var(--cacao);border-color:var(--papel)}
-.bandeja{position:relative;background:#EAB4BB;border-radius:20px;padding:16px;box-shadow:inset 0 -6px 0 #D18993,0 30px 50px -24px rgba(0,0,0,.6)}
-.huecos{display:grid;grid-template-columns:repeat(var(--col,4),minmax(0,1fr));gap:10px;background:#F5D0D5;border-radius:14px;padding:12px;box-shadow:inset 0 3px 8px rgba(128,22,34,.18)}
-.hueco{aspect-ratio:1;border-radius:50%;border:2px dashed #CB858F;display:grid;place-items:center;color:#B46E78;font-weight:700;font-size:15px;position:relative}
-.hueco.lleno{border:0;background:radial-gradient(circle,#FDEEF0 55%,#F9DEE2)}
+/* la caja del branding: kraft, borde vino y el glaseado goteando por el frente */
+.bandeja{--f:92px;position:relative;background:#C79E73;border-radius:16px;padding:14px 14px 0;box-shadow:inset 0 0 0 5px var(--cacao),0 30px 50px -24px rgba(0,0,0,.7)}
+.frente{position:relative;height:var(--f);margin:14px -14px 0;border-radius:0 0 16px 16px;overflow:hidden;background:url(web/marca/goteo.svg) 0 -1px/auto 60px repeat-x,linear-gradient(#CBA379,#BC9267);display:grid;place-items:end center;padding-bottom:11px}
+.frente img{height:29px;width:auto}
+.huecos{display:grid;grid-template-columns:repeat(var(--col,4),minmax(0,1fr));gap:10px;background:#E2C7A0 url(web/marca/papel-mascota.webp) 50% 50%/150px;border-radius:9px;padding:12px;box-shadow:inset 0 4px 10px rgba(70,35,10,.35)}
+.hueco{aspect-ratio:1;border-radius:50%;border:2px dashed #8A5A2C;background:#E9D3B2;display:grid;place-items:center;color:#6B3F17;font-weight:700;font-size:15px;position:relative}
+.hueco.lleno{border:0;background:radial-gradient(circle,#FFF7EC 55%,#F3E0C6);box-shadow:0 2px 5px rgba(70,35,10,.25)}
 .hueco img{position:absolute;inset:4%;width:92%;height:92%;object-fit:cover;border-radius:50%;box-shadow:0 6px 10px -4px rgba(92,14,24,.45)}
 .hueco img.recorte{inset:-3%;width:106%;height:106%;max-width:none;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 4px rgba(92,14,24,.32))}
 .hueco img.cae{animation:enlacaja .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes enlacaja{from{transform:translateY(-60px) scale(.8);opacity:0}}
 /* caja llena: tapa de ventana transparente (se ve lo elegido) y una pegatina que la sella */
-.tapa{position:absolute;inset:7px;border-radius:15px;pointer-events:none;border:3px solid rgba(255,247,250,.95);opacity:0;transform:translateY(-14px);transition:opacity .3s ease-out,transform .4s cubic-bezier(.2,.9,.3,1);overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 32%)}
+.tapa{position:absolute;inset:7px 7px calc(var(--f) + 7px);border-radius:15px;pointer-events:none;border:3px solid rgba(255,247,250,.95);opacity:0;transform:translateY(-14px);transition:opacity .3s ease-out,transform .4s cubic-bezier(.2,.9,.3,1);overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 32%)}
 .tapa::after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg)}
 .bandeja.cerrada .tapa{opacity:1;transform:none}
 .bandeja.cerrada .tapa::after{animation:brillo .9s .35s ease-out both}
@@ -233,6 +248,9 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 
 /* cuándo */
 .cuando{background:var(--papel);padding:90px 0}
+main .cuando{position:relative;padding-top:178px}
+.cuando::before{content:"";position:absolute;left:0;right:0;top:-1px;height:112px;background:url(web/marca/goteo-hondo.svg) 50% 0/auto 112px repeat-x;pointer-events:none}
+@media (max-width:899px){main .cuando{padding-top:134px}.escena .btn{padding:0 15px}.escena .fila{gap:11px}.cuando::before{height:78px;background-size:auto 78px}}
 .cuando-rejilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:28px}
 .calendario{background:var(--rosa);border-radius:var(--r);padding:20px}
 .calendario .mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -266,7 +284,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tarjeta{background:var(--papel);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative}
 .tarjeta .ft{aspect-ratio:1;background:#F0D5D9}
-.tarjeta .ft img{width:100%;height:100%;object-fit:cover}
+.tarjeta .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 72%}
 .tarjeta .cuerpo{padding:12px 14px 14px;display:grid;gap:4px;flex:1}
 .tarjeta b{font-size:16px;line-height:1.25}
 .tarjeta .pie-t{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
@@ -449,7 +467,7 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .ficha .btn.claro{background:transparent;color:var(--tinta)}
 .mas-ideas{margin-top:60px}
 .mas-ideas h2{font-size:34px;margin-bottom:16px}
-@media (max-width:899px){.ficha-rejilla{grid-template-columns:minmax(0,1fr);gap:20px}.ficha .arco{width:min(70vw,320px)}}
+@media (max-width:899px){.ficha-rejilla{grid-template-columns:minmax(0,1fr);gap:20px}}
 
 /* pedido (cajón) */
 .velo{position:fixed;inset:0;background:rgba(92,14,24,.45);z-index:60;opacity:0;transition:opacity .25s}
@@ -680,6 +698,7 @@ try { if (sessionStorage.getItem('maca-intro') !== '1' && !matchMedia('(prefers-
           <div class="bandeja" id="bandeja">
             <div class="huecos" id="huecos"></div>
             <span class="tapa" aria-hidden="true"></span><img class="pegatina" src="web/marca/macadamia-sello-vino.svg" alt="" width="58" height="58">
+            <div class="frente" aria-hidden="true"><img src="web/marca/palabra-vino.svg" alt=""></div>
           </div>
           <div class="contador"><b id="cuenta">0 / 4</b><span>dulces</span><span class="precio" style="margin-left:auto" id="precio-caja">0,00 €</span></div>
           <div class="progreso"><i id="progreso"></i></div>
@@ -871,14 +890,17 @@ let tt; function avisar(t) { const e = $('#toast'); e.textContent = t; e.classLi
 /* ---------- vitrina ---------- */
 const VIT = D.productos.filter(p => p.caja && p.foto && disponible(p));
 let iv = 0, vitTimer = null, vitQuieta = false;
+const fotoP = p => 'web/' + p.foto.replace('v2/', 'v2/p/');   // la misma foto, en pequeño
+// el escaparate con su marco: lo usan la vitrina y la ficha de cada producto
+const ventana = (dentro, etiq = 'div', attr = '') => `<div class="ventana"><${etiq} class="arco" ${attr}>${dentro}<span class="cristal"></span><img class="goteo" src="web/marca/goteo-arco.svg" alt="" width="400" height="260"></${etiq}><span class="repisa" aria-hidden="true"><img src="web/marca/palabra-crema.svg" alt=""></span><img class="asoma" src="web/marca/mascota-pegatina.svg" alt="" width="118" height="118"></div>`;
 function pintarSabores() {
-  $('#sabores').innerHTML = VIT.map((p, i) => `<button type="button" class="sabor" data-i="${i}" aria-pressed="${i === iv}"><img src="web/${p.foto}" alt="" width="62" height="62" loading="lazy">${esc(p.nombre.replace(/^(Croissant|Cookie) (de )?/, '$1 '))}<i class="barra"></i></button>`).join('');
+  $('#sabores').innerHTML = VIT.map((p, i) => `<button type="button" class="sabor" data-i="${i}" aria-pressed="${i === iv}"><img src="${fotoP(p)}" alt="" width="66" height="66" loading="lazy">${esc(p.nombre.replace(/^(Croissant|Cookie) (de )?/, '$1 '))}<i class="barra"></i></button>`).join('');
 }
 function pintarEscena(entra) {
   const p = VIT[iv], v = $('#vitrina');
   v.style.setProperty('--sabor', p.color); v.style.setProperty('--tinta', p.tinta);
   $('#escena').innerHTML = `
-    <div class="foto"><a class="arco" href="#producto/${p.id}" aria-label="Ver ${esc(p.nombre)}"><img ${entra ? 'class="entra"' : ''} src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="900" height="900" data-vt="producto:${p.id}"></a></div>
+    <div class="foto${entra ? ' salta' : ''}">${ventana(`<img ${entra ? 'class="entra"' : ''} src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="1080" height="1341" data-vt="producto:${p.id}">`, 'a', `href="#producto/${p.id}" aria-label="Ver ${esc(p.nombre)}"`)}</div>
     <div class="texto">
       <h3>${esc(p.nombre)}</h3>
       <p class="desc">${esc(p.desc)}</p>
@@ -902,7 +924,7 @@ $('#sabores').addEventListener('click', e => { const b = e.target.closest('.sabo
 /* ---------- caja ---------- */
 const CAJA = D.productos.filter(p => p.caja && disponible(p));
 let caja = { tam: 4, items: [] };
-const chica = p => 'web/' + (p.recorte ? p.recorte.replace('recortes/', 'recortes/mini/') : p.foto);   // el dulce sin fondo, en pequeño
+const chica = p => 'web/' + (p.recorte ? p.recorte.replace('recortes/', 'recortes/mini/') : p.foto.replace('v2/', 'v2/p/'));   // el dulce sin fondo, en pequeño
 function pintarGustos() {
   $('#gustos').innerHTML = CAJA.map(p => { const n = caja.items.filter(x => x === p.id).length; return `
     <div class="gusto" style="--c1:${p.color};--c2:${p.tinta}">
@@ -1027,7 +1049,7 @@ function pintarLlevar() {
   const ps = D.productos.filter(p => p.grupo === grupo && disponible(p));
   $('#tarjetas').innerHTML = ps.filter(p => p.foto).map(p => `
     <article class="tarjeta"><a class="cubre" href="#producto/${p.id}" aria-label="Ver ${esc(p.nombre)}"></a>
-      <div class="ft"><img src="web/${p.foto}" alt="${esc(p.nombre)}" width="900" height="900" loading="lazy" data-vt="producto:${p.id}"></div>
+      <div class="ft"><img src="${fotoP(p)}" alt="${esc(p.nombre)}" width="560" height="695" loading="lazy" data-vt="producto:${p.id}"></div>
       <div class="cuerpo"><b>${esc(p.nombre)}</b><div class="pie-t"><span class="precio">${eur(p.precio)}</span><button class="anadir" type="button" data-anadir="${p.id}" aria-label="Añadir ${esc(p.nombre)} al pedido">${MAS}</button></div></div>
     </article>`).join('');
   $('#filas-sin-foto').innerHTML = ps.filter(p => !p.foto).map(p => `<div class="fila-p"><span class="nom">${esc(p.nombre)}${p.desc ? `<small>${esc(p.desc)}</small>` : ''}</span><span class="precio">${eur(p.precio)}</span><button class="anadir" type="button" data-anadir="${p.id}" aria-label="Añadir ${esc(p.nombre)} al pedido">${MAS}</button></div>`).join('');
@@ -1076,7 +1098,7 @@ const montSel = {};
 function filaPlato(it) {
   const [nom, precio, al = '', d = '', idProd] = it, p = idProd && P[idProd];
   return `<div class="plato${p && p.foto ? '' : ' sin-foto'}" data-texto="${esc((nom + ' ' + d).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''))}" data-al="${al}">
-    ${p && p.foto ? `<a href="#producto/${p.id}" tabindex="-1" aria-hidden="true"><img class="mini" src="web/${p.foto}" alt="" width="58" height="58" loading="lazy" data-vt="producto:${p.id}"></a>` : ''}
+    ${p && p.foto ? `<a href="#producto/${p.id}" tabindex="-1" aria-hidden="true"><img class="mini" src="${fotoP(p)}" alt="" width="58" height="58" loading="lazy" data-vt="producto:${p.id}"></a>` : ''}
     <div><div class="nom">${p ? `<a href="#producto/${p.id}">${esc(nom)}</a>` : esc(nom)}</div>${d ? `<div class="d">${esc(d)}</div>` : ''}</div>
     <div class="der"><span class="precio">${eur(precio)}</span><span class="al">${iconosAl(al)}</span></div></div>`;
 }
@@ -1152,7 +1174,7 @@ function pintarFicha(id) {
   v.innerHTML = `<div class="env">
     <a class="volver" href="#" id="ficha-volver"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>Volver</a>
     <div class="ficha-rejilla">
-      <div class="arco">${p.foto ? `<img src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="900" height="900" data-vt="producto:${p.id}">` : ''}</div>
+      <div class="foto salta">${ventana(p.foto ? `<img src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="1080" height="1341" data-vt="producto:${p.id}">` : '')}</div>
       <div>
         <p class="ante" style="color:inherit;opacity:.75">${esc(p.grupo)}</p>
         <h1>${esc(p.nombre)}</h1>
@@ -1165,7 +1187,7 @@ function pintarFicha(id) {
           <p style="margin-top:14px;font-weight:600;font-size:15px;opacity:.85">Lo recoges en ${esc(GO.nombre)}, ${esc(GO.direccion)}. ${esc(D.pedidos.pago)}</p>` : '<p style="font-weight:700">Hoy no queda. Pregunta en la tienda.</p>'}
       </div>
     </div>
-    ${otros.length ? `<div class="mas-ideas"><h2>También sale del obrador</h2><div class="tarjetas">${otros.map(x => `<article class="tarjeta"><a class="cubre" href="#producto/${x.id}" aria-label="Ver ${esc(x.nombre)}"></a><div class="ft"><img src="web/${x.foto}" alt="${esc(x.nombre)}" width="900" height="900" loading="lazy" data-vt="producto:${x.id}"></div><div class="cuerpo"><b style="color:var(--cacao)">${esc(x.nombre)}</b><div class="pie-t"><span class="precio" style="color:var(--cacao)">${eur(x.precio)}</span><button class="anadir" type="button" data-anadir="${x.id}" aria-label="Añadir ${esc(x.nombre)} al pedido">${MAS}</button></div></div></article>`).join('')}</div></div>` : ''}
+    ${otros.length ? `<div class="mas-ideas"><h2>También sale del obrador</h2><div class="tarjetas">${otros.map(x => `<article class="tarjeta"><a class="cubre" href="#producto/${x.id}" aria-label="Ver ${esc(x.nombre)}"></a><div class="ft"><img src="${fotoP(x)}" alt="${esc(x.nombre)}" width="560" height="695" loading="lazy" data-vt="producto:${x.id}"></div><div class="cuerpo"><b style="color:var(--cacao)">${esc(x.nombre)}</b><div class="pie-t"><span class="precio" style="color:var(--cacao)">${eur(x.precio)}</span><button class="anadir" type="button" data-anadir="${x.id}" aria-label="Añadir ${esc(x.nombre)} al pedido">${MAS}</button></div></div></article>`).join('')}</div></div>` : ''}
   </div>`;
   let n = 1; const pn = () => $('#f-n').textContent = n;
   if ($('#f-mas')) { $('#f-mas').onclick = () => { n++; pn(); }; $('#f-menos').onclick = () => { n = Math.max(1, n - 1); pn(); }; $('#f-anadir').onclick = () => anadir(p.id, n); }
@@ -1335,10 +1357,10 @@ function pintarPedido() {
   if (!piezas()) { dentro.innerHTML = `<div class="vacio">${dibujo('macadamia', 526, 468)}<p>Todavía no hay nada.</p><a class="btn" href="#caja" data-sec id="vacio-caja">Crea tu caja</a></div>`; pie.innerHTML = ''; $('#vacio-caja').addEventListener('click', cerrarPedido); return; }
   const total = `<div class="tot"><span>Total</span><span class="precio">${eur(totalPedido())}</span></div>`;
   if (pasoPedido === 'lista') {
-    const lineas = pedido.lineas.map((l, i) => { const p = P[l.id]; return `<div class="linea">${p.foto ? `<img src="web/${p.foto}" alt="" width="56" height="56">` : '<span class="sin"><svg width="30" height="14"><use href="#granos"/></svg></span>'}<div><b>${esc(p.nombre)}</b><small>${eur(p.precio)} la unidad</small></div><div class="der"><span class="precio">${eur(p.precio * l.n)}</span><div class="stepper"><button type="button" data-l-menos="${i}" aria-label="Uno menos">−</button><span>${l.n}</span><button type="button" data-l-mas="${i}" aria-label="Uno más">+</button></div></div></div>`; }).join('');
+    const lineas = pedido.lineas.map((l, i) => { const p = P[l.id]; return `<div class="linea">${p.foto ? `<img src="${fotoP(p)}" alt="" width="56" height="56">` : '<span class="sin"><svg width="30" height="14"><use href="#granos"/></svg></span>'}<div><b>${esc(p.nombre)}</b><small>${eur(p.precio)} la unidad</small></div><div class="der"><span class="precio">${eur(p.precio * l.n)}</span><div class="stepper"><button type="button" data-l-menos="${i}" aria-label="Uno menos">−</button><span>${l.n}</span><button type="button" data-l-mas="${i}" aria-label="Uno más">+</button></div></div></div>`; }).join('');
     const cajas = pedido.cajas.map((c, i) => `<div class="linea"><span class="mini-caja" aria-hidden="true">${c.items.slice(0, 4).map(id => `<img src="${chica(P[id])}" alt="">`).join('')}</span><div><b>Caja de ${c.tam}</b><small>${esc(resumenCaja(c))}</small></div><div class="der"><span class="precio">${eur(precioCaja(c))}</span><button type="button" class="quitar" data-c-quitar="${i}">Quitar</button></div></div>`).join('');
     const hayCafe = pedido.lineas.some(l => P[l.id].grupo === 'Café para llevar'), cafe = P['cafe-con-leche'];
-    dentro.innerHTML = lineas + cajas + (!hayCafe && cafe && disponible(cafe) ? `<div class="extra"><img src="web/${cafe.foto}" alt="" width="56" height="56"><div><b>¿Le pones un café con leche?</b><small>${eur(cafe.precio)}, para llevar</small></div><button class="anadir" type="button" data-anadir="cafe-con-leche" aria-label="Añadir un café con leche">${MAS}</button></div>` : '') +
+    dentro.innerHTML = lineas + cajas + (!hayCafe && cafe && disponible(cafe) ? `<div class="extra"><img src="${fotoP(cafe)}" alt="" width="56" height="56"><div><b>¿Le pones un café con leche?</b><small>${eur(cafe.precio)}, para llevar</small></div><button class="anadir" type="button" data-anadir="cafe-con-leche" aria-label="Añadir un café con leche">${MAS}</button></div>` : '') +
       `<p class="nota-recoge">Lo recoges en ${esc(GO.nombre)}, ${esc(GO.direccion)}. Sin cuentas ni contraseñas: en tres pasos está.</p>`;
     pie.innerHTML = total + `<button class="btn" type="button" data-ir="cuando">Elegir cuándo lo recojo</button>`;
   }
