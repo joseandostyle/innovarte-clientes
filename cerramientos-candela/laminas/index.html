@@ -494,7 +494,7 @@ a.etiqueta:hover{border-color:var(--granate)}
 <div id="inicio" class="vista">
   <div class="neblina" aria-hidden="true"><i></i></div>
   <section class="pista" id="portada" aria-labelledby="h1"><div class="hero escena" id="escena">
-    <picture class="obra"><source media="(min-width:900px)" srcset="web/fotos/portada-obra.webp" width="1920" height="1434"><img src="web/fotos/vis-terraza-antracita.webp" alt="Terraza con una pérgola bioclimática de color antracita" width="1200" height="896" ></picture>
+    <picture class="obra"><source media="(min-width:900px)" srcset="web/fotos/portada-obra.webp" width="1920" height="1434"><img src="web/fotos/vis-terraza-blanco.webp" alt="Terraza con una pérgola bioclimática blanca" width="1200" height="896" ></picture>
     <picture class="antes"><source media="(min-width:900px)" srcset="web/fotos/portada-antes.webp" width="1920" height="1434"><img src="web/fotos/vis-terraza-antes.webp" alt="" width="1200" height="896" fetchpriority="high"></picture>
     <div id="laminas" aria-hidden="true"></div>
     <div class="velo"></div>
@@ -685,7 +685,7 @@ addEventListener('DOMContentLoaded', () => {
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const FOTO = id => 'web/fotos/' + id + '.webp';
-const TAM = { 'obra-bioclimatica': [1500, 1125], 'obra-barandilla-piscina': [1600, 1200], 'obra-barandilla-fachada': [1600, 1066], 'obra-contraventanas': [630, 420], 'p-pergocan': [600, 391], 'p-toldos': [1599, 1200], 'p-toldo-vela': [1600, 1200], 'p-toldo-vertical': [1600, 1200], 'p-estores': [600, 400], 'p-mamparas': [1000, 566] };
+const TAM = { 'p-bioclimatica': [1600, 1280], 'obra-bioclimatica': [1500, 1125], 'obra-barandilla-piscina': [1600, 1200], 'obra-barandilla-fachada': [1600, 1066], 'obra-contraventanas': [630, 420], 'p-pergocan': [600, 391], 'p-toldos': [1599, 1200], 'p-toldo-vela': [1600, 1200], 'p-toldo-vertical': [1600, 1200], 'p-estores': [600, 400], 'p-mamparas': [1000, 566] };
 const tam = id => TAM[id] || (id.startsWith('obra-') ? [1200, 630] : id.startsWith('vis-') ? [1200, 896] : [500, 400]);
 const img = (id, alt, extra = '') => { const [w, h] = tam(id); return `<img src="${FOTO(id)}" alt="${esc(alt)}" width="${w}" height="${h}" ${extra}>`; };
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -41,7 +41,7 @@ window.CANDELA_BASE = {
     },
     {
       id: 'pergolas-bioclimaticas', nombre: 'Pérgolas bioclimáticas', corto: 'Lamas que giran: sol, sombra o lluvia.',
-      foto: 'p-bioclimatica', fotos: ['obra-bioclimatica', 'p-bioclimatica', 'obra-pergola-lamas', 'p-pergocan'],
+      foto: 'p-bioclimatica', fotos: ['p-bioclimatica', 'obra-pergola-terraza', 'obra-bioclimatica', 'obra-pergola-lamas', 'p-pergocan'],
       texto: 'Techo de lamas de aluminio orientables. Las abres para que corra el aire y las cierras para la lluvia. Se pueden cerrar los lados con estores o cortinas de cristal.',
       tipos: ['Bioclimática de lamas', 'Pergocán', 'Panel sándwich'],
       visualizar: 'pergola'
@@ -76,9 +76,9 @@ window.CANDELA_BASE = {
     }
   ],
   obras: [
-    { foto: 'obra-pergola-lamas', titulo: 'Pérgola de lamas antracita con estores' },
-    { foto: 'obra-cortina-pergola', titulo: 'Cortina de cristal bajo pérgola' },
     { foto: 'obra-pergola-terraza', titulo: 'Pérgola de lamas en terraza de ático' },
+    { foto: 'obra-cortina-pergola', titulo: 'Cortina de cristal bajo pérgola' },
+    { foto: 'obra-pergola-lamas', titulo: 'Pérgola de lamas antracita con estores' },
     { foto: 'obra-atico-techo', titulo: 'Techo para un ático' },
     { foto: 'obra-toldo-terraza', titulo: 'Toldo y barandilla de cristal' },
     { foto: 'obra-ventanas', titulo: 'Ventanas y puertas de aluminio' },
