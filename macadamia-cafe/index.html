@@ -137,14 +137,16 @@ h2{font-size:clamp(34px,5.4vw,62px)}
 .arco .goteo{fill:var(--tinta);position:absolute;left:calc(var(--m) - 1.5px);top:calc(var(--m) - 1.5px);max-width:none;width:calc(100% - 2*var(--m) + 3px);height:auto;transform-origin:50% 0;filter:drop-shadow(0 5px 4px rgba(30,16,10,.28));pointer-events:none}
 .arco .cristal{position:absolute;inset:var(--m) var(--m) 0;border-radius:999px 999px 0 0;overflow:hidden;pointer-events:none;background:linear-gradient(118deg,transparent 12%,rgba(255,255,255,.2) 12.2% 21%,transparent 21.2% 24%,rgba(255,255,255,.13) 24.2% 27%,transparent 27.2%);box-shadow:inset 0 0 34px rgba(30,16,10,.3)}
 .arco .cristal::after{content:"";position:absolute;top:-20%;bottom:-20%;width:24%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg)}
-.entra~.cristal::after{animation:brillo .9s .15s ease-out both}
+.salta .cristal::after{animation:brillo .9s .15s ease-out both}
 .repisa{position:absolute;left:-26px;right:-26px;bottom:0;height:50px;border-radius:9px 9px 14px 14px;background:linear-gradient(rgba(255,255,255,.14),transparent 16% 72%,rgba(0,0,0,.28) 73%) var(--tinta);box-shadow:0 20px 26px -14px rgba(30,16,10,.55);display:grid;place-items:center;padding-bottom:10px;pointer-events:none}
 .repisa img{height:25px;width:auto}
 .asoma{position:absolute;right:-30px;bottom:43px;width:27%;max-width:118px;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px rgba(60,8,14,.3))}
 .salta .asoma{animation:saluda .6s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes saluda{from{transform:translateY(16px) rotate(9deg) scale(.86)}}
 .escena .foto{position:relative}
-.escena .foto img.entra{animation:sube .5s cubic-bezier(.2,.9,.3,1) both}
+/* la foto nueva se funde sobre la anterior, que no se quita hasta quedar tapada del todo: nunca hay hueco */
+.arco>img.capa{position:absolute;left:var(--m);top:var(--m);width:calc(100% - 2*var(--m));height:calc(100% - var(--m));object-fit:cover;border-radius:999px 999px 0 0;animation:funde .55s ease-out both}
+@keyframes funde{from{opacity:0}}
 @keyframes sube{from{opacity:0;transform:translateY(26px) scale(.98)}}
 .escena h3{font-size:clamp(40px,6vw,76px);margin-bottom:12px}
 .escena .desc{font-family:var(--n);font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.35;max-width:30ch;margin-bottom:16px}
@@ -899,27 +901,57 @@ const ventana = (dentro, etiq = 'div', attr = '') => `<div class="ventana"><${et
 function pintarSabores() {
   $('#sabores').innerHTML = VIT.map((p, i) => `<button type="button" class="sabor" data-i="${i}" aria-pressed="${i === iv}"><img src="${fotoP(p)}" alt="" width="66" height="66" loading="lazy">${esc(p.nombre.replace(/^(Croissant|Cookie) (de )?/, '$1 '))}<i class="barra"></i></button>`).join('');
 }
-function pintarEscena(entra) {
-  const p = VIT[iv], v = $('#vitrina');
-  v.style.setProperty('--sabor', p.color); v.style.setProperty('--tinta', p.tinta);
-  $('#escena').innerHTML = `
-    <div class="foto${entra ? ' salta' : ''}">${ventana(`<img ${entra ? 'class="entra"' : ''} src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="1080" height="1341" data-vt="producto:${p.id}">`, 'a', `href="#producto/${p.id}" aria-label="Ver ${esc(p.nombre)}"`)}</div>
-    <div class="texto">
+const textoSabor = p => `
       <h3>${esc(p.nombre)}</h3>
       <p class="desc">${esc(p.desc)}</p>
       <div class="etiquetas">${(p.etiquetas || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-      <div class="fila"><span class="precio">${eur(p.precio)}</span><button class="btn" type="button" data-anadir="${p.id}">Añadir al pedido</button><a class="btn claro" href="#producto/${p.id}">Verlo</a></div>
-    </div>`;
-  $$('.sabor').forEach((b, i) => { b.setAttribute('aria-pressed', i === iv); });
+      <div class="fila"><span class="precio">${eur(p.precio)}</span><button class="btn" type="button" data-anadir="${p.id}">Añadir al pedido</button><a class="btn claro" href="#producto/${p.id}">Verlo</a></div>`;
+const fotoSabor = p => `<img src="web/${p.foto}" alt="${esc(p.nombre)} de Macadamia" width="1080" height="1341" data-vt="producto:${p.id}">`;
+const colorSabor = p => { const v = $('#vitrina'); v.style.setProperty('--sabor', p.color); v.style.setProperty('--tinta', p.tinta); $$('.sabor').forEach((b, i) => { b.setAttribute('aria-pressed', i === iv); }); };
+// las fotos se cargan y descifran antes de enseñarlas
+const listas = {};
+function lista(p) {
+  if (!listas[p.id]) { const m = new Image(); m.src = 'web/' + p.foto; listas[p.id] = m.decode().then(() => m, () => { listas[p.id] = null; }); }
+  return listas[p.id];
 }
-function irSabor(i, entra = true) { iv = (i + VIT.length) % VIT.length; pintarEscena(entra); const b = $(`.sabor[data-i="${iv}"]`); if (b && !vitQuieta) { b.style.setProperty('--dur', '5s'); } }
+function pintarEscena() {
+  const p = VIT[iv]; colorSabor(p);
+  $('#escena').innerHTML = `<div class="foto">${ventana(fotoSabor(p), 'a', `href="#producto/${p.id}" aria-label="Ver ${esc(p.nombre)}"`)}</div><div class="texto">${textoSabor(p)}</div>`;
+}
+// al cambiar de sabor la ventana no se vuelve a montar: solo cambian la foto, el color y el texto
+let turno = 0;
+async function irSabor(i) {
+  iv = (i + VIT.length) % VIT.length;
+  const p = VIT[iv], t = ++turno;
+  await lista(p);
+  const molde = document.createElement('template'); molde.innerHTML = fotoSabor(p); const nueva = molde.content.firstChild;
+  nueva.decoding = 'sync';
+  try { await nueva.decode(); } catch (e) {}
+  if (t !== turno) return;                       // mientras cargaba se eligió otro
+  const foto = $('#escena .foto'), arco = $('.arco', foto), previas = [...arco.children].filter(e => e.tagName === 'IMG');
+  const limpiar = () => previas.forEach(m => m.remove());
+  previas.forEach(m => m.removeAttribute('data-vt'));
+  arco.href = '#producto/' + p.id; arco.setAttribute('aria-label', 'Ver ' + p.nombre);
+  if (reducido) limpiar();
+  else {
+    nueva.className = 'capa';
+    nueva.addEventListener('animationend', limpiar, { once: true });
+    foto.classList.remove('salta'); void foto.offsetWidth; foto.classList.add('salta');
+  }
+  arco.insertBefore(nueva, $('.cristal', arco));
+  colorSabor(p); $('#escena .texto').innerHTML = textoSabor(p);
+  if (!vitQuieta) $(`.sabor[data-i="${iv}"]`).style.setProperty('--dur', '5s');
+  lista(VIT[(iv + 1) % VIT.length]);
+}
 function arrancarVitrina() {
   clearInterval(vitTimer); if (vitQuieta || reducido) { $('#vitrina').classList.add('quieta'); return; }
   vitTimer = setInterval(() => { if (!$('#vitrina').matches(':hover') && vistaActual === 'inicio' && enPantalla) irSabor(iv + 1); }, 5000);
 }
 let enPantalla = false;
 new IntersectionObserver(es => es.forEach(e => { enPantalla = e.isIntersecting; }), { threshold: .35 }).observe($('#vitrina'));
-pintarSabores(); pintarEscena(false); arrancarVitrina();
+pintarSabores(); pintarEscena(); arrancarVitrina();
+// al acercarse a la vitrina se van trayendo sus fotos, de una en una
+new IntersectionObserver(async (es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); for (const p of VIT) await lista(p); }, { rootMargin: '600px' }).observe($('#vitrina'));
 $('#sabores').addEventListener('click', e => { const b = e.target.closest('.sabor'); if (!b) return; vitQuieta = true; $('#vitrina').classList.add('quieta'); clearInterval(vitTimer); irSabor(+b.dataset.i); });
 // deslizar con el dedo sobre la foto
 (function () { let x0 = null; const z = $('#escena'); z.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); z.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { vitQuieta = true; $('#vitrina').classList.add('quieta'); clearInterval(vitTimer); irSabor(iv + (dx < 0 ? 1 : -1)); } }); })();
