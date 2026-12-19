@@ -1,6 +1,8 @@
 /* Tarjeta «Cliente Cremoso» de Macadamia: lo comparten la web y el panel.
    Demostración: las tarjetas se guardan en este navegador (localStorage).
-   En la versión de verdad viven en una base de datos y el cliente entra con un código por SMS.
+   En la versión de verdad viven en una base de datos y el cliente entra con su cuenta de Google o Apple,
+   o con un código a su correo. Sin SMS: no le cuesta nada al negocio (Jose, 19/12/2026).
+   El teléfono se pide una vez, solo para enlazar sus pedidos.
 
    Cómo se sella (lo más sencillo):
    - al pulsar «Recogido» en el panel, si ese teléfono tiene tarjeta, el sello se pone solo;
@@ -15,12 +17,15 @@
   const nuevoCodigo = todas => { const usados = new Set(Object.values(todas).map(t => t.codigo)); let c; do { c = Array.from({ length: 4 }, () => LETRAS[Math.floor(Math.random() * LETRAS.length)]).join(''); } while (usados.has(c)); return c; };
   const ahora = () => new Date().toISOString();
 
-  function crear(nombre, telefono) {
+  /* crea la tarjeta de una cuenta (google:…, apple:…, correo:…). Si ese teléfono ya es de otra cuenta, null */
+  function crear(nombre, telefono, cuenta) {
     const t = tel(telefono), todas = leer();
-    if (!todas[t]) todas[t] = { nombre: String(nombre || '').trim(), telefono: t, codigo: nuevoCodigo(todas), sellos: 0, regalos: 0, creada: ahora(), historial: [] };
-    else if (nombre && !todas[t].nombre) todas[t].nombre = String(nombre).trim();
+    if (todas[t] && todas[t].cuenta && todas[t].cuenta !== cuenta) return null;
+    if (!todas[t]) todas[t] = { nombre: String(nombre || '').trim(), telefono: t, cuenta, codigo: nuevoCodigo(todas), sellos: 0, regalos: 0, creada: ahora(), historial: [] };
+    else { todas[t].cuenta = cuenta; if (nombre) todas[t].nombre = String(nombre).trim(); }
     guardar(todas); return todas[t];
   }
+  const porCuenta = c => Object.values(leer()).find(t => t.cuenta === c) || null;
   const de = telefono => leer()[tel(telefono)] || null;
   const porCodigo = c => { const q = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return Object.values(leer()).find(t => t.codigo === q) || null; };
   /* busca por código (4 letras) o por teléfono (9 cifras) */
@@ -32,10 +37,10 @@
   const quitarSello = (telefono, como) => cambiar(telefono, t => { if (t.sellos <= 0) return; t.sellos--; t.historial.unshift({ f: ahora(), tipo: 'quitado', como }); });
   const canjear = telefono => cambiar(telefono, t => { if (t.sellos < conf().sellos) return; t.sellos = 0; t.regalos++; t.historial.unshift({ f: ahora(), tipo: 'regalo', como: 'Regalo entregado' }); });
 
-  /* sesión en la web (en la de verdad, tras el código por SMS) */
+  /* sesión en la web (en la de verdad, tras entrar con Google, Apple o el código del correo) */
   const sesion = () => { const t = localStorage.getItem(KS); return t ? de(t) : null; };
   const entrar = telefono => localStorage.setItem(KS, tel(telefono));
   const salir = () => localStorage.removeItem(KS);
 
-  window.MACA_TARJETAS = { conf, tel, leer, crear, de, porCodigo, buscar, sellar, quitarSello, canjear, sesion, entrar, salir, CLAVE: K, CLAVE_SESION: KS };
+  window.MACA_TARJETAS = { conf, tel, leer, crear, porCuenta, de, porCodigo, buscar, sellar, quitarSello, canjear, sesion, entrar, salir, CLAVE: K, CLAVE_SESION: KS };
 })();

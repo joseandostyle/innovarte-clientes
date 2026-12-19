@@ -670,6 +670,9 @@ main .cuando{position:relative;padding-top:178px}
 .codigo-sms{font-family:var(--t);font-size:34px!important;letter-spacing:.35em;text-align:center;padding-left:.35em!important}
 .demo-sms{background:#FFF1D9;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .demo-sms button{min-height:40px;border-radius:10px;border:2px solid var(--cacao);background:transparent;font-weight:700;padding:0 12px}
+.cuenta-btn{width:100%}
+.o-sep{display:flex;align-items:center;gap:10px;color:var(--suave);font-weight:700;font-size:14px;margin:4px 0 -4px}
+.o-sep::before,.o-sep::after{content:"";flex:1;height:1px;background:var(--linea)}
 .boton-texto{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--suave);justify-self:center}
 .suma-sello{display:flex;gap:10px;align-items:center;background:var(--rosa);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px}
 .suma-sello .ct-hueco{width:34px;flex:none;container-type:inline-size}
@@ -832,7 +835,7 @@ try { if (sessionStorage.getItem('maca-intro') !== '1' && !matchMedia('(prefers-
         <h2 id="t-fideliza">Cliente Cremoso</h2>
         <p class="intro" id="fideliza-intro"></p>
         <ol class="pasos-t">
-          <li><p><b>Entra con tu teléfono</b><span>Te llega un código por SMS y ya está. Sin contraseñas.</span></p></li>
+          <li><p><b>Entra con tu cuenta</b><span>Con Google, con Apple o con tu correo. Sin contraseñas nuevas.</span></p></li>
           <li><p><b>Recoge tu caja y se sella sola</b><span>Si pides desde aquí con ese teléfono, el sello se pone al recogerla. No tienes que hacer nada.</span></p></li>
           <li><p><b>¿Compras en el mostrador?</b><span>Enseña tu código de cuatro letras y te ponen el sello.</span></p></li>
         </ol>
@@ -1570,7 +1573,7 @@ function enviarPedido() {
     $('#cajon-dentro').innerHTML = `<div class="hecho" tabindex="-1" id="hecho"><div class="torre-hueco" data-torre></div><p>Ya está en la tienda, ${esc(nombre)}.</p><span class="num">${num}</span><p><b>${esc(rec)}</b><br>en ${esc(GO.nombre)}, ${esc(GO.direccion)}.</p><p>Dinos el número al llegar. ${esc(D.pedidos.pago)}</p>${selloHtml}<p style="font-size:14px;color:var(--suave)">Esto es una demostración: el pedido se ha guardado en este navegador y aparece en el panel de la tienda.</p></div>`;
     $('#cajon-pie').innerHTML = `<button class="btn claro" type="button" id="otro">Seguir mirando</button>`;
     $('#otro').addEventListener('click', cerrarPedido);
-    const hz = $('#hazte-t'); if (hz) hz.addEventListener('click', () => { entrada = { telefono: telPedido, nombre: nombreEntero, codigo: '', esperado: String(1000 + Math.floor(Math.random() * 9000)) }; cerrarPedido(); setTimeout(() => abrirTarjeta('codigo'), 320); });
+    const hz = $('#hazte-t'); if (hz) hz.addEventListener('click', () => { entrada = { telefono: telPedido, nombre: nombreEntero }; cerrarPedido(); setTimeout(() => abrirTarjeta('entrar'), 320); });
     pedido = { lineas: [], cajas: [] }; recogida = { dia: null, hora: null }; datos = { nombre: '', telefono: '', nota: '' }; guardarCarrito(); contadores(); pintarCalendario();
     pintarTorres($('#hecho')); $('#hecho').focus();
   }, 450);
@@ -1578,7 +1581,7 @@ function enviarPedido() {
 contadores();
 
 /* ---------- tarjeta «Cliente Cremoso» ----------
-   Se entra con el teléfono y un código por SMS (en la demostración, el código sale en pantalla).
+   Se entra con Google, con Apple o con un código al correo: sin SMS, gratis para el negocio (en la demostración no se abre nada de verdad).
    El sello lo pone la tienda: solo, al marcar «Recogido» en el panel, o tecleando el código de 4 letras. */
 const T = window.MACA_TARJETAS, TC = T.conf();
 const telBonito = t => String(t).replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
@@ -1601,43 +1604,49 @@ function pintarFideliza(nuevos = 0) {
 }
 
 /* cajón */
-let pasoT = 'telefono', ultimoFocoT = null, entrada = { telefono: '', nombre: '', codigo: '' };
+let pasoT = 'entrar', ultimoFocoT = null, entrada = { telefono: '', nombre: '' };
 function abrirTarjeta(paso) {
-  ultimoFocoT = document.activeElement; pasoT = paso || (T.sesion() ? 'tarjeta' : 'telefono');
+  ultimoFocoT = document.activeElement; pasoT = paso || (T.sesion() ? 'tarjeta' : 'entrar');
   pintarTarjeta(); $('#velo').hidden = false; $('#cajon-t').hidden = false;
   requestAnimationFrame(() => { $('#velo').classList.add('on'); $('#cajon-t').classList.add('on'); });
-  document.body.style.overflow = 'hidden'; setTimeout(() => { const i = $('#cajon-t input'); (i || $('#cerrar-tarjeta')).focus(); }, 80);
+  document.body.style.overflow = 'hidden'; setTimeout(() => { const i = pasoT !== 'entrar' && $('#cajon-t input'); (i || $('#cerrar-tarjeta')).focus({ preventScroll: true }); }, 80);
 }
 function cerrarTarjeta() {
   $('#velo').classList.remove('on'); $('#cajon-t').classList.remove('on'); document.body.style.overflow = '';
   setTimeout(() => { $('#cajon-t').hidden = true; if ($('#cajon').hidden) $('#velo').hidden = true; }, 300);
   if (ultimoFocoT) ultimoFocoT.focus({ preventScroll: true });
 }
-function irT(p) { pasoT = p; pintarTarjeta(); const d = $('#tarjeta-dentro'); d.scrollTop = 0; d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); setTimeout(() => { const i = $('#tarjeta-dentro input'); if (i) i.focus(); }, 40); }
+function irT(p) { pasoT = p; pintarTarjeta(); const d = $('#tarjeta-dentro'); d.scrollTop = 0; d.classList.remove('entra'); void d.offsetWidth; d.classList.add('entra'); setTimeout(() => { const i = pasoT !== 'entrar' && $('#tarjeta-dentro input'); if (i) i.focus(); }, 40); }
 function pintarTarjeta(nuevos = 0) {
   const dentro = $('#tarjeta-dentro'), pie = $('#tarjeta-pie'), t = T.sesion();
-  if (pasoT === 'tarjeta' && !t) pasoT = 'telefono';
+  if (pasoT === 'tarjeta' && !t) pasoT = 'entrar';
   $('#t-tarjeta').textContent = pasoT === 'tarjeta' ? 'Mi tarjeta' : 'Entra en tu tarjeta';
-  if (pasoT === 'telefono') {
-    dentro.innerHTML = ctFrente() + `<form class="form-pedido" id="form-t" novalidate>
-      <p class="paso-txt" style="margin:0">Solo con tu teléfono: te mandamos un código por SMS y entras. Sin contraseñas.</p>
-      <label>Tu teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(entrada.telefono)}"><small>El mismo con el que haces tus pedidos: así se sellan solos.</small></label>
+  if (pasoT === 'entrar') {
+    dentro.innerHTML = ctFrente() + `<div class="form-pedido">
+      <p class="paso-txt" style="margin:0">Entra con tu cuenta y ya está. Sin contraseñas nuevas.</p>
+      <button class="btn claro cuenta-btn" type="button" data-cuenta="google">Continuar con Google</button>
+      <button class="btn claro cuenta-btn" type="button" data-cuenta="apple">Continuar con Apple</button>
+      <p class="o-sep"><span>o con tu correo</span></p></div>
+      <form class="form-pedido" id="form-t" novalidate style="margin-top:0">
+      <label>Tu correo<input name="correo" type="email" inputmode="email" autocomplete="email" required value="${esc(entrada.correo || '')}"><small>Te mandamos un código de 4 cifras.</small></label>
       <label class="trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
-      <p class="error" id="error-t" hidden></p></form>`;
+      <p class="error" id="error-t" hidden></p></form>
+      <p class="demo-sms" style="margin-top:14px">Demostración: Google y Apple no se abren de verdad; entras directamente.</p>`;
     pie.innerHTML = `<button class="btn" type="submit" form="form-t">Mandarme el código</button>`;
   }
   if (pasoT === 'codigo') {
     dentro.innerHTML = `<form class="form-pedido" id="form-t" novalidate>
-      <p class="paso-txt" style="margin:0">Te lo hemos mandado al <b>${esc(telBonito(T.tel(entrada.telefono)))}</b>.</p>
-      <label>Código de 4 cifras<input class="codigo-sms" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="4" required value="${esc(entrada.codigo)}"></label>
-      <p class="demo-sms">En esta demostración no se manda ningún SMS. El código es <b>${entrada.esperado}</b>. <button type="button" id="poner-codigo">Ponerlo por mí</button></p>
+      <p class="paso-txt" style="margin:0">Te lo hemos mandado a <b>${esc(entrada.correo)}</b>. Mira también en «Promociones» o en el correo no deseado.</p>
+      <label>Código de 4 cifras<input class="codigo-sms" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="4" required value=""></label>
+      <p class="demo-sms">En esta demostración no se manda ningún correo. El código es <b>${entrada.esperado}</b>. <button type="button" id="poner-codigo">Ponerlo por mí</button></p>
       <p class="error" id="error-t" hidden></p></form>`;
-    pie.innerHTML = `<div class="pie-pasos"><button class="btn claro" type="button" data-t="telefono">Atrás</button><button class="btn" type="submit" form="form-t">Entrar</button></div>`;
+    pie.innerHTML = `<div class="pie-pasos"><button class="btn claro" type="button" data-t="entrar">Atrás</button><button class="btn" type="submit" form="form-t">Entrar</button></div>`;
   }
-  if (pasoT === 'nombre') {
+  if (pasoT === 'datos') {
     dentro.innerHTML = `<form class="form-pedido" id="form-t" novalidate>
-      <p class="paso-txt" style="margin:0">Es tu primera vez. ¿Cómo te llamas? Así te saludan en la tienda al ponerte el sello.</p>
-      <label>Tu nombre<input name="nombre" autocomplete="given-name" required value="${esc(entrada.nombre)}"></label>
+      <p class="paso-txt" style="margin:0">Es tu primera vez. Dos datos y tienes tu tarjeta.</p>
+      <label>Tu nombre<input name="nombre" autocomplete="given-name" required value="${esc(entrada.nombre)}"><small>Así te saludan en la tienda al ponerte el sello.</small></label>
+      <label>Tu teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(entrada.telefono)}"><small>El mismo con el que haces tus pedidos: así se sellan solos al recogerlos.</small></label>
       <p class="error" id="error-t" hidden></p></form>`;
     pie.innerHTML = `<button class="btn" type="submit" form="form-t">Crear mi tarjeta</button>`;
   }
@@ -1656,30 +1665,36 @@ function pintarTarjeta(nuevos = 0) {
   const f = $('#form-t'); if (f) f.addEventListener('submit', enviarT);
 }
 function errorT(txt, campo) { const e = $('#error-t'); e.textContent = txt; e.hidden = false; if (campo) campo.focus(); }
+/* ya ha entrado con su cuenta: si tiene tarjeta, dentro; si no, nombre y teléfono */
+function conCuenta(cuenta) { entrada.cuenta = cuenta; const t = T.porCuenta(cuenta); if (t) { entrada.telefono = t.telefono; entrar(); } else irT('datos'); }
 function enviarT(e) {
   e.preventDefault(); const f = e.target;
-  if (pasoT === 'telefono') {
+  if (pasoT === 'entrar') {
     if (f.web.value) return;
-    entrada.telefono = f.telefono.value; const t = T.tel(entrada.telefono);
-    if (!/^[6789]\d{8}$/.test(t)) return errorT('Revisa el teléfono: tiene que tener 9 cifras.', f.telefono);
-    entrada.esperado = String(1000 + Math.floor(Math.random() * 9000)); entrada.codigo = ''; irT('codigo');
+    entrada.correo = f.correo.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entrada.correo)) return errorT('Revisa el correo.', f.correo);
+    entrada.esperado = String(1000 + Math.floor(Math.random() * 9000)); irT('codigo');
   } else if (pasoT === 'codigo') {
-    if (f.codigo.value.trim() !== entrada.esperado) return errorT('Ese código no es. Míralo otra vez en el SMS.', f.codigo);
-    if (T.de(entrada.telefono)) { entrar(); } else irT('nombre');
-  } else if (pasoT === 'nombre') {
-    entrada.nombre = f.nombre.value.trim(); if (!entrada.nombre) return errorT('Falta tu nombre.', f.nombre);
-    T.crear(entrada.nombre, entrada.telefono); entrar(true);
+    if (f.codigo.value.trim() !== entrada.esperado) return errorT('Ese código no es. Míralo otra vez en el correo.', f.codigo);
+    conCuenta('correo:' + entrada.correo);
+  } else if (pasoT === 'datos') {
+    entrada.nombre = f.nombre.value.trim(); entrada.telefono = f.telefono.value;
+    if (!entrada.nombre) return errorT('Falta tu nombre.', f.nombre);
+    if (!/^[6789]\d{8}$/.test(T.tel(entrada.telefono))) return errorT('Revisa el teléfono: tiene que tener 9 cifras.', f.telefono);
+    if (!T.crear(entrada.nombre, entrada.telefono, entrada.cuenta)) return errorT('Ese teléfono ya tiene tarjeta con otra cuenta. Entra con esa, o pregunta en la tienda.', f.telefono);
+    entrar(true);
   }
 }
 function entrar(nueva) {
   T.entrar(entrada.telefono); const t = T.sesion(); vistosSellos = t.sellos;
-  entrada = { telefono: '', nombre: '', codigo: '' };
+  entrada = { telefono: '', nombre: '' };
   irT('tarjeta'); pintarFideliza(); avisar(nueva ? 'Tarjeta creada. ¡Bienvenido a Cliente Cremoso!' : 'Hola de nuevo, ' + t.nombre.split(' ')[0]);
 }
 $('#cajon-t').addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (b) { irT(b.dataset.t); return; }
+  const c = e.target.closest('[data-cuenta]'); if (c) { conCuenta(c.dataset.cuenta + ':demo'); return; }
   if (e.target.id === 'poner-codigo') { const i = $('#form-t').codigo; i.value = entrada.esperado; i.focus(); return; }
-  if (e.target.id === 'salir-t') { T.salir(); vistosSellos = 0; pasoT = 'telefono'; pintarTarjeta(); pintarFideliza(); avisar('Has salido. Tus sellos siguen guardados'); return; }
+  if (e.target.id === 'salir-t') { T.salir(); vistosSellos = 0; pasoT = 'entrar'; pintarTarjeta(); pintarFideliza(); avisar('Has salido. Tus sellos siguen guardados'); return; }
   if (e.target.id === 't-a-pedir') { cerrarTarjeta(); location.hash = 'caja'; setTimeout(() => $('#caja').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' }), 50); }
 });
 ['#abrir-tarjeta', '#fideliza-btn'].forEach(s => $(s).addEventListener('click', () => abrirTarjeta()));
