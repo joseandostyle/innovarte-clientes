@@ -613,14 +613,14 @@ main .cuando{position:relative;padding-top:178px}
 @media (max-width:899px){.mi-tarjeta{padding:0 11px}.mi-tarjeta .txt{display:none}}
 @media (min-width:900px) and (max-width:1120px){.cab .llamar{display:none}}
 /* la tarjeta: 85 × 55 mm, todo se mide con el ancho de la propia tarjeta */
-.ct{container-type:inline-size;position:relative;aspect-ratio:85/55;border-radius:3.2cqw;background:#FFFDFC radial-gradient(120% 90% at 20% 10%,#fff 0,#FBF6F3 100%);color:var(--cacao);overflow:hidden;box-shadow:0 1px 0 rgba(92,14,24,.08),0 22px 40px -22px rgba(92,14,24,.55)}
+.ct{container-type:inline-size;position:relative;aspect-ratio:85/55;border-radius:3.6%/5.6%;background:#FFFDFC radial-gradient(120% 90% at 20% 10%,#fff 0,#FBF6F3 100%);color:var(--cacao);overflow:hidden;box-shadow:0 1px 0 rgba(92,14,24,.08),0 22px 40px -22px rgba(92,14,24,.55)}
 .ct::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(128,22,34,.07);pointer-events:none}
 .ct-frente .palabra{position:absolute;left:7cqw;top:21cqw;width:50cqw}
 .ct-frente .cafe{position:absolute;left:7cqw;width:50cqw;top:33.5cqw;text-align:center;font-weight:700;font-size:5cqw;letter-spacing:.32em;text-indent:.32em}
 .ct-frente .masc{position:absolute;right:-2cqw;top:4cqw;width:43cqw}
 .ct-goteo{position:absolute;left:0;right:0;bottom:0;height:22cqw;background:var(--cacao)}
 .ct-goteo::before{content:"";position:absolute;left:-2%;right:-2%;top:-1px;height:62%;background:#FCF8F6;-webkit-mask:url(web/marca/goteo.svg) top/100% 100% no-repeat;mask:url(web/marca/goteo.svg) top/100% 100% no-repeat}
-.ct-dorso{padding:6.5cqw 7cqw 0}
+.ct-dorso .ct-in{padding:6.5cqw 7cqw 0}
 .ct-dorso h3{font-family:var(--c);font-weight:700;font-size:6.6cqw;letter-spacing:.01em;text-transform:uppercase;line-height:1;margin-bottom:4.2cqw}
 .ct-huecos{display:grid;grid-template-columns:repeat(5,12.4cqw);justify-content:space-between;gap:2.8cqw 0}
 .ct-hueco{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 .55cqw var(--cacao);position:relative;display:grid;place-items:center}
@@ -1588,7 +1588,7 @@ const premioTxt = TC.premio;
 function ctFrente() { return `<div class="ct ct-frente" aria-hidden="true"><img class="masc" src="web/marca/mascota-pegatina.svg" alt=""><img class="palabra" src="web/marca/palabra-vino.svg" alt=""><span class="cafe">CAFÉ</span><div class="ct-goteo"></div></div>`; }
 function ctDorso(n, nuevos = 0) {
   const h = Array.from({ length: TC.sellos }, (_, i) => `<span class="ct-hueco${i < n ? ' lleno' : ''}${i === TC.sellos - 1 ? ' premio' : ''}${i < n && i >= n - nuevos ? ' nuevo' : ''}">${i < n ? '<span class="marca"></span>' : ''}</span>`).join('');
-  return `<div class="ct ct-dorso" role="img" aria-label="Tarjeta ${esc(TC.nombre)}: ${n} de ${TC.sellos} sellos"><h3>${esc(TC.nombre)}</h3><div class="ct-huecos">${h}</div><p class="regla">Con ${TC.sellos} sellos te regalamos ${esc(premioTxt)}.</p></div>`;
+  return `<div class="ct ct-dorso" role="img" aria-label="Tarjeta ${esc(TC.nombre)}: ${n} de ${TC.sellos} sellos"><div class="ct-in"><h3>${esc(TC.nombre)}</h3><div class="ct-huecos">${h}</div></div><p class="regla">Con ${TC.sellos} sellos te regalamos ${esc(premioTxt)}.</p></div>`;
 }
 let vistosSellos = (T.sesion() || {}).sellos || 0;
 function pintarFideliza(nuevos = 0) {
