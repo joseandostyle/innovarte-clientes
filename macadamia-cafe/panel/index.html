@@ -81,13 +81,15 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 .obrador li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--caramelo);border-radius:6px}
 .obrador li b{font-family:'Bagel';font-weight:400;font-size:22px;text-align:right}
 @media (max-width:899px){.obrador li{grid-template-columns:minmax(0,1fr) 70px 32px}}
-.t-busca{background:var(--papel);border-radius:16px;padding:18px;display:grid;gap:12px;margin-bottom:14px}
+.t-busca{background:var(--papel);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:14px}
 .t-busca h2{font-size:26px}
 .t-busca p{font-weight:600;font-size:15px;color:var(--suave)}
 .t-busca form{display:flex;gap:8px}
-.t-busca input{flex:1;min-width:0;min-height:58px;border-radius:12px;border:2px solid var(--linea);background:#fff;padding:0 14px;font-family:'Bagel';font-size:30px;letter-spacing:.12em;text-transform:uppercase}
-.t-busca input::placeholder{font-family:'Quicksand';font-size:16px;letter-spacing:0;text-transform:none;font-weight:600}
-.t-ficha{background:var(--papel);border-radius:16px;padding:18px;margin-bottom:14px;display:grid;gap:12px;border-left:6px solid var(--cacao)}
+.t-busca input{flex:1;min-width:0;min-height:58px;border-radius:12px;border:2px solid var(--linea);background:#fff;padding:0 14px;font-size:22px;font-weight:700;letter-spacing:.04em}
+.t-busca input::placeholder{font-size:16px;letter-spacing:0;font-weight:600}
+.t-clave{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.t-clave input{min-height:48px;border-radius:10px;border:2px solid var(--linea);background:#fff;padding:0 12px;font-weight:600;flex:1;min-width:160px}
+.t-ficha{background:var(--papel);border-radius:16px;padding:18px;margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-left:6px solid var(--cacao)}
 .t-ficha .quien{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .t-ficha .quien b{font-family:'Bagel';font-weight:400;font-size:30px;line-height:1}
 .t-ficha .quien span{font-weight:700;color:var(--suave)}
@@ -117,7 +119,7 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
   .fila img,.fila .sin{width:44px;height:44px}
   .fila .interruptor{grid-column:2/-1}
   .resumen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .cab .der .ver{display:none}
+  .cab .der .ver{display:none!important}
 }
 </style>
 </head>
@@ -179,7 +181,7 @@ function obrador(lista) {
 }
 /* la tarjeta del cliente en cada pedido */
 function insignia(p) {
-  const t = T.de(p.telefono); if (!t) return '';
+  const t = T.de(p.tarjeta); if (!t) return '';
   if (t.sellos >= TC.sellos) return `<span class="tarj lleno">${esc(TC.nombre)}: tarjeta llena, tiene regalo</span>`;
   return `<span class="tarj">${esc(TC.nombre)}: ${t.sellos}/${TC.sellos}${p.sellado ? ' (sellado)' : p.estado !== 'recogido' ? ' · se sella al recoger' : ''}</span>`;
 }
@@ -201,7 +203,7 @@ function pintarPedidos() {
         <ul>${p.lineas.map(l => `<li>${l.n} × ${esc(l.nombre)}</li>`).join('')}</ul>
         ${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ''}
         <div class="tot"><span>A cobrar</span><span>${eur(p.total)}</span></div>
-        <div class="acc">${sig ? `<button type="button" data-avanza="${esc(p.num)}">${sig}</button>` : ''}${(() => { const t = T.de(p.telefono); return t && t.sellos >= TC.sellos && e !== 'nuevo' ? `<button type="button" class="verde" data-regalo="${esc(t.telefono)}">Dar el regalo</button>` : ''; })()}${e !== 'nuevo' ? `<button type="button" class="claro" data-atras="${esc(p.num)}" aria-label="Volver al paso anterior">Atrás</button>` : ''}</div>
+        <div class="acc">${sig ? `<button type="button" data-avanza="${esc(p.num)}">${sig}</button>` : ''}${(() => { const t = T.de(p.tarjeta); return t && t.sellos >= TC.sellos && e !== 'nuevo' ? `<button type="button" class="verde" data-regalo="${esc(t.correo)}">Dar el regalo</button>` : ''; })()}${e !== 'nuevo' ? `<button type="button" class="claro" data-atras="${esc(p.num)}" aria-label="Volver al paso anterior">Atrás</button>` : ''}</div>
       </article>`).join('') || '<p class="vacio">Ninguno.</p>'}</div>`; }).join('')}</div>`;
 }
 $('#p-pedidos').addEventListener('click', e => {
@@ -212,48 +214,53 @@ $('#p-pedidos').addEventListener('click', e => {
   const i = ESTADOS.findIndex(x => x[0] === p.estado); p.estado = ESTADOS[Math.max(0, Math.min(3, i + (a ? 1 : -1)))][0];
   /* el sello se pone solo al recoger (y se quita si se deshace) */
   let msg = '';
-  const t = T.de(p.telefono);
+  const t = T.de(p.tarjeta);
   if (t && p.estado === 'recogido' && !p.sellado) {
     if (t.sellos >= TC.sellos) msg = `${t.nombre} tiene la tarjeta llena: dale su regalo`;
-    else { const n = T.sellar(p.telefono, 'pedido ' + p.num); p.sellado = true; msg = `Recogido. Sello para ${n.nombre}: ${n.sellos} de ${TC.sellos}` + (n.sellos >= TC.sellos ? '. ¡Tarjeta llena!' : ''); }
-  } else if (p.sellado && p.estado !== 'recogido') { T.quitarSello(p.telefono, 'deshecho ' + p.num); p.sellado = false; msg = 'Sello quitado'; }
+    else { const n = T.sellar(p.tarjeta, 'pedido ' + p.num); p.sellado = true; msg = `Recogido. Sello para ${n.nombre}: ${n.sellos} de ${TC.sellos}` + (n.sellos >= TC.sellos ? '. ¡Tarjeta llena!' : ''); }
+  } else if (p.sellado && p.estado !== 'recogido') { T.quitarSello(p.tarjeta, 'deshecho ' + p.num); p.sellado = false; msg = 'Sello quitado'; }
   guardarPedidos(lista); pintarPedidos(); pintarTarjetas(); if (msg) avisar(msg);
 });
 addEventListener('storage', e => { if (e.key === 'macadamia-pedidos') { pintarPedidos(); avisar('Ha entrado un pedido'); } if (e.key === T.CLAVE) { pintarPedidos(); pintarTarjetas(); } });
 
 /* tarjetas: buscar por código o teléfono, sellar y dar el regalo */
 let tSel = null, tNuevo = false;
-const telB = t => String(t).replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
 const fechaL = iso => { const f = new Date(iso); return f.getDate() + '/' + (f.getMonth() + 1); };
-function darRegalo(tel) { const t = T.canjear(tel); if (!t) return; tSel = t.telefono; avisar(`Regalo entregado a ${t.nombre}. Su tarjeta empieza de nuevo`); pintarPedidos(); pintarTarjetas(); }
+function darRegalo(tel) { const t = T.canjear(tel); if (!t) return; tSel = t.correo; avisar(`Regalo entregado a ${t.nombre}. Su tarjeta empieza de nuevo`); pintarPedidos(); pintarTarjetas(); }
 function pintarTarjetas(conservar) {
   const todas = Object.values(T.leer()).sort((a, b) => ((b.historial[0] || {}).f || b.creada).localeCompare((a.historial[0] || {}).f || a.creada));
   const t = tSel ? T.de(tSel) : null, q = conservar ? $('#t-q').value : (t ? t.codigo : '');
   let ficha = '';
   if (t) {
     const llena = t.sellos >= TC.sellos;
-    ficha = `<div class="t-ficha"><div class="quien"><b>${esc(t.nombre)}</b><span>${esc(t.codigo)} · ${esc(telB(t.telefono))} · PIN ${esc(t.pin || '—')}</span></div>
+    ficha = `<div class="t-ficha"><div class="quien"><b>${esc(t.nombre)}</b><span>${esc(t.codigo)} · ${esc(t.correo)}</span></div>
       <div class="huecos" aria-label="${t.sellos} de ${TC.sellos} sellos">${Array.from({ length: TC.sellos }, (_, i) => `<i class="${i < t.sellos ? 'si' : ''}${tNuevo && i === t.sellos - 1 ? ' nuevo' : ''}"></i>`).join('')}</div>
       <p style="font-weight:700">${t.sellos} de ${TC.sellos} sellos${t.regalos ? ` · regalos dados: ${t.regalos}` : ''}</p>
       ${llena ? `<p class="regalo">Tarjeta llena: le toca ${esc(TC.premio)}.</p>` : ''}
-      <div class="acc">${llena ? `<button class="btn verde" type="button" data-regalo="${t.telefono}">Dar el regalo</button>` : `<button class="btn" type="button" id="t-sellar">Poner un sello</button>`}${t.sellos ? `<button class="claro2" type="button" id="t-quitar">Quitar uno (error)</button>` : ''}</div></div>`;
-  } else if (conservar && q.trim().length >= 4) ficha = `<div class="t-ficha"><p class="no">No hay ninguna tarjeta con «${esc(q)}». Revisa las letras o búscala por el teléfono.</p></div>`;
+      <div class="acc">${llena ? `<button class="btn verde" type="button" data-regalo="${esc(t.correo)}">Dar el regalo</button>` : `<button class="btn" type="button" id="t-sellar">Poner un sello</button>`}${t.sellos ? `<button class="claro2" type="button" id="t-quitar">Quitar uno (error)</button>` : ''}<button class="claro2" type="button" id="t-clave-abrir">Contraseña nueva</button></div>
+      <form class="t-clave" id="t-clave" hidden><input name="clave" type="text" autocomplete="off" minlength="4" placeholder="La nueva contraseña (mínimo 4)" aria-label="Contraseña nueva para ${esc(t.nombre)}"><button class="btn" type="submit">Guardar</button></form></div>`;
+  } else if (conservar && q.trim().length >= 4) ficha = `<div class="t-ficha"><p class="no">No hay ninguna tarjeta con «${esc(q)}». Revisa las letras o búscala por su correo.</p></div>`;
   $('#p-tarjetas').innerHTML = `<div class="t-busca"><h2>Poner un sello</h2>
-      <p>Al recoger un pedido no hace falta: al pulsar «Recogido» el sello se pone solo. Para una compra en el mostrador, teclea el código de 4 letras que enseña el cliente en su móvil (o su teléfono).</p>
-      <form id="t-form"><input id="t-q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código o teléfono" value="${esc(q)}" aria-label="Código de la tarjeta o teléfono"><button class="btn" type="submit">Buscar</button></form></div>
+      <p>Al recoger un pedido no hace falta: al pulsar «Recogido» el sello se pone solo. Para una compra en el mostrador, teclea el código de 4 letras que enseña el cliente en su móvil (o su correo). Si alguien olvida su contraseña, búscalo y pulsa «Contraseña nueva».</p>
+      <form id="t-form"><input id="t-q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código o correo" value="${esc(q)}" aria-label="Código de la tarjeta o correo"><button class="btn" type="submit">Buscar</button></form></div>
     ${ficha}
-    <div class="tabla t-lista"><div class="fila cab-t"><span>Clientes con tarjeta (${todas.length})</span><span class="tel">Teléfono</span><span>Sellos</span><span>Última vez</span></div>
-    ${todas.map(c => `<div class="fila"><span><button type="button" data-ver="${c.telefono}">${esc(c.nombre)}</button> <small>${esc(c.codigo)}</small></span><span class="tel">${esc(telB(c.telefono))}</span><span><b>${c.sellos}/${TC.sellos}</b></span><span><small>${fechaL((c.historial[0] || {}).f || c.creada)}</small></span></div>`).join('') || '<div class="fila"><span class="vacio">Todavía nadie. Los clientes se hacen la tarjeta en la web: nombre, teléfono y un PIN.</span></div>'}</div>`;
+    <div class="tabla t-lista"><div class="fila cab-t"><span>Clientes con tarjeta (${todas.length})</span><span class="tel">Correo</span><span>Sellos</span><span>Última vez</span></div>
+    ${todas.map(c => `<div class="fila"><span><button type="button" data-ver="${esc(c.correo)}">${esc(c.nombre)}</button> <small>${esc(c.codigo)}</small></span><span class="tel">${esc(c.correo)}</span><span><b>${c.sellos}/${TC.sellos}</b></span><span><small>${fechaL((c.historial[0] || {}).f || c.creada)}</small></span></div>`).join('') || '<div class="fila"><span class="vacio">Todavía nadie. Los clientes se hacen la tarjeta en la web: nombre, correo y contraseña.</span></div>'}</div>`;
   tNuevo = false;
   if (conservar) { const i = $('#t-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
 }
-function buscarT(q) { const t = T.buscar(q); tSel = t ? t.telefono : null; pintarTarjetas(true); }
-$('#p-tarjetas').addEventListener('submit', e => { e.preventDefault(); buscarT($('#t-q').value); });
-$('#p-tarjetas').addEventListener('input', e => { if (e.target.id !== 't-q') return; const v = e.target.value.replace(/\s/g, ''); if (/^[A-Za-z0-9]{4}$/.test(v) || /^\d{9}$/.test(v)) buscarT(e.target.value); });
+function buscarT(q) { const t = T.buscar(q); tSel = t ? t.correo : null; pintarTarjetas(true); }
+$('#p-tarjetas').addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 't-clave') { const v = e.target.clave.value.trim(); if (v.length < 4) { avisar('Mínimo 4 caracteres'); return; } const t = T.nuevaClave(tSel, v); pintarTarjetas(); avisar(`Contraseña nueva guardada. Díctasela a ${t.nombre}`); return; }
+  buscarT($('#t-q').value);
+});
+$('#p-tarjetas').addEventListener('input', e => { if (e.target.id !== 't-q') return; const v = e.target.value.replace(/\s/g, ''); if (/^[A-Za-z]{4}$/.test(v)) buscarT(e.target.value); });
 $('#p-tarjetas').addEventListener('click', e => {
   const v = e.target.closest('[data-ver]'); if (v) { tSel = v.dataset.ver; pintarTarjetas(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const g = e.target.closest('[data-regalo]'); if (g) { darRegalo(g.dataset.regalo); return; }
   if (e.target.id === 't-sellar') { const t = T.sellar(tSel, 'mostrador'); tNuevo = true; pintarTarjetas(); pintarPedidos(); avisar(`Sello para ${t.nombre}: ${t.sellos} de ${TC.sellos}` + (t.sellos >= TC.sellos ? '. ¡Tarjeta llena!' : '')); }
+  if (e.target.id === 't-clave-abrir') { const f = $('#t-clave'); f.hidden = !f.hidden; if (!f.hidden) f.clave.focus(); return; }
   if (e.target.id === 't-quitar') { T.quitarSello(tSel, 'corregido en tienda'); pintarTarjetas(); pintarPedidos(); avisar('Sello quitado'); }
 });
 

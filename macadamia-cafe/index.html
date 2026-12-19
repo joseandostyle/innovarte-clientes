@@ -832,8 +832,8 @@ try { if (sessionStorage.getItem('maca-intro') !== '1' && !matchMedia('(prefers-
         <h2 id="t-fideliza">Cliente Cremoso</h2>
         <p class="intro" id="fideliza-intro"></p>
         <ol class="pasos-t">
-          <li><p><b>Hazte la tarjeta en un momento</b><span>Tu nombre, tu teléfono y un PIN de 4 cifras. Nada más.</span></p></li>
-          <li><p><b>Recoge tu caja y se sella sola</b><span>Si pides desde aquí con ese teléfono, el sello se pone al recogerla. No tienes que hacer nada.</span></p></li>
+          <li><p><b>Hazte la tarjeta en un momento</b><span>Tu nombre, tu correo y una contraseña. Nada más.</span></p></li>
+          <li><p><b>Recoge tu caja y se sella sola</b><span>Si pides desde aquí con tu tarjeta abierta, el sello se pone al recogerla. No tienes que hacer nada.</span></p></li>
           <li><p><b>¿Compras en el mostrador?</b><span>Enseña tu código de cuatro letras y te ponen el sello.</span></p></li>
         </ol>
         <button class="btn" type="button" id="fideliza-btn">Hacerme la tarjeta</button>
@@ -1478,7 +1478,7 @@ let pasoPedido = 'lista', ultimoFoco = null, datos = { nombre: '', telefono: '',
 function abrirPedido() { ultimoFoco = document.activeElement; pasoPedido = 'lista'; pintarPedido(); $('#velo').hidden = false; $('#cajon').hidden = false; requestAnimationFrame(() => { $('#velo').classList.add('on'); $('#cajon').classList.add('on'); }); document.body.style.overflow = 'hidden'; setTimeout(() => $('#cerrar-pedido').focus(), 60); }
 function cerrarPedido() { $('#velo').classList.remove('on'); $('#cajon').classList.remove('on'); document.body.style.overflow = ''; setTimeout(() => { $('#velo').hidden = true; $('#cajon').hidden = true; }, 300); if (ultimoFoco) ultimoFoco.focus({ preventScroll: true }); }
 ['#abrir-pedido', '#barra-pedido', '#ver-pedido-2'].forEach(s => $(s).addEventListener('click', abrirPedido));
-$('#cerrar-pedido').addEventListener('click', cerrarPedido); $('#velo').addEventListener('click', () => { if (!$('#cajon').hidden) cerrarPedido(); });
+$('#cerrar-pedido').addEventListener('click', cerrarPedido); $('#velo').addEventListener('click', () => { if (!$('#cajon').hidden && $('#cajon-t').hidden) cerrarPedido(); });
 const textoRecogida = () => { if (!recogida.dia) return null; const [y, m, d] = recogida.dia.split('-').map(Number), f = new Date(y, m - 1, d); const hoy = clave(new Date()) === recogida.dia; return (hoy ? 'Hoy' : DIAS[f.getDay()][0].toUpperCase() + DIAS[f.getDay()].slice(1) + ' ' + d + ' de ' + MESES[m - 1]) + (recogida.hora ? ', a las ' + recogida.hora : ''); };
 const resumenCaja = c => { const cu = {}; c.items.forEach(id => cu[id] = (cu[id] || 0) + 1); return Object.entries(cu).map(([id, n]) => n + ' × ' + P[id].nombre).join(', '); };
 const PASOS = { cuando: [1, '¿Cuándo pasas?'], quien: [2, '¿A nombre de quién?'], repasa: [3, 'Repásalo'] };
@@ -1510,16 +1510,16 @@ function pintarPedido() {
     pie.innerHTML = `<div class="pie-pasos"><button class="btn claro" type="button" data-ir="lista">Atrás</button><button class="btn" type="button" data-ir="quien" ${recogida.dia && recogida.hora ? '' : 'disabled'}>Seguir</button></div>`;
   }
   if (pasoPedido === 'quien') {
-    const ses = T.sesion(); if (ses) { if (!datos.nombre) datos.nombre = ses.nombre; if (!datos.telefono) datos.telefono = telBonito(ses.telefono); }
+    const ses = T.sesion(); if (ses && !datos.nombre) datos.nombre = ses.nombre;
     dentro.innerHTML = cabezaPaso() + `<form class="form-pedido" id="form-pedido" novalidate>
       <label>Tu nombre<input name="nombre" autocomplete="given-name" required value="${esc(datos.nombre)}"></label>
       <label>Teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(datos.telefono)}"><small>Solo para avisarte si pasa algo con tu pedido.</small></label>
-      <div id="aviso-sello-q">${avisoSello(datos.telefono)}</div>
+      ${avisoSello()}
       <label>Algo que debamos saber (opcional)<textarea name="nota" placeholder="Alergias, una vela para la tarta…">${esc(datos.nota)}</textarea></label>
       <label class="trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
       <p class="error" id="error-pedido" hidden></p></form>`;
     pie.innerHTML = `<div class="pie-pasos"><button class="btn claro" type="button" data-ir="cuando">Atrás</button><button class="btn" type="button" data-ir="repasa">Seguir</button></div>`;
-    $('#form-pedido').addEventListener('input', e => { if (e.target.name in datos) datos[e.target.name] = e.target.value; if (e.target.name === 'telefono') $('#aviso-sello-q').innerHTML = avisoSello(datos.telefono); });
+    $('#form-pedido').addEventListener('input', e => { if (e.target.name in datos) datos[e.target.name] = e.target.value; });
     $('#form-pedido').addEventListener('submit', e => { e.preventDefault(); validarQuien() && irPaso('repasa'); });
   }
   if (pasoPedido === 'repasa') {
@@ -1540,6 +1540,7 @@ function validarQuien() {
   return true;
 }
 $('#cajon').addEventListener('click', e => {
+  if (e.target.id === 'entrar-desde-pedido') { volverAPedido = true; abrirTarjeta('volver'); return; }
   const ir = e.target.closest('[data-ir]');
   if (ir && !ir.disabled) { if (pasoPedido === 'quien' && ir.dataset.ir === 'repasa' && !validarQuien()) return; irPaso(ir.dataset.ir); return; }
   const dia = e.target.closest('[data-p-dia]'); if (dia) { recogida.dia = dia.dataset.pDia; recogida.hora = null; guardarCarrito(); pintarPedido(); pintarCalendario(); const pr = $('[data-p-hora]'); if (pr) pr.focus(); return; }
@@ -1558,19 +1559,19 @@ function enviarPedido() {
   const lista = JSON.parse(localStorage.getItem('macadamia-pedidos') || '[]');
   const num = 'M' + String(101 + lista.length).padStart(3, '0');
   const lineas = [...pedido.lineas.map(l => ({ id: l.id, nombre: P[l.id].nombre, n: l.n, precio: P[l.id].precio })), ...pedido.cajas.map(c => ({ nombre: `Caja de ${c.tam}: ` + resumenCaja(c), n: 1, precio: precioCaja(c), items: [...c.items] }))];
-  lista.push({ num, creado: new Date().toISOString(), recogida: { ...recogida }, nombre: datos.nombre.trim(), telefono: datos.telefono.trim(), nota: datos.nota.trim(), lineas, total: totalPedido(), estado: 'nuevo' });
+  const ses = T.sesion();
+  lista.push({ num, creado: new Date().toISOString(), recogida: { ...recogida }, nombre: datos.nombre.trim(), telefono: datos.telefono.trim(), nota: datos.nota.trim(), lineas, total: totalPedido(), estado: 'nuevo', tarjeta: ses ? ses.correo : null });
   localStorage.setItem('macadamia-pedidos', JSON.stringify(lista));
-  const rec = textoRecogida(), nombre = datos.nombre.trim().split(' ')[0], telPedido = datos.telefono.trim(), nombreEntero = datos.nombre.trim();
-  const conTarjeta = T.de(telPedido);
-  const selloHtml = conTarjeta ? `<p class="suma-sello"><span class="ct-hueco lleno"><span class="marca"></span></span><span>Al recogerlo se pone solo un sello en tu tarjeta ${esc(TC.nombre)}.</span></p>`
-    : `<p class="suma-sello"><span class="ct-hueco"></span><span>¿Te haces la tarjeta ${esc(TC.nombre)} con este teléfono? Este pedido ya cuenta.</span><button class="btn claro" type="button" id="hazte-t" style="min-height:42px;padding:0 12px;font-size:14.5px">Hacérmela</button></p>`;
+  const rec = textoRecogida(), nombre = datos.nombre.trim().split(' ')[0], nombreEntero = datos.nombre.trim();
+  const selloHtml = ses ? `<p class="suma-sello"><span class="ct-hueco lleno"><span class="marca"></span></span><span>Al recogerlo se pone solo un sello en tu tarjeta ${esc(TC.nombre)}.</span></p>`
+    : `<p class="suma-sello"><span class="ct-hueco"></span><span>¿Te haces la tarjeta ${esc(TC.nombre)}? Este pedido ya cuenta.</span><button class="btn claro" type="button" id="hazte-t" style="min-height:42px;padding:0 12px;font-size:14.5px">Hacérmela</button></p>`;
   setTimeout(() => {
     pasoPedido = 'hecho';
     $('#t-pedido').textContent = '¡Hecho!';
     $('#cajon-dentro').innerHTML = `<div class="hecho" tabindex="-1" id="hecho"><div class="torre-hueco" data-torre></div><p>Ya está en la tienda, ${esc(nombre)}.</p><span class="num">${num}</span><p><b>${esc(rec)}</b><br>en ${esc(GO.nombre)}, ${esc(GO.direccion)}.</p><p>Dinos el número al llegar. ${esc(D.pedidos.pago)}</p>${selloHtml}<p style="font-size:14px;color:var(--suave)">Esto es una demostración: el pedido se ha guardado en este navegador y aparece en el panel de la tienda.</p></div>`;
     $('#cajon-pie').innerHTML = `<button class="btn claro" type="button" id="otro">Seguir mirando</button>`;
     $('#otro').addEventListener('click', cerrarPedido);
-    const hz = $('#hazte-t'); if (hz) hz.addEventListener('click', () => { entrada = { telefono: telPedido, nombre: nombreEntero }; cerrarPedido(); setTimeout(() => abrirTarjeta('entrar'), 320); });
+    const hz = $('#hazte-t'); if (hz) hz.addEventListener('click', () => { entrada = { correo: '', nombre: nombreEntero, pedido: num }; cerrarPedido(); setTimeout(() => abrirTarjeta('entrar'), 320); });
     pedido = { lineas: [], cajas: [] }; recogida = { dia: null, hora: null }; datos = { nombre: '', telefono: '', nota: '' }; guardarCarrito(); contadores(); pintarCalendario();
     pintarTorres($('#hecho')); $('#hecho').focus();
   }, 450);
@@ -1578,10 +1579,9 @@ function enviarPedido() {
 contadores();
 
 /* ---------- tarjeta «Cliente Cremoso» ----------
-   Se hace con nombre, teléfono y un PIN de 4 cifras: sin SMS ni correos ni verificar nada (Jose, 19/12/2026).
-   El sello lo pone la tienda: solo, al marcar «Recogido» en el panel, o tecleando el código de 4 letras. */
+   Se hace con nombre, correo y contraseña, sin verificar nada ni pedir el teléfono (Jose, 19/12/2026).
+   El sello lo pone la tienda: solo, al marcar «Recogido» un pedido hecho con la tarjeta abierta, o tecleando el código de 4 letras. */
 const T = window.MACA_TARJETAS, TC = T.conf();
-const telBonito = t => String(t).replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
 const fechaT = iso => { const f = new Date(iso); return f.getDate() + ' de ' + MESES[f.getMonth()]; };
 const premioTxt = TC.premio;
 /* dibuja la tarjeta: cara (logo) o dorso (sellos). nuevos = cuántos de los últimos salen con animación */
@@ -1601,7 +1601,7 @@ function pintarFideliza(nuevos = 0) {
 }
 
 /* cajón */
-let pasoT = 'entrar', ultimoFocoT = null, entrada = { telefono: '', nombre: '' };
+let volverAPedido = false, pasoT = 'entrar', ultimoFocoT = null, entrada = { correo: '', nombre: '' };
 function abrirTarjeta(paso) {
   ultimoFocoT = document.activeElement; pasoT = paso || (T.sesion() ? 'tarjeta' : 'entrar');
   pintarTarjeta(); $('#velo').hidden = false; $('#cajon-t').hidden = false;
@@ -1609,7 +1609,8 @@ function abrirTarjeta(paso) {
   document.body.style.overflow = 'hidden'; setTimeout(() => { const i = pasoT === 'volver' && $('#cajon-t input'); (i || $('#cerrar-tarjeta')).focus({ preventScroll: true }); }, 80);
 }
 function cerrarTarjeta() {
-  $('#velo').classList.remove('on'); $('#cajon-t').classList.remove('on'); document.body.style.overflow = '';
+  const pedidoAbierto = !$('#cajon').hidden; volverAPedido = false;
+  $('#cajon-t').classList.remove('on'); if (!pedidoAbierto) { $('#velo').classList.remove('on'); document.body.style.overflow = ''; }
   setTimeout(() => { $('#cajon-t').hidden = true; if ($('#cajon').hidden) $('#velo').hidden = true; }, 300);
   if (ultimoFocoT) ultimoFocoT.focus({ preventScroll: true });
 }
@@ -1620,19 +1621,19 @@ function pintarTarjeta(nuevos = 0) {
   $('#t-tarjeta').textContent = pasoT === 'tarjeta' ? 'Mi tarjeta' : pasoT === 'entrar' ? 'Hazte la tarjeta' : 'Entra en tu tarjeta';
   if (pasoT === 'entrar') {
     dentro.innerHTML = ctFrente() + `<form class="form-pedido" id="form-t" novalidate>
-      <p class="paso-txt" style="margin:0">Tres datos y la tienes. Sin correos ni contraseñas largas.</p>
+      <p class="paso-txt" style="margin:0">Tres datos y la tienes.</p>
       <label>Tu nombre<input name="nombre" autocomplete="given-name" required value="${esc(entrada.nombre)}"><small>Así te saludan en la tienda al ponerte el sello.</small></label>
-      <label>Tu teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(entrada.telefono)}"><small>El mismo con el que haces tus pedidos: así se sellan solos al recogerlos.</small></label>
-      <label>Elige un PIN de 4 cifras<input class="codigo-sms" name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" required><small>Solo para entrar desde otro móvil. En este ya no te lo pediremos.</small></label>
+      <label>Tu correo<input name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required value="${esc(entrada.correo)}"></label>
+      <label>Una contraseña<input name="clave" type="password" autocomplete="new-password" required minlength="4"><small>Mínimo 4 caracteres. En este móvil no te la volveremos a pedir.</small></label>
       <label class="trampa" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
       <p class="error" id="error-t" hidden></p></form>`;
     pie.innerHTML = `<button class="btn" type="submit" form="form-t">Crear mi tarjeta</button><button class="boton-texto" type="button" data-t="volver">¿Ya tienes la tarjeta? Entra</button>`;
   }
   if (pasoT === 'volver') {
     dentro.innerHTML = `<form class="form-pedido" id="form-t" novalidate>
-      <p class="paso-txt" style="margin:0">Con tu teléfono y tu PIN.</p>
-      <label>Tu teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(entrada.telefono)}"></label>
-      <label>Tu PIN<input class="codigo-sms" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" required><small>¿No te acuerdas? Pregúntalo en la tienda.</small></label>
+      <p class="paso-txt" style="margin:0">Con tu correo y tu contraseña.</p>
+      <label>Tu correo<input name="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required value="${esc(entrada.correo)}"></label>
+      <label>Tu contraseña<input name="clave" type="password" autocomplete="current-password" required><small>¿La has olvidado? Pídela en la tienda y te ponen una nueva.</small></label>
       <p class="error" id="error-t" hidden></p></form>`;
     pie.innerHTML = `<button class="btn" type="submit" form="form-t">Entrar</button><button class="boton-texto" type="button" data-t="entrar">No la tengo: crearla</button>`;
   }
@@ -1643,7 +1644,7 @@ function pintarTarjeta(nuevos = 0) {
       ctDorso(t.sellos, nuevos) +
       `<p class="t-cuenta">Llevas ${t.sellos} de ${TC.sellos} sellos<small>${llena ? 'Cuando te den el regalo, la tarjeta empieza de nuevo.' : falta === 1 ? '¡Te falta uno para tu regalo!' : `Te faltan ${falta} para tu regalo.`}</small></p>
       <div class="t-barra" aria-hidden="true"><i style="width:${t.sellos / TC.sellos * 100}%"></i></div>
-      <div class="t-codigo"><small>Tu código para el mostrador</small><b>${esc(t.codigo)}</b><span>Al recoger un pedido hecho con el ${esc(telBonito(t.telefono))} no hace falta: el sello se pone solo.</span></div>
+      <div class="t-codigo"><small>Tu código para el mostrador</small><b>${esc(t.codigo)}</b><span>Si pides desde aquí con tu tarjeta abierta no hace falta: el sello se pone solo al recogerlo.</span></div>
       ${hist.length ? `<p class="t-hist-t">Tus últimos sellos</p><ul class="t-hist">${hist.map(h => `<li><span>${h.tipo === 'regalo' ? 'Regalo entregado' : 'Sello · ' + esc(h.como)}</span><span>${fechaT(h.f)}</span></li>`).join('')}</ul>` : ''}
       ${t.regalos ? `<p class="paso-txt" style="margin-top:12px">Regalos que llevas: ${t.regalos}.</p>` : ''}`;
     pie.innerHTML = `<button class="btn" type="button" id="t-a-pedir">Pedir para recoger</button><button class="boton-texto" type="button" id="salir-t">Salir de mi tarjeta</button>`;
@@ -1653,24 +1654,27 @@ function pintarTarjeta(nuevos = 0) {
 function errorT(txt, campo) { const e = $('#error-t'); e.textContent = txt; e.hidden = false; if (campo) campo.focus(); }
 function enviarT(e) {
   e.preventDefault(); const f = e.target;
-  entrada.telefono = f.telefono.value; if (f.nombre) entrada.nombre = f.nombre.value.trim();
-  const telOk = /^[6789]\d{8}$/.test(T.tel(entrada.telefono)), pin = f.pin.value.trim();
+  entrada.correo = f.correo.value.trim(); if (f.nombre) entrada.nombre = f.nombre.value.trim();
+  const correoOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entrada.correo), clave = f.clave.value;
   if (pasoT === 'entrar') {
     if (f.web.value) return;
     if (!entrada.nombre) return errorT('Falta tu nombre.', f.nombre);
-    if (!telOk) return errorT('Revisa el teléfono: tiene que tener 9 cifras.', f.telefono);
-    if (!/^\d{4}$/.test(pin)) return errorT('El PIN son 4 cifras.', f.pin);
-    if (!T.crear(entrada.nombre, entrada.telefono, pin)) { irT('volver'); return errorT('Ese teléfono ya tiene tarjeta. Entra con tu PIN.', $('#form-t').pin); }
+    if (!correoOk) return errorT('Revisa el correo.', f.correo);
+    if (clave.length < 4) return errorT('La contraseña, mínimo 4 caracteres.', f.clave);
+    if (!T.crear(entrada.nombre, entrada.correo, clave)) { irT('volver'); return errorT('Ese correo ya tiene tarjeta. Entra con tu contraseña.', $('#form-t').clave); }
     entrar(true);
   } else if (pasoT === 'volver') {
-    if (!telOk) return errorT('Revisa el teléfono: tiene que tener 9 cifras.', f.telefono);
-    if (!T.comprobar(entrada.telefono, pin)) return errorT('El teléfono o el PIN no coinciden. Si no te acuerdas del PIN, pregúntalo en la tienda.', f.pin);
+    if (!correoOk) return errorT('Revisa el correo.', f.correo);
+    if (!T.comprobar(entrada.correo, clave)) return errorT('El correo o la contraseña no coinciden. Si la has olvidado, pídela en la tienda.', f.clave);
     entrar();
   }
 }
+/* entra; si viene de «Hacérmela» tras un pedido, ese pedido queda unido a la tarjeta */
 function entrar(nueva) {
-  T.entrar(entrada.telefono); const t = T.sesion(); vistosSellos = t.sellos;
-  entrada = { telefono: '', nombre: '' };
+  T.entrar(entrada.correo); const t = T.sesion(); vistosSellos = t.sellos;
+  if (entrada.pedido) { try { const l = JSON.parse(localStorage.getItem('macadamia-pedidos') || '[]'), p = l.find(x => x.num === entrada.pedido); if (p && !p.tarjeta) { p.tarjeta = t.correo; localStorage.setItem('macadamia-pedidos', JSON.stringify(l)); } } catch (e) {} }
+  entrada = { correo: '', nombre: '' };
+  if (volverAPedido) { cerrarTarjeta(); pintarPedido(); pintarFideliza(); avisar('Hola, ' + t.nombre.split(' ')[0] + ': este pedido te suma un sello'); return; }
   irT('tarjeta'); pintarFideliza(); avisar(nueva ? 'Tarjeta creada. ¡Bienvenido a Cliente Cremoso!' : 'Hola de nuevo, ' + t.nombre.split(' ')[0]);
 }
 $('#cajon-t').addEventListener('click', e => {
@@ -1692,8 +1696,8 @@ addEventListener('storage', e => {
   pintarFideliza(nuevos); if (!$('#cajon-t').hidden && pasoT === 'tarjeta') pintarTarjeta(nuevos);
 });
 /* en el pedido: aviso de que suma sello */
-function avisoSello(telefono) {
-  const t = T.de(telefono); if (!t) return '';
+function avisoSello() {
+  const t = T.sesion(); if (!t) return `<p class="suma-sello"><span class="ct-hueco"></span><span>¿Tienes la tarjeta ${esc(TC.nombre)}? <button type="button" class="boton-texto" id="entrar-desde-pedido" style="padding:0">Entra</button> y este pedido te suma un sello.</span></p>`;
   return `<p class="suma-sello"><span class="ct-hueco lleno"><span class="marca"></span></span><span>Este pedido suma un sello a tu tarjeta ${esc(TC.nombre)} (llevas ${t.sellos} de ${TC.sellos}).</span></p>`;
 }
 pintarFideliza();
