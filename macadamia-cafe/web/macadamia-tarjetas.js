@@ -1,8 +1,8 @@
 /* Tarjeta «Cliente Cremoso» de Macadamia: lo comparten la web y el panel.
    Demostración: las tarjetas se guardan en este navegador (localStorage).
-   En la versión de verdad viven en una base de datos y el cliente entra con su cuenta de Google o Apple,
-   o con un código a su correo. Sin SMS: no le cuesta nada al negocio (Jose, 19/12/2026).
-   El teléfono se pide una vez, solo para enlazar sus pedidos.
+   En la versión de verdad viven en la base de datos de su web, en su propia cuenta de Cloudflare.
+   Sin SMS, sin correos y sin verificar nada (Jose, 19/12/2026): nombre, teléfono y un PIN de 4 cifras
+   que elige el cliente, solo para volver a entrar desde otro móvil (en la de verdad, el PIN se guarda cifrado).
 
    Cómo se sella (lo más sencillo):
    - al pulsar «Recogido» en el panel, si ese teléfono tiene tarjeta, el sello se pone solo;
@@ -17,15 +17,15 @@
   const nuevoCodigo = todas => { const usados = new Set(Object.values(todas).map(t => t.codigo)); let c; do { c = Array.from({ length: 4 }, () => LETRAS[Math.floor(Math.random() * LETRAS.length)]).join(''); } while (usados.has(c)); return c; };
   const ahora = () => new Date().toISOString();
 
-  /* crea la tarjeta de una cuenta (google:…, apple:…, correo:…). Si ese teléfono ya es de otra cuenta, null */
-  function crear(nombre, telefono, cuenta) {
+  /* crea la tarjeta; si ese teléfono ya tiene una, null */
+  function crear(nombre, telefono, pin) {
     const t = tel(telefono), todas = leer();
-    if (todas[t] && todas[t].cuenta && todas[t].cuenta !== cuenta) return null;
-    if (!todas[t]) todas[t] = { nombre: String(nombre || '').trim(), telefono: t, cuenta, codigo: nuevoCodigo(todas), sellos: 0, regalos: 0, creada: ahora(), historial: [] };
-    else { todas[t].cuenta = cuenta; if (nombre) todas[t].nombre = String(nombre).trim(); }
+    if (todas[t]) return null;
+    todas[t] = { nombre: String(nombre || '').trim(), telefono: t, pin: String(pin), codigo: nuevoCodigo(todas), sellos: 0, regalos: 0, creada: ahora(), historial: [] };
     guardar(todas); return todas[t];
   }
-  const porCuenta = c => Object.values(leer()).find(t => t.cuenta === c) || null;
+  /* volver a entrar: teléfono + PIN */
+  const comprobar = (telefono, pin) => { const t = leer()[tel(telefono)]; return t && t.pin === String(pin) ? t : null; };
   const de = telefono => leer()[tel(telefono)] || null;
   const porCodigo = c => { const q = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return Object.values(leer()).find(t => t.codigo === q) || null; };
   /* busca por código (4 letras) o por teléfono (9 cifras) */
@@ -37,10 +37,10 @@
   const quitarSello = (telefono, como) => cambiar(telefono, t => { if (t.sellos <= 0) return; t.sellos--; t.historial.unshift({ f: ahora(), tipo: 'quitado', como }); });
   const canjear = telefono => cambiar(telefono, t => { if (t.sellos < conf().sellos) return; t.sellos = 0; t.regalos++; t.historial.unshift({ f: ahora(), tipo: 'regalo', como: 'Regalo entregado' }); });
 
-  /* sesión en la web (en la de verdad, tras entrar con Google, Apple o el código del correo) */
+  /* sesión en la web: se queda abierta en ese móvil */
   const sesion = () => { const t = localStorage.getItem(KS); return t ? de(t) : null; };
   const entrar = telefono => localStorage.setItem(KS, tel(telefono));
   const salir = () => localStorage.removeItem(KS);
 
-  window.MACA_TARJETAS = { conf, tel, leer, crear, porCuenta, de, porCodigo, buscar, sellar, quitarSello, canjear, sesion, entrar, salir, CLAVE: K, CLAVE_SESION: KS };
+  window.MACA_TARJETAS = { conf, tel, leer, crear, comprobar, de, porCodigo, buscar, sellar, quitarSello, canjear, sesion, entrar, salir, CLAVE: K, CLAVE_SESION: KS };
 })();
