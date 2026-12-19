@@ -1585,7 +1585,7 @@ const T = window.MACA_TARJETAS, TC = T.conf();
 const fechaT = iso => { const f = new Date(iso); return f.getDate() + ' de ' + MESES[f.getMonth()]; };
 const premioTxt = TC.premio;
 /* dibuja la tarjeta: cara (logo) o dorso (sellos). nuevos = cuántos de los últimos salen con animación */
-function ctFrente() { return `<div class="ct ct-frente" aria-hidden="true"><img class="masc" src="web/marca/mascota-pegatina.svg" alt=""><img class="palabra" src="web/marca/palabra-vino.svg" alt=""><span class="cafe">CAFÉ</span><div class="ct-goteo"></div></div>`; }
+function ctFrente() { return `<div class="ct ct-frente" aria-hidden="true"><img class="masc" src="web/marca/mascota-tarjeta.svg" alt=""><img class="palabra" src="web/marca/palabra-vino.svg" alt=""><span class="cafe">CAFÉ</span><div class="ct-goteo"></div></div>`; }
 function ctDorso(n, nuevos = 0) {
   const h = Array.from({ length: TC.sellos }, (_, i) => `<span class="ct-hueco${i < n ? ' lleno' : ''}${i === TC.sellos - 1 ? ' premio' : ''}${i < n && i >= n - nuevos ? ' nuevo' : ''}">${i < n ? '<span class="marca"></span>' : ''}</span>`).join('');
   return `<div class="ct ct-dorso" role="img" aria-label="Tarjeta ${esc(TC.nombre)}: ${n} de ${TC.sellos} sellos"><div class="ct-in"><h3>${esc(TC.nombre)}</h3><div class="ct-huecos">${h}</div></div><p class="regla">Con ${TC.sellos} sellos te regalamos ${esc(premioTxt)}.</p></div>`;
