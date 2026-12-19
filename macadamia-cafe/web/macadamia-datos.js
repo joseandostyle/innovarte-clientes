@@ -43,6 +43,12 @@ window.MACA_BASE = {
     cerrados: ['2026-12-25', '2027-01-01'], // los marca el panel (la cafetería cierra esos días)
     pago: 'Pagas al recogerlo, en la tienda (efectivo o tarjeta).'
   },
+  // tarjeta de fidelización (la de la tarjeta de papel de Rubén). Reglas POR CONFIRMAR con Macadamia
+  tarjeta: {
+    nombre: 'Cliente Cremoso',
+    sellos: 10,
+    premio: 'un café o un producto artesanal, a elegir'
+  },
   opiniones: [
     { texto: 'Un buen lugar para desayunar a pocos pasos del centro de Elche. Personal muy atento y rápido.', quien: 'Laura L.', donde: 'cafe' },
     { texto: 'Pedimos tostada de atún, tomate y aguacate, con un pan crujiente, y un cruasán relleno de crema de pistacho espectacular.', quien: 'Yasmina M.', donde: 'cafe' },

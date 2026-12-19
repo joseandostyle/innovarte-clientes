@@ -81,6 +81,34 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 .obrador li i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--caramelo);border-radius:6px}
 .obrador li b{font-family:'Bagel';font-weight:400;font-size:22px;text-align:right}
 @media (max-width:899px){.obrador li{grid-template-columns:minmax(0,1fr) 70px 32px}}
+.t-busca{background:var(--papel);border-radius:16px;padding:18px;display:grid;gap:12px;margin-bottom:14px}
+.t-busca h2{font-size:26px}
+.t-busca p{font-weight:600;font-size:15px;color:var(--suave)}
+.t-busca form{display:flex;gap:8px}
+.t-busca input{flex:1;min-width:0;min-height:58px;border-radius:12px;border:2px solid var(--linea);background:#fff;padding:0 14px;font-family:'Bagel';font-size:30px;letter-spacing:.12em;text-transform:uppercase}
+.t-busca input::placeholder{font-family:'Quicksand';font-size:16px;letter-spacing:0;text-transform:none;font-weight:600}
+.t-ficha{background:var(--papel);border-radius:16px;padding:18px;margin-bottom:14px;display:grid;gap:12px;border-left:6px solid var(--cacao)}
+.t-ficha .quien{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.t-ficha .quien b{font-family:'Bagel';font-weight:400;font-size:30px;line-height:1}
+.t-ficha .quien span{font-weight:700;color:var(--suave)}
+.huecos{display:grid;grid-template-columns:repeat(10,minmax(0,46px));gap:6px}
+.huecos i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px var(--cacao)}
+.huecos i.si{background:var(--cacao) url(../web/marca/mascota-linea-crema.svg) 50% 20%/185% auto no-repeat;box-shadow:inset 0 0 0 3px var(--cacao),inset 0 0 0 4.5px #F6D9DF}
+.huecos i.nuevo{animation:sellar .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes sellar{0%{transform:scale(1.8) rotate(-18deg);opacity:0}100%{transform:none;opacity:1}}
+.t-ficha .acc{display:flex;gap:8px;flex-wrap:wrap}
+.t-ficha .acc .btn{min-height:56px;font-size:17px;padding:0 24px}
+.t-ficha .acc .btn.verde{background:var(--verde)}
+.t-ficha .acc .claro2{min-height:56px;border-radius:12px;border:2px solid var(--linea);background:transparent;font-weight:700;padding:0 16px}
+.t-ficha .regalo{background:#EEF3E2;border-radius:10px;padding:10px 12px;font-weight:700}
+.t-ficha .no{font-weight:700}
+.t-lista .fila{grid-template-columns:minmax(0,1fr) 150px 90px 120px}
+.t-lista .fila.cab-t{font-weight:700;font-size:13.5px;color:var(--suave);padding-block:8px}
+.t-lista .fila button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:899px){.huecos{grid-template-columns:repeat(5,minmax(0,46px))}.t-lista .fila{grid-template-columns:minmax(0,1fr) 60px 70px}.t-lista .fila .tel{display:none}}
+.ped .tarj{display:inline-flex;gap:6px;align-items:center;background:var(--rosa);border-radius:8px;padding:3px 8px;font-size:13.5px;font-weight:700;margin-top:4px}
+.ped .tarj.lleno{background:#EEF3E2}
+.ped .acc button.verde{background:var(--verde)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--hondo);color:var(--papel);padding:12px 18px;border-radius:12px;font-weight:700;transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:899px){
@@ -101,17 +129,20 @@ main{padding:18px 20px 60px;max-width:1200px;margin:0 auto}
 </header>
 <nav class="pest" aria-label="Secciones del panel">
   <button type="button" data-p="pedidos" aria-pressed="true">Pedidos<span class="n" id="n-nuevos" hidden>0</span></button>
+  <button type="button" data-p="tarjetas" aria-pressed="false">Tarjetas Cliente Cremoso</button>
   <button type="button" data-p="productos" aria-pressed="false">Qué queda hoy y precios</button>
   <button type="button" data-p="ajustes" aria-pressed="false">Días cerrados y aviso</button>
 </nav>
 <main>
   <p class="aviso-demo">Demostración: el panel lee los pedidos hechos en la web desde este mismo navegador. En la versión de verdad llegan al móvil de la tienda en cuanto se hacen.</p>
   <section id="p-pedidos"></section>
+  <section id="p-tarjetas" hidden></section>
   <section id="p-productos" hidden></section>
   <section id="p-ajustes" hidden></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script src="../web/macadamia-datos.js"></script>
+<script src="../web/macadamia-tarjetas.js"></script>
 <script>
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -122,12 +153,13 @@ const guardarExtra = () => localStorage.setItem('macadamia-datos', JSON.stringif
 let tt; const avisar = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 1600); };
 const leerPedidos = () => { try { return JSON.parse(localStorage.getItem('macadamia-pedidos') || '[]'); } catch (e) { return []; } };
 const guardarPedidos = l => localStorage.setItem('macadamia-pedidos', JSON.stringify(l));
+const T = window.MACA_TARJETAS, TC = T.conf();
 const clave = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const fechaCorta = k => { const [y, m, d] = k.split('-').map(Number); const f = new Date(y, m - 1, d); return k === clave(new Date()) ? 'Hoy' : DIAS[f.getDay()] + ' ' + d + '/' + m; };
 
 /* pestañas */
-$$('.pest button').forEach(b => b.addEventListener('click', () => { $$('.pest button').forEach(x => x.setAttribute('aria-pressed', x === b)); ['pedidos', 'productos', 'ajustes'].forEach(p => $('#p-' + p).hidden = p !== b.dataset.p); }));
+$$('.pest button').forEach(b => b.addEventListener('click', () => { $$('.pest button').forEach(x => x.setAttribute('aria-pressed', x === b)); ['pedidos', 'tarjetas', 'productos', 'ajustes'].forEach(p => $('#p-' + p).hidden = p !== b.dataset.p); }));
 
 /* pedidos */
 const ESTADOS = [['nuevo', 'Nuevos', '#C98A4B', 'Empezar'], ['preparando', 'Preparando', '#B9A23A', 'Está listo'], ['listo', 'Listos para recoger', '#6E8A34', 'Recogido'], ['recogido', 'Recogidos', '#B9969B', null]];
@@ -145,6 +177,12 @@ function obrador(lista) {
   return `<div class="obrador"><h2>Para el obrador, ${fechaCorta(dia).toLowerCase()}</h2><p>Lo que falta por entregar ese día, sumando las cajas.</p>
     <ul>${filas.map(([n, c]) => `<li><span>${esc(n)}</span><i style="--w:${Math.round(c / max * 100)}%"></i><b>${c}</b></li>`).join('')}</ul></div>`;
 }
+/* la tarjeta del cliente en cada pedido */
+function insignia(p) {
+  const t = T.de(p.telefono); if (!t) return '';
+  if (t.sellos >= TC.sellos) return `<span class="tarj lleno">${esc(TC.nombre)}: tarjeta llena, tiene regalo</span>`;
+  return `<span class="tarj">${esc(TC.nombre)}: ${t.sellos}/${TC.sellos}${p.sellado ? ' (sellado)' : p.estado !== 'recogido' ? ' · se sella al recoger' : ''}</span>`;
+}
 function pintarPedidos() {
   const lista = leerPedidos(), z = $('#p-pedidos');
   const nuevos = lista.filter(p => p.estado === 'nuevo').length;
@@ -159,20 +197,65 @@ function pintarPedidos() {
     <div class="columnas">${ESTADOS.map(([e, t, c, sig]) => { const ps = filtrados.filter(p => p.estado === e); return `<div class="col"><h2>${t} <span>${ps.length}</span></h2>${ps.map(p => `
       <article class="ped" style="--c:${c}"><div class="arr"><span class="num">${esc(p.num)}</span><span class="hora">${fechaCorta(p.recogida.dia)}, ${esc(p.recogida.hora)}</span></div>
         <p class="quien">${esc(p.nombre)}, <a href="tel:${esc(p.telefono.replace(/\s/g, ''))}">${esc(p.telefono)}</a></p>
+        ${insignia(p)}
         <ul>${p.lineas.map(l => `<li>${l.n} × ${esc(l.nombre)}</li>`).join('')}</ul>
         ${p.nota ? `<p class="nota">${esc(p.nota)}</p>` : ''}
         <div class="tot"><span>A cobrar</span><span>${eur(p.total)}</span></div>
-        <div class="acc">${sig ? `<button type="button" data-avanza="${esc(p.num)}">${sig}</button>` : ''}${e !== 'nuevo' ? `<button type="button" class="claro" data-atras="${esc(p.num)}" aria-label="Volver al paso anterior">Atrás</button>` : ''}</div>
+        <div class="acc">${sig ? `<button type="button" data-avanza="${esc(p.num)}">${sig}</button>` : ''}${(() => { const t = T.de(p.telefono); return t && t.sellos >= TC.sellos && e !== 'nuevo' ? `<button type="button" class="verde" data-regalo="${esc(t.telefono)}">Dar el regalo</button>` : ''; })()}${e !== 'nuevo' ? `<button type="button" class="claro" data-atras="${esc(p.num)}" aria-label="Volver al paso anterior">Atrás</button>` : ''}</div>
       </article>`).join('') || '<p class="vacio">Ninguno.</p>'}</div>`; }).join('')}</div>`;
 }
 $('#p-pedidos').addEventListener('click', e => {
   const d = e.target.closest('[data-d]'); if (d) { diaFiltro = d.dataset.d; pintarPedidos(); return; }
+  const g = e.target.closest('[data-regalo]'); if (g) { darRegalo(g.dataset.regalo); return; }
   const a = e.target.closest('[data-avanza]'), r = e.target.closest('[data-atras]'); if (!a && !r) return;
   const lista = leerPedidos(), p = lista.find(x => x.num === (a || r).dataset[a ? 'avanza' : 'atras']); if (!p) return;
   const i = ESTADOS.findIndex(x => x[0] === p.estado); p.estado = ESTADOS[Math.max(0, Math.min(3, i + (a ? 1 : -1)))][0];
-  guardarPedidos(lista); pintarPedidos();
+  /* el sello se pone solo al recoger (y se quita si se deshace) */
+  let msg = '';
+  const t = T.de(p.telefono);
+  if (t && p.estado === 'recogido' && !p.sellado) {
+    if (t.sellos >= TC.sellos) msg = `${t.nombre} tiene la tarjeta llena: dale su regalo`;
+    else { const n = T.sellar(p.telefono, 'pedido ' + p.num); p.sellado = true; msg = `Recogido. Sello para ${n.nombre}: ${n.sellos} de ${TC.sellos}` + (n.sellos >= TC.sellos ? '. ¡Tarjeta llena!' : ''); }
+  } else if (p.sellado && p.estado !== 'recogido') { T.quitarSello(p.telefono, 'deshecho ' + p.num); p.sellado = false; msg = 'Sello quitado'; }
+  guardarPedidos(lista); pintarPedidos(); pintarTarjetas(); if (msg) avisar(msg);
 });
-addEventListener('storage', e => { if (e.key === 'macadamia-pedidos') { pintarPedidos(); avisar('Ha entrado un pedido'); } });
+addEventListener('storage', e => { if (e.key === 'macadamia-pedidos') { pintarPedidos(); avisar('Ha entrado un pedido'); } if (e.key === T.CLAVE) { pintarPedidos(); pintarTarjetas(); } });
+
+/* tarjetas: buscar por código o teléfono, sellar y dar el regalo */
+let tSel = null, tNuevo = false;
+const telB = t => String(t).replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4');
+const fechaL = iso => { const f = new Date(iso); return f.getDate() + '/' + (f.getMonth() + 1); };
+function darRegalo(tel) { const t = T.canjear(tel); if (!t) return; tSel = t.telefono; avisar(`Regalo entregado a ${t.nombre}. Su tarjeta empieza de nuevo`); pintarPedidos(); pintarTarjetas(); }
+function pintarTarjetas(conservar) {
+  const todas = Object.values(T.leer()).sort((a, b) => ((b.historial[0] || {}).f || b.creada).localeCompare((a.historial[0] || {}).f || a.creada));
+  const t = tSel ? T.de(tSel) : null, q = conservar ? $('#t-q').value : (t ? t.codigo : '');
+  let ficha = '';
+  if (t) {
+    const llena = t.sellos >= TC.sellos;
+    ficha = `<div class="t-ficha"><div class="quien"><b>${esc(t.nombre)}</b><span>${esc(t.codigo)} · ${esc(telB(t.telefono))}</span></div>
+      <div class="huecos" aria-label="${t.sellos} de ${TC.sellos} sellos">${Array.from({ length: TC.sellos }, (_, i) => `<i class="${i < t.sellos ? 'si' : ''}${tNuevo && i === t.sellos - 1 ? ' nuevo' : ''}"></i>`).join('')}</div>
+      <p style="font-weight:700">${t.sellos} de ${TC.sellos} sellos${t.regalos ? ` · regalos dados: ${t.regalos}` : ''}</p>
+      ${llena ? `<p class="regalo">Tarjeta llena: le toca ${esc(TC.premio)}.</p>` : ''}
+      <div class="acc">${llena ? `<button class="btn verde" type="button" data-regalo="${t.telefono}">Dar el regalo</button>` : `<button class="btn" type="button" id="t-sellar">Poner un sello</button>`}${t.sellos ? `<button class="claro2" type="button" id="t-quitar">Quitar uno (error)</button>` : ''}</div></div>`;
+  } else if (conservar && q.trim().length >= 4) ficha = `<div class="t-ficha"><p class="no">No hay ninguna tarjeta con «${esc(q)}». Revisa las letras o búscala por el teléfono.</p></div>`;
+  $('#p-tarjetas').innerHTML = `<div class="t-busca"><h2>Poner un sello</h2>
+      <p>Al recoger un pedido no hace falta: al pulsar «Recogido» el sello se pone solo. Para una compra en el mostrador, teclea el código de 4 letras que enseña el cliente en su móvil (o su teléfono).</p>
+      <form id="t-form"><input id="t-q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código o teléfono" value="${esc(q)}" aria-label="Código de la tarjeta o teléfono"><button class="btn" type="submit">Buscar</button></form></div>
+    ${ficha}
+    <div class="tabla t-lista"><div class="fila cab-t"><span>Clientes con tarjeta (${todas.length})</span><span class="tel">Teléfono</span><span>Sellos</span><span>Última vez</span></div>
+    ${todas.map(c => `<div class="fila"><span><button type="button" data-ver="${c.telefono}">${esc(c.nombre)}</button> <small>${esc(c.codigo)}</small></span><span class="tel">${esc(telB(c.telefono))}</span><span><b>${c.sellos}/${TC.sellos}</b></span><span><small>${fechaL((c.historial[0] || {}).f || c.creada)}</small></span></div>`).join('') || '<div class="fila"><span class="vacio">Todavía nadie. Los clientes se hacen la tarjeta en la web, con su teléfono.</span></div>'}</div>`;
+  tNuevo = false;
+  if (conservar) { const i = $('#t-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+}
+function buscarT(q) { const t = T.buscar(q); tSel = t ? t.telefono : null; pintarTarjetas(true); }
+$('#p-tarjetas').addEventListener('submit', e => { e.preventDefault(); buscarT($('#t-q').value); });
+$('#p-tarjetas').addEventListener('input', e => { if (e.target.id !== 't-q') return; const v = e.target.value.replace(/\s/g, ''); if (/^[A-Za-z0-9]{4}$/.test(v) || /^\d{9}$/.test(v)) buscarT(e.target.value); });
+$('#p-tarjetas').addEventListener('click', e => {
+  const v = e.target.closest('[data-ver]'); if (v) { tSel = v.dataset.ver; pintarTarjetas(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const g = e.target.closest('[data-regalo]'); if (g) { darRegalo(g.dataset.regalo); return; }
+  if (e.target.id === 't-sellar') { const t = T.sellar(tSel, 'mostrador'); tNuevo = true; pintarTarjetas(); pintarPedidos(); avisar(`Sello para ${t.nombre}: ${t.sellos} de ${TC.sellos}` + (t.sellos >= TC.sellos ? '. ¡Tarjeta llena!' : '')); }
+  if (e.target.id === 't-quitar') { T.quitarSello(tSel, 'corregido en tienda'); pintarTarjetas(); pintarPedidos(); avisar('Sello quitado'); }
+});
 
 /* productos: queda / no queda y precio */
 function pintarProductos() {
@@ -210,7 +293,7 @@ $('#p-ajustes').addEventListener('click', e => {
   if (e.target.id === 'guardar-aviso') { extra.aviso = { activo: $('#aviso-on').checked, texto: $('#aviso-txt').value.trim() }; guardarExtra(); avisar('Aviso guardado'); }
 });
 
-pintarPedidos(); pintarProductos(); pintarAjustes();
+pintarPedidos(); pintarTarjetas(); pintarProductos(); pintarAjustes();
 </script>
 </body>
 </html>
