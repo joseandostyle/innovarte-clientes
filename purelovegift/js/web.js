@@ -163,7 +163,10 @@ if (busca) { const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '
 if (!quieto) {
   raiz.classList.add('anima');
   const ancha = matchMedia('(min-width:760px)');
-  $$('[data-fija]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(), a = 'letras' in el.dataset ? innerHeight * .55 : 0; if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((a - r.top) / Math.max(1, r.height - innerHeight + a)).toFixed(4)); }));
+  /* titulares de letras: se montan solos una vez, al llegar */
+  const lee = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.closest('[data-letras]').classList.add('vista'); lee.unobserve(e.target); } }), { threshold: .4 });
+  $$('[data-letras] h2').forEach(h => lee.observe(h));
+  $$('[data-fija]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre(-r.top / Math.max(1, r.height - innerHeight)).toFixed(4)); }));
   $$('[data-sigue],[data-escena]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4)); }));
   const cs = $$('[data-centro]'); if (cs.length) tareas.push(() => cs.forEach(el => { const r = el.getBoundingClientRect(), d = ancha.matches ? Math.abs(r.left + r.width / 2 - innerWidth / 2) / innerWidth : Math.abs(r.top + r.height * .4 - innerHeight / 2) / innerHeight; el.classList.toggle('en-centro', d < .3 && r.top < innerHeight && r.bottom > 0); }));
   let pide = 0; const todo = () => { pide = 0; tareas.forEach(f => f()); }, avisa = () => { pide ||= requestAnimationFrame(todo); };

@@ -75,11 +75,12 @@ mark{background:#F6D25A;color:#3A2204;padding:.05em .35em;border-radius:3px;whit
 
 @media(max-width:759px){.cabecera .marca{width:min-content;min-width:5.2em;line-height:.95;white-space:normal;font-size:1.25rem}.hero-caja{--w:122vw;--b:5svh}.hero-texto{top:14svh}.hero h1{font-size:clamp(2.7rem,14vw,4.4rem)}.hero .n1{width:88vw;left:-34vw;bottom:-1svh}.hero .n2{width:84vw;right:-36vw;bottom:0}.hero .n3{width:112vw;left:-6vw;bottom:-6svh}.hero .n4{bottom:36svh}.hero .sello{bottom:calc(5svh + 34px);right:auto;left:16px}.mundo .n1,.mundo .n2,.mundo .n3{min-width:0;width:82vw}.mundo .n1{bottom:-12vw}.mundo .n2{right:-34vw;bottom:-14vw}.mundo .n3{bottom:-22vw}}
 /* 2. titular que se monta letra a letra entre nubes */
-.reino{position:relative;background:linear-gradient(#FFD5E0,#FEEFF3 18%,#FEEFF3 60%,#FAD9E4)}.anima .reino{height:250svh}
-.reino-fijo{position:relative;min-height:80svh;display:grid;place-content:center;text-align:center;padding:90px var(--margen);overflow:clip}.anima .reino-fijo{position:sticky;top:0;height:100svh}
+.reino{position:relative;background:linear-gradient(#FFD5E0,#FEEFF3 18%,#FEEFF3 60%,#FAD9E4)}
+.reino-fijo{position:relative;min-height:74svh;display:grid;place-content:center;text-align:center;padding:90px var(--margen);overflow:clip}
 .reino h2{font:400 clamp(3rem,10.6vw,10.5rem)/.98 Shrikhand,Georgia,serif;letter-spacing:-.015em;color:var(--rojo);margin:16px 0 22px}.reino .marca{color:var(--vino);font-size:1.7rem}.reino p:last-of-type{font-weight:700;font-size:clamp(1.05rem,.9rem + .7vw,1.4rem)}
 .pl{display:inline-block;white-space:nowrap}.le{display:inline-block}
-.anima [data-letras] .le{--t:clamp(0,(var(--p,0) - var(--u))*3.6,1);opacity:var(--t);transform:translate(calc((1 - var(--t))*var(--x)),calc((1 - var(--t))*var(--y))) rotate(calc((1 - var(--t))*var(--r)));filter:blur(calc((1 - var(--t))*12px))}
+.anima [data-letras] .le{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:blur(12px)}
+.anima [data-letras].vista .le{opacity:1;transform:none;filter:none;transition:opacity .45s,transform .8s var(--sale),filter .6s;transition-delay:calc(var(--u)*1.3s)}
 .reino .n1{width:max(46vw,340px);left:-12vw;top:12%;transform:translateX(calc(var(--p,0)*38vw))}.reino .n2{width:max(40vw,300px);right:-10vw;top:58%;transform:translateX(calc(var(--p,0)*-46vw))}.reino .n3{width:max(30vw,240px);right:4vw;top:2%;transform:translateX(calc(var(--p,0)*22vw))}
 
 /* 3. el mundo */
