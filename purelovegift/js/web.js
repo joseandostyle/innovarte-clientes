@@ -156,6 +156,26 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-punt
 /* carrusel */
 const carril = $('[data-carril]');
 if (carril) { const fl = $$('[data-lado]'), pon = () => { fl[0].disabled = carril.scrollLeft < 8; fl[1].disabled = carril.scrollLeft > carril.scrollWidth - carril.clientWidth - 8; }; fl.forEach(b => b.onclick = () => carril.scrollBy({ left: b.dataset.lado * Math.max(300, carril.clientWidth * .6), behavior: quieto ? 'instant' : 'smooth' })); carril.addEventListener('scroll', pon, { passive: true }); pon(); }
+/* dedicatorias: un montón que se pasa con el dedo o con las flechas */
+const pila = $('[data-pila]');
+if (pila) {
+  const zona = $('.notas', pila), todas = $$('.nota-carta', pila); let orden = [...todas], ocupada = false, x0 = null, y0 = 0, dx = 0, movida = false;
+  pila.classList.add('baraja');
+  const mueve = (c, v) => { c.style.setProperty('--dx', v + 'px'); c.style.setProperty('--dg', (Math.max(-14, Math.min(14, v * .04))) + 'deg'); };
+  const coloca = () => { orden.forEach((c, i) => { c.style.setProperty('--pos', i); c.inert = i > 0; }); $('output', pila).textContent = `${todas.indexOf(orden[0]) + 1} de ${todas.length}`; };
+  const fuera = () => zona.clientWidth / 2 + orden[0].offsetWidth / 2 + 40;
+  const pasa = (paso, lado = paso > 0 ? -1 : 1) => { if (ocupada) return; ocupada = true; const t = quieto ? 0 : 260;
+    if (paso > 0) { const c = orden[0]; mueve(c, lado * fuera()); setTimeout(() => { orden.push(orden.shift()); coloca(); mueve(c, 0); ocupada = false; }, t); }
+    else { const c = orden[orden.length - 1]; mueve(c, -fuera()); setTimeout(() => { orden.unshift(orden.pop()); coloca(); mueve(c, 0); ocupada = false; }, t); } };
+  $$('[data-pasa]', pila).forEach(b => b.onclick = () => pasa(+b.dataset.pasa));
+  zona.addEventListener('dragstart', e => e.preventDefault());
+  zona.addEventListener('pointerdown', e => { if (ocupada || e.button) return; x0 = e.clientX; y0 = e.clientY; dx = 0; movida = false; });
+  addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; if (!movida && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { movida = true; orden[0].classList.add('cogida'); } if (movida) mueve(orden[0], dx); });
+  const suelta = e => { if (x0 === null) return; x0 = null; orden[0].classList.remove('cogida'); if (!movida) return; if (e.type === 'pointerup' && Math.abs(dx) > 60) pasa(1, Math.sign(dx)); else mueve(orden[0], 0); };
+  addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+  zona.addEventListener('click', e => { if (movida) { e.preventDefault(); e.stopPropagation(); movida = false; } }, true);
+  coloca();
+}
 /* buscador de la tienda */
 const busca = $('[data-busca]');
 if (busca) { const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), va = () => { const q = llano(busca.q.value.trim()); let n = 0; $$('[data-resultados] .tarjeta').forEach(l => { const s = llano(l.dataset.nombre).includes(q); l.hidden = !s; n += s; }); $('[data-nada]').hidden = n > 0; }; busca.addEventListener('input', va); busca.addEventListener('submit', e => { e.preventDefault(); va(); }); }

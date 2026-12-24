@@ -137,13 +137,17 @@ mark{background:#F6D25A;color:#3A2204;padding:.05em .35em;border-radius:3px;whit
 .frase-nube h2{position:relative;z-index:2;font:400 clamp(2.5rem,7vw,6.6rem)/1.02 Shrikhand,serif;color:#E0486B;transform:rotate(-5deg);max-width:12em;margin-inline:auto}
 
 /* 9. pila de dedicatorias */
-.pila{position:relative;background:linear-gradient(#F9B9CB,#F28BA6)}.anima .pila{height:calc(100svh*(1.5 + var(--n)*.75))}
-.pila-fija{position:relative;overflow:clip;padding:100px var(--margen)}.anima .pila-fija{position:sticky;top:0;height:100svh;padding-block:0;display:grid;place-items:center}
-.pila h2{font:400 clamp(3.1rem,min(11vw,19svh),10rem)/.95 Shrikhand,serif;color:#8C0A22;text-align:center;letter-spacing:-.015em;max-width:8.5em;margin-inline:auto}
+.pila{position:relative;background:linear-gradient(#F9B9CB,#F28BA6)}
+.pila-fija{position:relative;overflow:clip;padding:clamp(64px,9vw,120px) var(--margen) clamp(50px,6vw,90px)}
+.pila h2{font:400 clamp(2.7rem,8vw,7rem)/.95 Shrikhand,serif;color:#8C0A22;text-align:center;letter-spacing:-.015em;max-width:8.5em;margin-inline:auto}
 .pila .adorno{position:absolute;filter:drop-shadow(0 16px 14px rgb(90 5 30/.3))}.pila .o0{width:clamp(110px,20vw,300px);left:3vw;top:9svh;rotate:-14deg}.pila .o1{width:clamp(120px,20vw,300px);right:3vw;bottom:8svh;rotate:10deg;z-index:1}
-.notas{display:grid;gap:18px;margin-top:40px}.nota-carta{display:grid;background:#FEEFF3;border-radius:28px;padding:12px;box-shadow:0 24px 50px -22px rgb(90 5 30/.75);color:var(--vino)}
+.notas{display:grid;gap:18px;margin-top:40px;position:relative;z-index:3}.nota-carta{display:grid;background:#FEEFF3;border-radius:28px;padding:12px;box-shadow:0 24px 50px -22px rgb(90 5 30/.75);color:var(--vino)}
 .nota-carta>img{border-radius:20px;width:100%;aspect-ratio:1.25;object-fit:cover}.nota-carta div{padding:18px 10px 10px;display:grid;gap:10px;align-content:center;justify-items:start}.nota-carta p{font:400 clamp(1.2rem,1rem + 1vw,1.75rem)/1.3 Averia,serif;text-wrap:pretty}.nota-carta a{font-weight:700;color:var(--rojo);padding:8px 0}
-.anima .notas{position:absolute;inset:0;margin:0;z-index:3;pointer-events:none}.anima .nota-carta{pointer-events:auto;grid-area:1/1;place-self:center;width:min(100% - 2*var(--margen),400px);--t:clamp(0,(var(--p,0)*(var(--n) + 1.15) - var(--k) - .75)*1.5,1);transform:translateX(calc((1 - var(--t))*var(--lado)*112vw)) rotate(calc(var(--g) + (1 - var(--t))*var(--lado)*14deg))}
+/* baraja: las tarjetas en un montón; se pasan con el dedo o con las flechas (js/tienda.js) */
+.baraja .notas{gap:0;justify-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.baraja .nota-carta{grid-area:1/1;width:min(100%,400px);z-index:calc(9 - var(--pos));transform:translateX(var(--dx,0px)) rotate(calc(var(--g) + var(--dg,0deg)));transition:transform .32s var(--sale)}
+.baraja .nota-carta.cogida{transition:none;cursor:grabbing}.nota-carta img{-webkit-user-drag:none}
+.pila-mandos{display:none}.baraja .pila-mandos{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:34px;font-weight:700;position:relative;z-index:3}.pila-mandos output{min-width:3.2em;text-align:center}
 
 /* 10. final y pie */
 .final{background:#F28BA6;text-align:center;padding:clamp(80px,11vw,170px) var(--margen) clamp(50px,7vw,100px);position:relative;overflow:clip}.final p{margin:16px auto 24px;max-width:40ch;font-size:1.08rem}.final .boton{display:inline-flex}
@@ -230,7 +234,7 @@ textarea{display:block;width:100%;border:2px solid #A9808C;border-radius:10px;pa
   .solo-pc{display:block!important}.solo-movil{display:none!important}
   .rejilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}.reinos-rejilla{grid-template-columns:1fr 1fr;gap:56px 24px}.fotos{grid-template-columns:repeat(3,minmax(0,1fr))}.fotos img:first-child{grid-column:auto}
   .tramo-cab{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);text-align:left;justify-items:start;align-items:end}.tramo-cab>:last-child{justify-self:end}.reinos-rejilla li,.mezcla{text-align:left}.reinos h3,.reinos-rejilla li>.boton,.mezcla h3,.mezcla p,.mezcla>.boton{margin-left:22px}
-  .nota-carta{grid-template-columns:1fr 1fr;padding:16px}.nota-carta>img{aspect-ratio:1.35}.nota-carta div{padding:10px 30px}.anima .nota-carta{width:min(100% - 2*var(--margen),1080px)}
+  .nota-carta{grid-template-columns:1fr 1fr;padding:16px}.nota-carta>img{aspect-ratio:1.35}.nota-carta div{padding:10px 30px}.baraja .nota-carta{width:min(100%,1000px)}
   .anima .mezclas{height:320svh;padding-top:0}.anima .mezclas-fija{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip}.anima .mezclas .tramo-cab{margin-bottom:0}.anima .mezclas .gordo{font-size:clamp(2rem,1rem + 3vw,4rem)}
   .anima .mezclas-pista{display:flex;gap:clamp(60px,8vw,130px);width:max-content;padding-inline:24vw;transform:translateX(calc((100vw - 100%)*var(--p,0)))}.anima .mezcla{width:min(46vw,84svh)}
   .jabon-dentro{grid-template-columns:1.15fr 1fr;text-align:left;justify-items:start;gap:5vw}
