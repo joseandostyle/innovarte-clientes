@@ -1,5 +1,5 @@
 /* Lo genera montar.js: no se toca a mano. */
-window.PLG={"productos":[{"id":"ramo","nombre":"Ramo grande de flores de jabón","precio":29.95,"img":"img/ramo-rojo.webp","color":"#F3B6C5","alt":"Ramo de rosas rojas de jabón envuelto en papel granate con lazo de raso y una tarjeta en blanco","fotos":["img/ramo-rojo.webp","img/ramo-rojo-2.webp","img/ramo-rojo-3.webp"],"variantes":[{"nombre":"Rosas rojas","img":"img/ramo-rojo.webp","color":"#F3B6C5"},{"nombre":"Rosas rosas","img":"img/ramo-rosa.webp","color":"#AFD0E4","alt":"Ramo de rosas de jabón de color rosa pálido con lazo de raso"},{"nombre":"Girasoles","img":"img/ramo-girasoles.webp","color":"#AFD0E4","alt":"Ramo de girasoles de jabón envuelto en papel dorado"}]},{"id":"ramo-en-caja","nombre":"Ramo de flores de jabón en caja","precio":34.95,"img":"img/caja-roja.webp","color":"#ECC74F","alt":"Ramo de flores rojas de jabón dentro de una caja alta de cartón","fotos":["img/caja-roja.webp","img/caja-roja-2.webp","img/caja-roja-3.webp"]},{"id":"tres-rosas","nombre":"Tres rosas de jabón en caja corazón","precio":12.95,"img":"img/set3.webp","color":"#C3DAAF","alt":"Tres rosas de jabón rojas y rosas en una caja transparente con forma de corazón y lazo rojo","fotos":["img/set3.webp","img/set3-2.webp","img/set3-3.webp"]},{"id":"bombas","nombre":"Cinco bombas de baño de corazón","precio":19.95,"img":"img/bombas.webp","color":"#A02236","alt":"Cinco bombas de baño lilas con forma de corazón delante de una caja negra","fotos":["img/bombas.webp","img/bombas-2.webp","img/bombas-3.webp"]},{"id":"bomba-pulsera","nombre":"Bomba de baño con pulsera de cuarzo rosa","precio":14.95,"img":"img/bomba-pulsera.webp","color":"#FBB394","alt":"Bomba de baño rosa junto a su caja redonda de cartón y una pulsera de cuarzo rosa","fotos":["img/bomba-pulsera.webp","img/bomba-pulsera-2.webp","img/bomba-pulsera-3.webp"]},{"id":"vela-signo","nombre":"Vela de su signo con pulsera","precio":24.95,"img":"img/vela.webp","color":"#1B2650","alt":"Vela en vaso de cristal azul noche con una pulsera trenzada lila","fotos":["img/vela.webp","img/vela-2.webp","img/vela-3.webp"],"elegir":{"nombre":"Su signo"}},{"id":"pack-perdoname","nombre":"Pack Perdóname","precio":39.95,"img":"img/pack-perdoname.webp","color":"#F3B6C5","alt":"Ramo grande de rosas rojas de jabón junto a la caja corazón con tres rosas","fotos":["img/pack-perdoname.webp","img/ramo-rojo-2.webp","img/set3-2.webp"]},{"id":"pack-sofa-banera","nombre":"Pack Sofá y bañera","precio":39.95,"img":"img/pack-sofa-banera.webp","color":"#A02236","alt":"Bombas de baño lilas de corazón junto a la vela azul encendida y su pulsera","fotos":["img/pack-sofa-banera.webp","img/bombas-3.webp","img/vela-3.webp"],"elegir":{"nombre":"El signo de la vela"}}],"cartas":[{"id":"ti","para":"Para ti","texto":"Las rosas son de jabón. Lo que te quiero, no.","fondo":"#FFC4D3","tinta":"#7E0A1C"},{"id":"novia","para":"Para mi novia","texto":"Te quiero más que a la siesta. Y sabes perfectamente lo que significa la siesta para mí.","fondo":"#E3CDEB","tinta":"#4A1D5C"},{"id":"novio","para":"Para mi novio","texto":"Eres mi persona favorita. Incluso cuando me preguntas qué me pasa y te digo que nada.","fondo":"#BFD8EF","tinta":"#1C2E5A"},{"id":"mujer","para":"Para mi mujer","texto":"Te elegí un día. Y te sigo eligiendo todos, también los lunes.","fondo":"#FFB79C","tinta":"#6B1709"},{"id":"marido","para":"Para mi marido","texto":"Gracias por ser mi casa. Y por bajar la basura cuando te lo pido solo tres veces.","fondo":"#C5DBB2","tinta":"#1D402E"},{"id":"distancia","para":"A distancia","texto":"Nos separan los kilómetros. Los he contado y sobran todos.","fondo":"#3A0F1E","tinta":"#FFC4D3"},{"id":"perdon","para":"Para pedir perdón","texto":"Tenías razón. Guarda este mensaje: no sé cuándo volveré a escribirlo.","fondo":"#F6D25A","tinta":"#4A2805"}],"cartaPropia":{"activa":true,"id":"propia","para":"Solo para ti","maximo":130,"fondo":"#D3E5E1","tinta":"#173E3A","ejemplo":"Escribe aquí lo que nunca le dices."},"respuestas":[{"p":"¿Qué le regalo?","r":"Si dudas, el ramo grande de flores de jabón: 29,95 €.","enlace":"Ver el destacado","url":"regalo/ramo/"},{"p":"¿Son rosas de verdad?","r":"No, son de jabón. No hay que regarlas.","enlace":"Ver los regalos","url":"regalos/"},{"p":"¿Cuánto tarda en llegar?","r":"De 2 a 5 días laborables en península: 1 o 2 para prepararlo y de 1 a 3 de transporte. A Canarias, Ceuta y Melilla no enviamos por ahora.","enlace":"Ver envíos","url":"envios/"},{"p":"¿Qué es la dedicatoria?","r":"Un texto que eliges o escribes tú. Es digital: al comprar la guardas como imagen para enviarla o imprimirla. No va dentro del paquete.","enlace":"Ver las dedicatorias","url":"dedicatorias/"},{"p":"¿Y si no le gusta?","r":"Tienes 14 días desde que lo recibes para devolverlo, con las excepciones que marca la ley.","enlace":"Ver devoluciones","url":"devoluciones/"},{"p":"¿Qué es lo más barato?","r":"Tres rosas de jabón en caja corazón, 12,95 €.","enlace":"Verlo","url":"regalo/tres-rosas/"}]};PLG.raiz=document.documentElement.dataset.raiz;PLG.local=false;PLG.corazon="M16 30C13.6 25.100 8 21.500 4.300 17.700 1.600 14.900.600 12.500.600 9.700.600 5.300 3.900 2 8.100 2c3.300 0 6.300 1.900 7.900 5.300C17.600 3.900 20.600 2 23.900 2c4.200 0 7.500 3.300 7.500 7.700 0 2.800-1 5.200-3.700 8C24 21.500 18.400 25.100 16 30Z";
+window.PLG={"productos":[{"id":"ramo","nombre":"Ramo grande de flores de jabón","precio":29.95,"img":"img/ramo-rojo.webp","suelto":["ramo-rojo"],"color":"#F3B6C5","tinta":"#5F0715","alt":"Ramo de rosas rojas de jabón envuelto en papel granate con lazo de raso y una tarjeta en blanco","variantes":[{"nombre":"Rosas rojas","suelto":["ramo-rojo"],"img":"img/ramo-rojo.webp","color":"#F3B6C5"},{"nombre":"Rosas rosas","suelto":["ramo-rosa"],"img":"img/ramo-rosa.webp","color":"#AFD0E4","alt":"Ramo de rosas de jabón de color rosa pálido con lazo de raso"},{"nombre":"Girasoles","suelto":["ramo-girasoles"],"img":"img/ramo-girasoles.webp","color":"#AFD0E4","alt":"Ramo de girasoles de jabón envuelto en papel dorado"}]},{"id":"ramo-en-caja","nombre":"Ramo de flores de jabón en caja","precio":34.95,"img":"img/caja-roja.webp","suelto":["caja-roja"],"color":"#ECC74F","tinta":"#4A2805","alt":"Ramo de flores rojas de jabón dentro de una caja alta de cartón"},{"id":"tres-rosas","nombre":"Tres rosas de jabón en caja corazón","precio":12.95,"img":"img/set3.webp","suelto":["set3"],"color":"#C3DAAF","tinta":"#1D402E","alt":"Tres rosas de jabón rojas y rosas en una caja transparente con forma de corazón y lazo rojo"},{"id":"bombas","nombre":"Cinco bombas de baño de corazón","precio":19.95,"img":"img/bombas.webp","suelto":["bombas"],"color":"#A02236","tinta":"#FFE3EA","alt":"Cinco bombas de baño lilas con forma de corazón delante de una caja negra"},{"id":"bomba-pulsera","nombre":"Bomba de baño con pulsera de cuarzo rosa","precio":14.95,"img":"img/bomba-pulsera.webp","suelto":["bomba-pulsera"],"color":"#FBB394","tinta":"#5A1D08","alt":"Bomba de baño rosa junto a su caja redonda de cartón y una pulsera de cuarzo rosa"},{"id":"vela-signo","nombre":"Vela de su signo con pulsera","precio":24.95,"img":"img/vela.webp","suelto":["vela"],"color":"#1B2650","tinta":"#E7DDF5","alt":"Vela en vaso de cristal azul noche con una pulsera trenzada lila","elegir":{"nombre":"Su signo"}},{"id":"pack-perdoname","nombre":"Pack Perdóname","precio":39.95,"img":"img/pack-perdoname.webp","suelto":["ramo-rojo","set3"],"color":"#F3B6C5","tinta":"#5F0715","alt":"Ramo grande de rosas rojas de jabón junto a la caja corazón con tres rosas"},{"id":"pack-sofa-banera","nombre":"Pack Sofá y bañera","precio":39.95,"img":"img/pack-sofa-banera.webp","suelto":["bombas","vela"],"color":"#A02236","tinta":"#FFE3EA","alt":"Bombas de baño lilas de corazón junto a la vela azul encendida y su pulsera","elegir":{"nombre":"El signo de la vela"}}],"cartas":[{"id":"ti","para":"Para ti","texto":"Las rosas son de jabón. Lo que te quiero, no.","fondo":"#FFC4D3","tinta":"#7E0A1C"},{"id":"novia","para":"Para mi novia","texto":"Te quiero más que a la siesta. Y sabes perfectamente lo que significa la siesta para mí.","fondo":"#E3CDEB","tinta":"#4A1D5C"},{"id":"novio","para":"Para mi novio","texto":"Eres mi persona favorita. Incluso cuando me preguntas qué me pasa y te digo que nada.","fondo":"#BFD8EF","tinta":"#1C2E5A"},{"id":"mujer","para":"Para mi mujer","texto":"Te elegí un día. Y te sigo eligiendo todos, también los lunes.","fondo":"#FFB79C","tinta":"#6B1709"},{"id":"marido","para":"Para mi marido","texto":"Gracias por ser mi casa. Y por bajar la basura cuando te lo pido solo tres veces.","fondo":"#C5DBB2","tinta":"#1D402E"},{"id":"distancia","para":"A distancia","texto":"Nos separan los kilómetros. Los he contado y sobran todos.","fondo":"#3A0F1E","tinta":"#FFC4D3"},{"id":"perdon","para":"Para pedir perdón","texto":"Tenías razón. Guarda este mensaje: no sé cuándo volveré a escribirlo.","fondo":"#F6D25A","tinta":"#4A2805"}],"cartaPropia":{"activa":true,"id":"propia","para":"Solo para ti","maximo":130,"fondo":"#D3E5E1","tinta":"#173E3A","ejemplo":"Escribe aquí lo que nunca le dices."},"respuestas":[{"p":"¿Qué le regalo?","r":"Si dudas, el ramo grande de flores de jabón: 29,95 €.","enlace":"Ver el destacado","url":"regalo/ramo/"},{"p":"¿Son rosas de verdad?","r":"No, son de jabón. No hay que regarlas.","enlace":"Ver los regalos","url":"regalos/"},{"p":"¿Cuánto tarda en llegar?","r":"De 2 a 5 días laborables en península: 1 o 2 para prepararlo y de 1 a 3 de transporte. A Canarias, Ceuta y Melilla no enviamos por ahora.","enlace":"Ver envíos","url":"envios/"},{"p":"¿Qué es la dedicatoria?","r":"Un texto que eliges o escribes tú. Es digital: al comprar la guardas como imagen para enviarla o imprimirla. No va dentro del paquete.","enlace":"Ver las dedicatorias","url":"dedicatorias/"},{"p":"¿Y si no le gusta?","r":"Tienes 14 días desde que lo recibes para devolverlo, con las excepciones que marca la ley.","enlace":"Ver devoluciones","url":"devoluciones/"},{"p":"¿Qué es lo más barato?","r":"Tres rosas de jabón en caja corazón, 12,95 €.","enlace":"Verlo","url":"regalo/tres-rosas/"}]};PLG.raiz=document.documentElement.dataset.raiz;PLG.local=false;PLG.corazon="M16 30C13.6 25.100 8 21.500 4.300 17.700 1.600 14.900.600 12.500.600 9.700.600 5.300 3.900 2 8.100 2c3.300 0 6.300 1.900 7.900 5.300C17.600 3.900 20.600 2 23.900 2c4.200 0 7.500 3.300 7.500 7.700 0 2.800-1 5.200-3.700 8C24 21.500 18.400 25.100 16 30Z";
 /* Piezas que usan varias páginas. PLG.u() hace las direcciones: raiz + página. */
 
 PLG.esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,20 +10,26 @@ PLG.euros = n => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR',
 PLG.producto = id => PLG.productos.find(p => p.id === id);
 PLG.carta = id => id === 'propia' ? PLG.cartaPropia : PLG.cartas.find(c => c.id === id);
 
-/* Tarjeta de producto: la foto manda; debajo, nombre, precio y un botón. */
-PLG.tarjeta = (p, { pronto, H = 'h3' } = {}) => { const elige = p.variantes || p.elegir, dos = p.fotos[p.fotos.length - 1]; return `
-<li class="tarjeta">
-  <a href="${PLG.u('regalo/' + p.id + '/')}">
-    <div class="foto" style="--color:${p.color}">
-      <img src="${PLG.mini(p.img)}" srcset="${PLG.mini(p.img)} 500w, ${PLG.src(p.img)} 1000w" sizes="(min-width:900px) 25vw, 50vw" alt="${PLG.esc(p.alt)}" width="500" height="500" ${pronto ? '' : 'loading="lazy"'} decoding="async">
-      ${dos !== p.img ? `<img class="otra-foto" src="${PLG.mini(dos)}" alt="" width="500" height="500" loading="lazy" decoding="async">` : ''}
-    </div>
+/* El producto sin fondo. Un pack son dos recortes juntos. */
+PLG.recorte = (sueltos, alt = '', pronto) => `<span class="recorte ${sueltos.length > 1 ? 'doble' : ''} r-${sueltos[0]}">${sueltos.map((s, i) => `<img src="${PLG.src('img/sueltos/' + s + '.webp')}" alt="${i ? '' : PLG.esc(alt)}" ${pronto ? '' : 'loading="lazy"'} decoding="async" draggable="false">`).join('')}</span>`;
+PLG.flotan = p => `<span class="flotan" aria-hidden="true">${p.flota.map((f, i) => `<img class="f${i}" src="${PLG.src('img/sueltos/' + f + '.webp')}" alt="" loading="lazy" decoding="async">`).join('')}</span>`;
+
+/* La pegatina del precio: borde de ondas, como un sello de tienda de chuches. */
+PLG.pegatina = p => `<span class="pegatina">${PLG.euros(p.precio)}</span>`;
+PLG.boton = (p, clase = 'boton') => p.variantes || p.elegir
+  ? `<a class="${clase}" href="${PLG.u('regalo/' + p.id + '/')}" aria-label="Elegir opciones de ${PLG.esc(p.nombre)}">Elegir</a>`
+  : `<button class="${clase}" type="button" data-anadir="${p.id}" aria-label="Añadir ${PLG.esc(p.nombre)} al carrito">Añadir</button>`;
+/* Corte de espuma entre dos secciones. «color» es el de la sección que viene. */
+PLG.espuma = color => { let x = -20, d = '', i = 0; const r = [34, 52, 28, 60, 40, 46, 30, 56]; while (x < 1460) { const a = r[i++ % 8]; d += `<circle cx="${x}" cy="${84 - a * .35}" r="${a}"/>`; x += a * 1.15; } return `<svg class="espuma" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="fill:${color}">${d}</svg>`; };
+
+PLG.tarjeta = (p, { pronto, H = 'h3' } = {}) => `
+<li class="tarjeta" style="--color:${p.color};--tinta:${p.tinta}">
+  <a href="${PLG.u('regalo/' + p.id + '/')}" data-vuela>
+    <span class="tarjeta-fondo">${PLG.recorte(p.suelto, p.alt, pronto)}</span>
     <${H}>${PLG.esc(p.nombre)}</${H}>
   </a>
-  <div class="tarjeta-pie"><p class="precio">${PLG.euros(p.precio)}</p>${elige
-    ? `<a class="mas" href="${PLG.u('regalo/' + p.id + '/')}" aria-label="Elegir opciones de ${PLG.esc(p.nombre)}">Elegir</a>`
-    : `<button class="mas" type="button" data-anadir="${p.id}" aria-label="Añadir ${PLG.esc(p.nombre)} al carrito">Añadir</button>`}</div>
-</li>`; };
+  <p class="precio">${PLG.euros(p.precio)}</p>${PLG.boton(p, 'mas')}
+</li>`;
 PLG.rejilla = (lista, op) => `<ul class="rejilla">${lista.map((p, i) => PLG.tarjeta(p, { pronto: op?.pronto && i < 4, H: op?.H })).join('')}</ul>`;
 
 /* Lo que se mueve: galería, opciones, carrito, dedicatoria en imagen y ayuda. */
@@ -31,15 +37,10 @@ PLG.rejilla = (lista, op) => `<ul class="rejilla">${lista.map((p, i) => PLG.tarj
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 /* direcciones de la primera versión (#/regalo/ramo) */
 if (location.hash.startsWith('#/')) { const r = location.hash.slice(2).split('/'); const va = r[0] === 'regalo' && PLG.producto(r[1]) ? `regalo/${r[1]}/` : r[0] === 'cartas' ? 'dedicatorias/' : r[0] ? 'regalos/' : ''; location.replace(PLG.u(va)); return; }
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lee = (a, k) => { try { return JSON.parse(a.getItem(k)); } catch { return null; } }, pon = (a, k, v) => { try { a.setItem(k, JSON.stringify(v)); } catch { /* navegación privada */ } };
 
 /* ---------- Ficha ---------- */
-const pista = $('[data-fotos]');
-if (pista) {
-  const marca = () => { const i = Math.round(pista.scrollLeft / pista.clientWidth); $$('[data-foto]').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
-  pista.addEventListener('scroll', marca, { passive: true });
-  $('[data-miniaturas]').addEventListener('click', e => { const b = e.target.closest('[data-foto]'); if (b) pista.scrollTo({ left: b.dataset.foto * pista.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
-}
 const ficha = $('[data-comprar]');
 if (ficha) {
   const p = PLG.producto(ficha.dataset.comprar), sel = ficha.elements.carta;
@@ -47,9 +48,9 @@ if (ficha) {
   const previa = sel && lee(sessionStorage, 'plg-carta'); if (previa) { sel.value = previa; $('[data-dedicatoria]').open = true; carta(); }
   ficha.addEventListener('change', e => {
     if (e.target === sel) carta();
-    if (e.target.name === 'variante') { const v = p.variantes[e.target.value], fotos = +e.target.value ? [v.img] : p.fotos;
-      pista.innerHTML = fotos.map((f, i) => `<div class="foto" style="--color:${v.color}"><img src="${PLG.src(f)}" alt="${PLG.esc(i ? p.nombre : v.alt || p.alt)}" width="1000" height="1000"></div>`).join(''); pista.scrollLeft = 0;
-      $('[data-miniaturas]').innerHTML = fotos.length > 1 ? fotos.map((f, i) => `<button type="button" data-foto="${i}" aria-label="Ver la foto ${i + 1}" ${i ? '' : 'aria-current="true"'}><img src="${PLG.mini(f)}" alt="" width="90" height="90"></button>`).join('') : ''; }
+    if (e.target.name === 'variante') { const i = +e.target.value, v = p.variantes[i], caja = $('[data-suelto]');
+      caja.innerHTML = PLG.recorte(v.suelto, v.alt || p.alt, true); $('.ficha').style.setProperty('--color', v.color); $('[data-fotos]').hidden = i > 0;
+      if (!quieto) caja.firstElementChild.animate([{ transform: 'translateY(9%) rotate(-5deg) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.1)' }); }
   });
   ficha.addEventListener('submit', e => {
     e.preventDefault(); const d = Object.fromEntries(new FormData(ficha)), l = { id: p.id, n: 1, nota: [] };
@@ -62,7 +63,7 @@ if (ficha) {
   });
   sel?.addEventListener('change', () => ficha.elements.texto.setCustomValidity(''));
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-anadir]'), u = e.target.closest('[data-usar]'); if (a) mete({ id: a.dataset.anadir, n: 1, nota: [] }); if (u) pon(sessionStorage, 'plg-carta', u.dataset.usar); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-anadir]'), u = e.target.closest('[data-usar]'); if (a) { vuela(a); mete({ id: a.dataset.anadir, n: 1, nota: [] }, true); } if (u) pon(sessionStorage, 'plg-carta', u.dataset.usar); });
 
 /* ---------- Carrito: solo en este navegador ---------- */
 const CLAVE = 'plg-carrito-v1', caja = $('.carrito'); let cesta = lee(localStorage, CLAVE); if (!Array.isArray(cesta)) cesta = [];
@@ -87,7 +88,7 @@ function pinta() {
 }
 const guarda = () => { pon(localStorage, CLAVE, cesta); pinta(); };
 const abre = () => { if (document.body.dataset.pagina !== 'carrito' && !caja.open) caja.showModal(); };
-function mete(l) { const igual = cesta.find(x => x.id === l.id && x.nota.join() === l.nota.join()); igual ? igual.n++ : cesta.push(l); guarda(); abre(); }
+function mete(l, sinCajon) { const igual = cesta.find(x => x.id === l.id && x.nota.join() === l.nota.join()); igual ? igual.n++ : cesta.push(l); guarda(); if (!sinCajon) abre(); }
 $('[data-abrir-carrito]').addEventListener('click', e => { if (document.body.dataset.pagina !== 'carrito') { e.preventDefault(); abre(); } });
 caja.addEventListener('click', e => { if (e.target === caja || e.target.closest('[data-cerrar]')) caja.close(); });
 document.addEventListener('click', e => {
@@ -115,6 +116,49 @@ ay.innerHTML = `<h2>¿Qué necesitas saber?</h2><div data-respuesta aria-live="p
 btn.onclick = () => { ay.hidden = !ay.hidden; btn.setAttribute('aria-expanded', String(!ay.hidden)); };
 ay.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { const x = PLG.respuestas[b.dataset.p]; $('[data-respuesta]').innerHTML = `<p><b>${x.p}</b></p><p>${PLG.esc(x.r)}</p><a href="${PLG.u(x.url)}">${x.enlace}</a>`; ay.scrollTop = 0; } });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !ay.hidden) { cierra(); btn.focus(); } });
+/* ---------- Movimiento ---------- */
+/* al añadir desde una tarjeta, el producto vuela hasta el carrito */
+function vuela(b) {
+  const o = $('.recorte img', b.closest('li, .pack')), d = $('[data-abrir-carrito]'); if (!o || quieto) return late();
+  const r = o.getBoundingClientRect(), q = d.getBoundingClientRect(), n = o.cloneNode(); n.className = 'volando'; n.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(n);
+  const x = q.left + q.width / 2 - r.left - r.width / 2, y = q.top + q.height / 2 - r.top - r.height / 2;
+  n.animate([{ transform: 'none' }, { transform: `translate(${x * .45}px,${y * .55 - 90}px) scale(.6) rotate(14deg)`, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(.06) rotate(30deg)`, opacity: .7 }], { duration: 720, easing: 'cubic-bezier(.4,0,.3,1)' }).finished.finally(() => { n.remove(); late(); });
+}
+function late() { $('[data-abrir-carrito]').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 320 }); }
+/* la foto pulsada pasa volando a su página (donde el navegador lo permite) */
+document.addEventListener('click', e => { const a = e.target.closest('[data-vuela]'); if (a) { $$('.recorte').forEach(x => x.style.viewTransitionName = ''); const s = $('[data-escena] [data-suelto]'); if (s) s.style.viewTransitionName = 'none'; $('.recorte', a).style.viewTransitionName = 'producto'; } });
+
+const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tareas = [];
+/* la caja que se llena: cada regalo cae cuando le toca y al final baja la tapa */
+const caida = $('[data-caida]');
+if (caida && !quieto) {
+  document.documentElement.classList.add('anima');
+  const caja = $('[data-caja]'), tapa = $('[data-tapa]'), delante = $('.caja-delante'), zona = $('[data-caen]'), cosas = $$('[data-cae]').map((el, i, t) => ({ el, orden: [.02, .12, .3, .2, .42, .06, .24, .34, .15][i] ?? i / t.length * .4 })); let m;
+  const mide = () => { const c = { x: caja.offsetLeft, y: caja.offsetTop, w: caja.offsetWidth, h: caja.offsetHeight }; zona.style.height = c.y + c.h * .97 + 'px';
+    m = cosas.map(({ el }, i) => { const w = el.offsetWidth, h = el.offsetHeight, s = Math.min(.62, c.w * .5 / w); return { s, dx: c.x + c.w * (.3 + .4 * ((i * .37) % 1)) - el.offsetLeft - w / 2, dy: c.y + c.h * .6 + h * s / 2 - el.offsetTop - h / 2, g: i % 2 ? 26 : -22 }; }); };
+  const pinta = () => { const r = caida.getBoundingClientRect(), p = entre(-r.top / (r.height - innerHeight)); if (r.bottom < -50) return;
+    cosas.forEach(({ el, orden }, i) => { const t = entre((p - orden) / .34), y = t * t * (1.25 * t - .25), q = m[i]; el.style.transform = `translate3d(${q.dx * (1 - (1 - t) * (1 - t))}px,${q.dy * y}px,0) rotate(${q.g * Math.sin(t * Math.PI * .8)}deg) scale(${1 - (1 - q.s) * t})`; el.classList.toggle('dentro', t > .02); el.style.visibility = p > .93 ? 'hidden' : ''; });
+    const t = entre((p - .78) / .16), e = 1 - (1 - t) ** 3; const s = entre((p - .94) / .06), sube = -s * innerHeight * .15; caja.style.clipPath = t > .97 ? 'inset(40% 0 0)' : ''; caja.style.transform = delante.style.transform = `translateY(${sube}px)`; tapa.style.transform = `translateY(${sube - (1 - e) * innerHeight * .9}px) rotate(${(1 - e) * -9}deg)`; tapa.style.opacity = t > 0 ? 1 : 0; };
+  mide(); addEventListener('resize', mide); [caja, ...$$('img', zona)].forEach(i => i.complete || i.addEventListener('load', () => { mide(); pinta(); }, { once: true })); tareas.push(pinta);
+}
+/* el escaparate: se pasa de lado y el fondo se tiñe del color de cada producto */
+const mundos = $('[data-mundos]');
+if (mundos) {
+  const pista = $('[data-pista]', mundos), hojas = $$(':scope > li', pista), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); let actual = 0;
+  const ir = i => pista.scrollTo({ left: hojas[entre(i, 0, hojas.length - 1)].offsetLeft, behavior: quieto ? 'instant' : 'smooth' });
+  const mueve = () => { const x = pista.scrollLeft / pista.clientWidth, a = Math.floor(x), t = x - a, A = rgb(hojas[a].dataset.color), B = rgb((hojas[a + 1] || hojas[a]).dataset.color); mundos.style.setProperty('--color', `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t))})`);
+    if (!quieto) hojas.forEach((h, i) => h.style.setProperty('--d', entre(i - x, -1, 1).toFixed(3)));
+    const n = Math.round(x); if (n !== actual) { actual = n; const bs = $$('[data-ir]', mundos); bs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); const f = bs[n].parentNode; f.scrollTo({ left: bs[n].offsetLeft - f.clientWidth / 2 + 30, behavior: 'smooth' }); } mundos.style.setProperty('--tinta', hojas[n].dataset.tinta); };
+  pista.addEventListener('scroll', () => requestAnimationFrame(mueve), { passive: true }); mueve();
+  mundos.addEventListener('click', e => { const b = e.target.closest('[data-ir]'), s = e.target.closest('[data-paso]'); if (b) ir(+b.dataset.ir); if (s) ir((actual + +s.dataset.paso + hojas.length) % hojas.length); });
+  pista.addEventListener('keydown', e => { if (e.target === pista && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); ir(actual + (e.key === 'ArrowRight' ? 1 : -1)); } });
+}
+/* packs que se juntan, fotos que pasan de lado y adornos con profundidad: todo sigue al scroll */
+if (!quieto) {
+  $$('[data-junta],[data-escena],[data-tira]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4)); }));
+  let pide = 0; const todo = () => { pide = 0; tareas.forEach(f => f()); }, avisa = () => { pide ||= requestAnimationFrame(todo); };
+  addEventListener('scroll', avisa, { passive: true }); addEventListener('resize', avisa); addEventListener('load', avisa); todo();
+}
 $('.menu [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 pinta();
 })();
