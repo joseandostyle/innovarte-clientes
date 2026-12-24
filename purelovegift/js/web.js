@@ -14,21 +14,17 @@ PLG.carta = id => id === 'propia' ? PLG.cartaPropia : PLG.cartas.find(c => c.id 
 PLG.recorte = (sueltos, alt = '', pronto) => `<span class="recorte ${sueltos.length > 1 ? 'doble' : ''} r-${sueltos[0]}">${sueltos.map((s, i) => `<img src="${PLG.src('img/sueltos/' + s + '.webp')}" alt="${i ? '' : PLG.esc(alt)}" ${pronto ? '' : 'loading="lazy"'} decoding="async" draggable="false">`).join('')}</span>`;
 PLG.flotan = p => `<span class="flotan" aria-hidden="true">${p.flota.map((f, i) => `<img class="f${i}" src="${PLG.src('img/sueltos/' + f + '.webp')}" alt="" loading="lazy" decoding="async">`).join('')}</span>`;
 
-/* La pegatina del precio: borde de ondas, como un sello de tienda de chuches. */
-PLG.pegatina = p => `<span class="pegatina">${PLG.euros(p.precio)}</span>`;
 PLG.boton = (p, clase = 'boton') => p.variantes || p.elegir
   ? `<a class="${clase}" href="${PLG.u('regalo/' + p.id + '/')}" aria-label="Elegir opciones de ${PLG.esc(p.nombre)}">Elegir</a>`
-  : `<button class="${clase}" type="button" data-anadir="${p.id}" aria-label="Añadir ${PLG.esc(p.nombre)} al carrito">Añadir</button>`;
-/* Corte de espuma entre dos secciones. «color» es el de la sección que viene. */
-PLG.espuma = color => { let x = -20, d = '', i = 0; const r = [34, 52, 28, 60, 40, 46, 30, 56]; while (x < 1460) { const a = r[i++ % 8]; d += `<circle cx="${x}" cy="${84 - a * .35}" r="${a}"/>`; x += a * 1.15; } return `<svg class="espuma" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="fill:${color}">${d}</svg>`; };
+  : `<button class="${clase}" type="button" data-anadir="${p.id}" aria-label="Añadir ${PLG.esc(p.nombre)} al carrito">Añadir +</button>`;
+/* Titular en letras sueltas que se juntan al bajar (css: [data-letras]). */
+PLG.letras = (t, lejos, desde = 0) => { let n = 0; const az = k => { const s = Math.sin(k * 127.1 + 3.7) * 43758.5; return s - Math.floor(s); };
+  return `<h2 aria-label="${PLG.esc(t)}">${t.split(' ').map(w => `<span class="pl" aria-hidden="true">${[...w].map(l => { n++; return `<span class="le" style="--u:${(desde + az(n) * .42).toFixed(2)};--x:${((az(n + 50) - .5) * lejos).toFixed(0)}px;--y:${((az(n + 90) - .5) * lejos * 1.3).toFixed(0)}px;--r:${((az(n + 20) - .5) * 90).toFixed(0)}deg">${PLG.esc(l)}</span>`; }).join('')}</span>`).join(' ')}</h2>`; };
 
 PLG.tarjeta = (p, { pronto, H = 'h3' } = {}) => `
-<li class="tarjeta" style="--color:${p.color};--tinta:${p.tinta}">
-  <a href="${PLG.u('regalo/' + p.id + '/')}" data-vuela>
-    <span class="tarjeta-fondo">${PLG.recorte(p.suelto, p.alt, pronto)}</span>
-    <${H}>${PLG.esc(p.nombre)}</${H}>
-  </a>
-  <p class="precio">${PLG.euros(p.precio)}</p>${PLG.boton(p, 'mas')}
+<li class="tarjeta" data-nombre="${PLG.esc(p.nombre + ' ' + p.etiquetas.join(' '))}">
+  <a href="${PLG.u('regalo/' + p.id + '/')}" data-vuela><span class="tarjeta-foto"><span class="etiquetas">${p.etiquetas.map(e => `<i>${PLG.esc(e)}</i>`).join('')}</span>${PLG.recorte(p.suelto, p.alt, pronto)}</span><${H}>${PLG.esc(p.nombre)}</${H}></a>
+  <div class="tarjeta-pie"><span class="precio">${PLG.euros(p.precio)}</span>${p.variantes || p.elegir ? '' : `<span class="cuenta"><button type="button" data-cuenta="-1" aria-label="Uno menos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><output>1</output><button type="button" data-cuenta="1" aria-label="Uno más"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></span>`}</div>${PLG.boton(p, 'mas')}
 </li>`;
 PLG.rejilla = (lista, op) => `<ul class="rejilla">${lista.map((p, i) => PLG.tarjeta(p, { pronto: op?.pronto && i < 4, H: op?.H })).join('')}</ul>`;
 
@@ -63,7 +59,8 @@ if (ficha) {
   });
   sel?.addEventListener('change', () => ficha.elements.texto.setCustomValidity(''));
 }
-document.addEventListener('click', e => { const a = e.target.closest('[data-anadir]'), u = e.target.closest('[data-usar]'); if (a) { vuela(a); mete({ id: a.dataset.anadir, n: 1, nota: [] }, true); } if (u) pon(sessionStorage, 'plg-carta', u.dataset.usar); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-anadir]'), u = e.target.closest('[data-usar]'); if (a) { vuela(a); mete({ id: a.dataset.anadir, n: +($('output', a.closest('.tarjeta') || a)?.textContent || 1), nota: [] }, true); }
+  const q = e.target.closest('[data-cuenta]'); if (q) { const o = $('output', q.parentNode); o.textContent = Math.min(9, Math.max(1, +o.textContent + +q.dataset.cuenta)); } if (u) pon(sessionStorage, 'plg-carta', u.dataset.usar); });
 
 /* ---------- Carrito: solo en este navegador ---------- */
 const CLAVE = 'plg-carrito-v1', caja = $('.carrito'); let cesta = lee(localStorage, CLAVE); if (!Array.isArray(cesta)) cesta = [];
@@ -88,7 +85,7 @@ function pinta() {
 }
 const guarda = () => { pon(localStorage, CLAVE, cesta); pinta(); };
 const abre = () => { if (document.body.dataset.pagina !== 'carrito' && !caja.open) caja.showModal(); };
-function mete(l, sinCajon) { const igual = cesta.find(x => x.id === l.id && x.nota.join() === l.nota.join()); igual ? igual.n++ : cesta.push(l); guarda(); if (!sinCajon) abre(); }
+function mete(l, sinCajon) { const igual = cesta.find(x => x.id === l.id && x.nota.join() === l.nota.join()); igual ? igual.n += l.n : cesta.push(l); guarda(); if (!sinCajon) abre(); }
 $('[data-abrir-carrito]').addEventListener('click', e => { if (document.body.dataset.pagina !== 'carrito') { e.preventDefault(); abre(); } });
 caja.addEventListener('click', e => { if (e.target === caja || e.target.closest('[data-cerrar]')) caja.close(); });
 document.addEventListener('click', e => {
@@ -119,7 +116,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !ay.hidden) { cierr
 /* ---------- Movimiento ---------- */
 /* al añadir desde una tarjeta, el producto vuela hasta el carrito */
 function vuela(b) {
-  const o = $('.recorte img', b.closest('li, .pack')), d = $('[data-abrir-carrito]'); if (!o || quieto) return late();
+  const o = $('.recorte img', b.closest('li')), d = $('[data-abrir-carrito]'); if (!o || quieto) return late();
   const r = o.getBoundingClientRect(), q = d.getBoundingClientRect(), n = o.cloneNode(); n.className = 'volando'; n.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(n);
   const x = q.left + q.width / 2 - r.left - r.width / 2, y = q.top + q.height / 2 - r.top - r.height / 2;
   n.animate([{ transform: 'none' }, { transform: `translate(${x * .45}px,${y * .55 - 90}px) scale(.6) rotate(14deg)`, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(.06) rotate(30deg)`, opacity: .7 }], { duration: 720, easing: 'cubic-bezier(.4,0,.3,1)' }).finished.finally(() => { n.remove(); late(); });
@@ -128,37 +125,49 @@ function late() { $('[data-abrir-carrito]').animate([{ transform: 'scale(1)' }, 
 /* la foto pulsada pasa volando a su página (donde el navegador lo permite) */
 document.addEventListener('click', e => { const a = e.target.closest('[data-vuela]'); if (a) { $$('.recorte').forEach(x => x.style.viewTransitionName = ''); const s = $('[data-escena] [data-suelto]'); if (s) s.style.viewTransitionName = 'none'; $('.recorte', a).style.viewTransitionName = 'producto'; } });
 
-const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tareas = [];
-/* la caja que se llena: cada regalo cae cuando le toca y al final baja la tapa */
-const caida = $('[data-caida]');
-if (caida && !quieto) {
-  document.documentElement.classList.add('anima');
-  const caja = $('[data-caja]'), tapa = $('[data-tapa]'), delante = $('.caja-delante'), zona = $('[data-caen]'), cosas = $$('[data-cae]').map((el, i, t) => ({ el, orden: [.02, .12, .3, .2, .42, .06, .24, .34, .15][i] ?? i / t.length * .4 })); let m;
-  const mide = () => { const c = { x: caja.offsetLeft, y: caja.offsetTop, w: caja.offsetWidth, h: caja.offsetHeight }; zona.style.height = c.y + c.h * .97 + 'px';
-    m = cosas.map(({ el }, i) => { const w = el.offsetWidth, h = el.offsetHeight, s = Math.min(.62, c.w * .5 / w); return { s, dx: c.x + c.w * (.3 + .4 * ((i * .37) % 1)) - el.offsetLeft - w / 2, dy: c.y + c.h * .6 + h * s / 2 - el.offsetTop - h / 2, g: i % 2 ? 26 : -22 }; }); };
-  const pinta = () => { const r = caida.getBoundingClientRect(), p = entre(-r.top / (r.height - innerHeight)); if (r.bottom < -50) return;
-    cosas.forEach(({ el, orden }, i) => { const t = entre((p - orden) / .34), y = t * t * (1.25 * t - .25), q = m[i]; el.style.transform = `translate3d(${q.dx * (1 - (1 - t) * (1 - t))}px,${q.dy * y}px,0) rotate(${q.g * Math.sin(t * Math.PI * .8)}deg) scale(${1 - (1 - q.s) * t})`; el.classList.toggle('dentro', t > .02); el.style.visibility = p > .93 ? 'hidden' : ''; });
-    const t = entre((p - .78) / .16), e = 1 - (1 - t) ** 3; const s = entre((p - .94) / .06), sube = -s * innerHeight * .15; caja.style.clipPath = t > .97 ? 'inset(40% 0 0)' : ''; caja.style.transform = delante.style.transform = `translateY(${sube}px)`; tapa.style.transform = `translateY(${sube - (1 - e) * innerHeight * .9}px) rotate(${(1 - e) * -9}deg)`; tapa.style.opacity = t > 0 ? 1 : 0; };
-  mide(); addEventListener('resize', mide); [caja, ...$$('img', zona)].forEach(i => i.complete || i.addEventListener('load', () => { mide(); pinta(); }, { once: true })); tareas.push(pinta);
+const entre = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tareas = [], raiz = document.documentElement;
+/* menú a pantalla completa */
+const bm = $('[data-menu]'), menu = v => { raiz.classList.toggle('con-menu', v); bm.setAttribute('aria-expanded', String(v)); $('main').inert = $('.pie').inert = v; };
+bm.onclick = () => menu(!raiz.classList.contains('con-menu')); addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('con-menu')) { menu(false); bm.focus(); } }); addEventListener('pageshow', () => menu(false));
+let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) > 6) { raiz.classList.toggle('escondida', y > antes && y > 90); antes = y; } }, { passive: true });
+
+/* el chorro: corazones, rosas y cartas salen de la caja sin parar mientras se ve la portada */
+const hero = $('[data-hero]');
+if (hero) {
+  const cv = $('[data-chorro]', hero), x = cv.getContext('2d'), caja = $('[data-caja]', hero), base = PLG.src('img/');
+  const QUE = ['mundo/corazon-rojo', 'sueltos/rosa', 'mundo/corazon-rosa', 'mundo/sobre', 'mundo/corazon-cristal', 'sueltos/petalo', 'mundo/rosa-rosa', 'mundo/labios', 'mundo/corazon-rojo', 'sueltos/bomba', 'mundo/flecha', 'sueltos/rosa', 'mundo/candado', 'mundo/corazon-rosa', 'sueltos/petalo'].map(f => { const i = new Image(); i.src = base + f + '.webp'; return i; });
+  let W, H, C, vivos = [], turno = 0, falta = 0, viejo = 0, corre = 0, ve = true, raton = null, t0 = 0;
+  const mide = () => { const d = Math.min(devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); C = { x: caja.offsetLeft, y: caja.offsetTop, w: caja.offsetWidth, h: caja.offsetHeight || caja.offsetWidth * .456 }; };
+  const nace = fuerza => { const i = QUE[turno++ % QUE.length]; if (!i.naturalWidth) return; const lejos = Math.random(), t = (W < 700 ? 58 : 84) * (.62 + lejos * .75), sube = C.y + C.h * .3 + H * (.02 + Math.random() * .2), g = H * 1.05, px = C.x + C.w * (.26 + Math.random() * .48);
+    vivos.push({ i, t, x: px, y: C.y + C.h * .62, vx: ((px - W / 2) / W * 1.1 + (Math.random() - .5) * .62) * W * .42 * fuerza, vy: -Math.sqrt(2 * g * sube) * (.86 + Math.random() * .2), g, a: Math.random() * 6, va: (Math.random() - .5) * 3.4, lejos }); };
+  const dibuja = o => { const r = o.t / Math.max(o.i.naturalWidth, o.i.naturalHeight); x.save(); x.translate(o.x, o.y); x.rotate(o.a); x.globalAlpha = .82 + .18 * o.lejos; x.drawImage(o.i, -o.i.naturalWidth * r / 2, -o.i.naturalHeight * r / 2, o.i.naturalWidth * r, o.i.naturalHeight * r); x.restore(); };
+  const paso = t => { if (!ve || document.hidden) { corre = 0; return; } const dt = Math.min(.034, (t - viejo) / 1000 || .016); viejo = t; t0 ||= t; const edad = t - t0; x.clearRect(0, 0, W, H);
+    if (edad > 520) { falta -= dt; if (falta <= 0) { const golpe = edad < 1500; for (let k = golpe ? 3 : 1; k--;) nace(golpe ? 1.7 : 1); falta = golpe ? .07 : W < 700 ? .15 : .1; } }
+    vivos = vivos.filter(o => o.y < H + 140); for (const o of vivos) { o.vy += o.g * dt; if (raton) { const dx = o.x - raton.x, dy = o.y - raton.y, d = Math.hypot(dx, dy); if (d < 130 && d > 1) { o.vx += dx / d * 1900 * dt; o.vy += dy / d * 1500 * dt; } } o.x += o.vx * dt; o.y += o.vy * dt; o.a += o.va * dt; if (o.vy > 0 && o.y > C.y + C.h * .55 && o.x > C.x && o.x < C.x + C.w) o.y = H + 200; else dibuja(o); }
+    corre = requestAnimationFrame(paso); };
+  const quietas = () => { x.clearRect(0, 0, W, H); [[.12, .5, 0], [.24, .66, 1], [.86, .46, 2], [.75, .62, 3], [.4, .64, 4], [.57, .62, 6], [.08, .3, 7], [.93, .26, 8]].forEach(([a, b, n]) => QUE[n].naturalWidth && dibuja({ i: QUE[n], x: W * a, y: H * b, a: a * 2 - 1, t: W < 700 ? 64 : 110, lejos: 1 })); };
+  mide(); addEventListener('resize', () => { mide(); if (quieto) quietas(); }); addEventListener('load', () => { mide(); if (quieto) quietas(); });
+  if (!quieto) { new IntersectionObserver(([e]) => { ve = e.isIntersecting; if (ve && !corre) { viejo = 0; corre = requestAnimationFrame(paso); } }).observe(hero); document.addEventListener('visibilitychange', () => { if (!document.hidden && ve && !corre) { viejo = 0; corre = requestAnimationFrame(paso); } });
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); raton = { x: e.clientX - r.left, y: e.clientY - r.top }; }); hero.addEventListener('pointerleave', () => { raton = null; }); }
 }
-/* el escaparate: se pasa de lado y el fondo se tiñe del color de cada producto */
-const mundos = $('[data-mundos]');
-if (mundos) {
-  const pista = $('[data-pista]', mundos), hojas = $$(':scope > li', pista), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); let actual = 0;
-  const ir = i => pista.scrollTo({ left: hojas[entre(i, 0, hojas.length - 1)].offsetLeft, behavior: quieto ? 'instant' : 'smooth' });
-  const mueve = () => { const x = pista.scrollLeft / pista.clientWidth, a = Math.floor(x), t = x - a, A = rgb(hojas[a].dataset.color), B = rgb((hojas[a + 1] || hojas[a]).dataset.color); mundos.style.setProperty('--color', `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t))})`);
-    if (!quieto) hojas.forEach((h, i) => h.style.setProperty('--d', entre(i - x, -1, 1).toFixed(3)));
-    const n = Math.round(x); if (n !== actual) { actual = n; const bs = $$('[data-ir]', mundos); bs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); const f = bs[n].parentNode; f.scrollTo({ left: bs[n].offsetLeft - f.clientWidth / 2 + 30, behavior: 'smooth' }); } mundos.style.setProperty('--tinta', hojas[n].dataset.tinta); };
-  pista.addEventListener('scroll', () => requestAnimationFrame(mueve), { passive: true }); mueve();
-  mundos.addEventListener('click', e => { const b = e.target.closest('[data-ir]'), s = e.target.closest('[data-paso]'); if (b) ir(+b.dataset.ir); if (s) ir((actual + +s.dataset.paso + hojas.length) % hojas.length); });
-  pista.addEventListener('keydown', e => { if (e.target === pista && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); ir(actual + (e.key === 'ArrowRight' ? 1 : -1)); } });
-}
-/* packs que se juntan, fotos que pasan de lado y adornos con profundidad: todo sigue al scroll */
+/* los «+» del mundo */
+document.addEventListener('click', e => { const b = e.target.closest('[data-punto]'); $$('[data-punto][aria-expanded=true]').forEach(o => { if (o !== b && !(e.target.closest('.mundo-ficha'))) { o.setAttribute('aria-expanded', 'false'); o.nextElementSibling.hidden = true; o.parentNode.style.zIndex = ''; } });
+  if (b) { const f = b.nextElementSibling, v = f.hidden; f.hidden = !v; b.setAttribute('aria-expanded', String(v)); b.parentNode.style.zIndex = v ? 7 : ''; f.style.transform = ''; const r = f.getBoundingClientRect(), s = r.left < 10 ? 10 - r.left : r.right > innerWidth - 10 ? innerWidth - 10 - r.right : 0; if (v && s) f.style.transform = `translateX(${s}px)`; } });
+/* carrusel */
+const carril = $('[data-carril]');
+if (carril) { const fl = $$('[data-lado]'), pon = () => { fl[0].disabled = carril.scrollLeft < 8; fl[1].disabled = carril.scrollLeft > carril.scrollWidth - carril.clientWidth - 8; }; fl.forEach(b => b.onclick = () => carril.scrollBy({ left: b.dataset.lado * Math.max(300, carril.clientWidth * .6), behavior: quieto ? 'instant' : 'smooth' })); carril.addEventListener('scroll', pon, { passive: true }); pon(); }
+/* buscador de la tienda */
+const busca = $('[data-busca]');
+if (busca) { const llano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), va = () => { const q = llano(busca.q.value.trim()); let n = 0; $$('[data-resultados] .tarjeta').forEach(l => { const s = llano(l.dataset.nombre).includes(q); l.hidden = !s; n += s; }); $('[data-nada]').hidden = n > 0; }; busca.addEventListener('input', va); busca.addEventListener('submit', e => { e.preventDefault(); va(); }); }
+/* todo lo que sigue al scroll */
 if (!quieto) {
-  $$('[data-junta],[data-escena],[data-tira]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4)); }));
+  raiz.classList.add('anima');
+  const ancha = matchMedia('(min-width:760px)');
+  $$('[data-fija]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(), a = 'letras' in el.dataset ? innerHeight * .55 : 0; if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((a - r.top) / Math.max(1, r.height - innerHeight + a)).toFixed(4)); }));
+  $$('[data-sigue],[data-escena]').forEach(el => tareas.push(() => { const r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; el.style.setProperty('--p', entre((innerHeight - r.top) / (innerHeight + r.height)).toFixed(4)); }));
+  const cs = $$('[data-centro]'); if (cs.length) tareas.push(() => cs.forEach(el => { const r = el.getBoundingClientRect(), d = ancha.matches ? Math.abs(r.left + r.width / 2 - innerWidth / 2) / innerWidth : Math.abs(r.top + r.height * .4 - innerHeight / 2) / innerHeight; el.classList.toggle('en-centro', d < .3 && r.top < innerHeight && r.bottom > 0); }));
   let pide = 0; const todo = () => { pide = 0; tareas.forEach(f => f()); }, avisa = () => { pide ||= requestAnimationFrame(todo); };
   addEventListener('scroll', avisa, { passive: true }); addEventListener('resize', avisa); addEventListener('load', avisa); todo();
 }
-$('.menu [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 pinta();
 })();
