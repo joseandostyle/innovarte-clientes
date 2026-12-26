@@ -1,0 +1,32 @@
+{
+ "name": "Panel · Finca El Cortijo",
+ "short_name": "El Cortijo",
+ "description": "Lo que llega por la web y su contenido.",
+ "lang": "es",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#273216",
+ "theme_color": "#141A0B",
+ "icons": [
+  {
+   "src": "iconos/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "iconos/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "iconos/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

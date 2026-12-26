@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finca para bodas y eventos en Elche · Finca El Cortijo</title>
+<meta name="description" content="Finca para bodas en Elche: un solo evento al día, de 150 a 300 invitados, plan B a cubierto y fiesta hasta las 04:00. Pedid visita a Finca El Cortijo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141A0B">
+<link rel="canonical" href="https://www.fincaelcortijo.es/">
+<link rel="icon" type="image/svg+xml" href="web/marca/simbolo.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Finca El Cortijo, bodas y eventos en Elche">
+<meta property="og:description" content="Un solo evento al día, de 150 a 300 invitados. Menús desde 95 € por invitado.">
+<meta property="og:image" content="https://clientes.innovarteweb.com/finca-el-cortijo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EventVenue","@id":"https://www.fincaelcortijo.es/#finca","name":"Finca El Cortijo","url":"https://www.fincaelcortijo.es/","telephone":"+34627437966","email":"info@fincaelcortijo.es","maximumAttendeeCapacity":300,"address":{"@type":"PostalAddress","streetAddress":"Partida de Jubalcoy, P1","postalCode":"03295","addressLocality":"Elche","addressRegion":"Alicante","addressCountry":"ES"},"sameAs":["https://www.instagram.com/fincaelcortijoelche/","https://www.facebook.com/ElCortijoElche"]},{"@type":"WebSite","url":"https://www.fincaelcortijo.es/","name":"Finca El Cortijo","inLanguage":"es"}]}</script>
+<link rel="preload" href="web/letra/Forum-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="web/fotos/portada-atardecer.webp" as="image">
+<link rel="stylesheet" href="web/motor.css">
+<style>
+@font-face{font-family:Forum;src:url(web/letra/Forum-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(web/letra/Albert-Sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--seto:#141A0B;--verde:#273216;--cal:#F3EFE8;--cal2:#E7E1D6;--teja:#94553F;--farol:#F2B45A;--lado:max(16px,2.6vw);--sale:cubic-bezier(.16,1,.3,1);
+--m-marca:#273216;--m-sobre-marca:#F3EFE8;--m-papel:#F3EFE8;--m-tinta:#141A0B;--m-raya:#141A0B33;--m-letra:"Albert Sans",sans-serif;--m-radio:0px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:84px}
+body{margin:0;overflow-x:clip;background:var(--cal);color:var(--seto);font:400 18px/1.5 "Albert Sans",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px}
+.osc :focus-visible,.portada :focus-visible,.pie :focus-visible{outline-color:var(--cal)}
+.osc{background:var(--seto);color:var(--cal)}
+.gigante{font:400 clamp(72px,14vw,250px)/.86 Forum,serif;letter-spacing:-.025em}
+.grande{font-weight:400;font-size:clamp(35px,7.3vw,132px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.titulo{font-weight:400;font-size:clamp(36px,5.2vw,92px);line-height:1.02;letter-spacing:-.038em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;background:var(--verde);color:var(--cal);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .15s var(--sale)}
+.btn:active{transform:scale(.97)}
+.btn.c{background:var(--cal);color:var(--seto)}
+.btn.l{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.ico{width:24px;height:24px;flex:none}
+.salto{position:fixed;left:12px;top:12px;z-index:90;display:flex;align-items:center;min-height:48px;padding:0 16px;background:var(--cal);color:var(--seto);transform:translateY(-140px)}.salto:focus{transform:none}
+
+/* cabecera */
+.cab{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--lado);color:var(--cal);transition:color .45s;pointer-events:none}
+.cab::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(var(--fondo,#141A0B) 42%,transparent);opacity:0;transition:opacity .45s}
+.cab>*{pointer-events:auto}
+.logo{position:relative;display:block;width:172px;height:56px;transition:opacity .4s}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left;transition:opacity .45s}
+.logo .os{opacity:0}
+[data-tema=portada] .logo{opacity:0;visibility:hidden}
+[data-tema=osc] .cab::before,[data-tema=cal] .cab::before,[data-tema=teja] .cab::before{opacity:.94}
+[data-tema=cal]{--fondo:var(--cal)}[data-tema=cal] .cab::before{inset:0;background:var(--cal);opacity:1}[data-tema=teja]{--fondo:var(--teja)}
+[data-tema=cal] .cab{color:var(--seto)}
+[data-tema=cal] .logo .os{opacity:1}[data-tema=cal] .logo .cl{opacity:0}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a:not(.btn){min-height:44px;display:flex;align-items:center;padding:0 13px;text-decoration:none;font-size:16px;font-weight:500}
+.cab .btn{min-height:44px;background:var(--cal);color:var(--seto)}
+[data-tema=cal] .cab .btn{background:var(--verde);color:var(--cal)}
+[data-tema=portada] .nav a:not(.btn){text-shadow:0 0 14px #141a0b}
+.movil{display:none}
+.menu-m{position:fixed;inset:0;z-index:60;background:var(--teja);color:var(--cal);display:flex;flex-direction:column;justify-content:space-between;padding:14px var(--lado) max(28px,env(safe-area-inset-bottom))}
+.menu-m nav a{display:block;font-size:40px;line-height:1.35;letter-spacing:-.03em;text-decoration:none}
+.menu-m .cierra{align-self:flex-end;min-height:48px;padding:0 18px;background:var(--cal);color:var(--seto);border:0;font-weight:600}
+.menu-m .datos a{display:flex;min-height:44px;align-items:center}
+
+/* 1 portada */
+.portada{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#171309;color:var(--cal)}
+.portada .cielo{position:absolute;inset:0;isolation:isolate}
+.portada .cielo img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.portada .cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(#141a0b66,transparent 30%,transparent 55%,#0e0b05b8)}
+.portada .noche{position:absolute;inset:0;background:var(--seto);opacity:0}
+.portada h1{position:absolute;inset:0;margin:0}
+.portada h1 span{position:absolute}
+.portada .p1{left:calc(var(--lado) - .04em);top:.09em}
+.portada .p2{right:var(--lado);bottom:.2em}
+.portada .abajo{position:absolute;left:var(--lado);bottom:max(28px,2.6vw)}
+.portada .abajo p{font-size:clamp(18px,1.55vw,26px);line-height:1.25;margin-bottom:16px;max-width:14em;text-shadow:0 0 16px #0e0b05}
+
+/* 2 frases */
+.frase{padding:clamp(120px,24vh,260px) var(--lado) clamp(90px,17vh,190px)}
+.frase .grande>span{display:block}
+.frase .b{text-align:right;margin-left:auto;max-width:12.6em}
+.frase.osc{padding-top:clamp(150px,34vh,360px)}
+
+/* 3 foto que crece */
+.crece{position:relative;height:100vh;overflow:hidden}
+.crece img{width:100%;height:100%;object-fit:cover}
+.crece figcaption{position:absolute;left:var(--lado);bottom:var(--lado);background:var(--seto);color:var(--cal);padding:7px 12px;font-size:16px}
+
+/* 4 el dia */
+.dia{padding:clamp(110px,24vh,240px) var(--lado) clamp(60px,10vh,120px)}
+.dia h2{text-align:right;margin-bottom:clamp(22px,3vw,48px)}
+.rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:max(8px,.9vw);row-gap:clamp(70px,15vh,170px);align-items:start}
+.rejilla>:nth-child(4n+3){align-self:end}
+.hueco-f{display:block;text-decoration:none}
+.hueco-f .v{display:block;overflow:hidden}
+.hueco-f img{width:100%}
+.hueco-f .n{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:12px;font-size:clamp(18px,1.5vw,24px)}
+.hueco-f .n b{font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.hueco-f .n i{font-style:normal;font-size:16px;opacity:.82;text-align:right}
+.precio{align-self:center;padding:0 0 0 clamp(0px,4vw,80px)}
+.precio p{max-width:27em;margin:20px 0 26px;opacity:.88}
+
+/* 5 isabel */
+.isabel{padding:clamp(110px,22vh,230px) var(--lado) clamp(30px,5vh,60px)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:max(8px,.9vw);align-items:end;margin-top:clamp(20px,3vw,50px)}
+.dos .txt{padding-right:clamp(0px,7vw,140px);font-size:clamp(18px,1.6vw,27px);line-height:1.36}
+.dos .txt p+p,.dos .txt div+p{margin-top:1em}.dos .txt .btns{margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.enderezada{position:relative}
+.enderezada img{width:100%}
+.enderezada figcaption{padding-top:10px;font-size:16px;opacity:.85}
+
+/* 6 la puerta */
+.puerta{position:relative;overflow:clip}
+.escena{position:relative;height:100vh;min-height:560px;overflow:hidden;display:grid;place-items:center}
+.porton{position:absolute;inset:0;width:100%;height:100%}
+.porton *{vector-effect:non-scaling-stroke}
+.obra{stroke:#F3EFE8;stroke-opacity:.62;stroke-width:1.2}
+.obra .tapa{fill:var(--seto)}.obra .hueco{fill:var(--cal);stroke:none}.obra .luz{stroke:none;opacity:.5}.obra .llama{stroke:none;fill:var(--farol);opacity:.8}
+.escena .grande{position:relative;z-index:3;text-align:center;font-size:clamp(38px,6.4vw,118px);padding:0 var(--lado)}
+.cosa{position:absolute;left:50%;top:50%;height:var(--alto);width:auto;max-width:none;z-index:2}
+.quieta .escena{height:auto;min-height:0;display:block;padding:120px var(--lado)}
+.quieta .porton{position:static;height:auto;display:block;max-width:1100px;margin:40px auto 0}
+.quieta .cosa{position:static;display:inline-block;height:150px;margin:10px 14px}
+.anda .puerta{height:560vh}
+.anda .escena{position:sticky;top:0}
+
+/* 7 montaje */
+.frase.cal{position:relative;z-index:2;padding-top:0}.anda .frase.cal{margin-top:-62vh}
+.montaje{position:relative}
+.vista{position:relative;overflow:hidden;background:var(--seto)}
+.vista img,.vista canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vista canvas{transition:opacity .6s ease}
+.vista img,.vista canvas{object-position:50% 62%}.vista [data-s=noche]{object-position:50% 100%}.vista [data-s=piscina]{object-position:50% 72%}.vista [data-s=arboles]{object-position:50% 80%}
+.mandos{background:var(--cal);color:var(--seto);display:grid;gap:18px 34px;padding:20px var(--lado)}
+.mandos fieldset{border:0;margin:0;padding:0;min-width:0}
+.mandos legend{padding:0;font-weight:600;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+.ops button{min-height:44px;padding:0 14px;border:0;background:var(--cal2);cursor:pointer;font-size:16px;white-space:nowrap;transition:background-color .2s,color .2s}
+.ops button[aria-pressed=true]{background:var(--verde);color:var(--cal)}
+.ops .color{display:flex;align-items:center;gap:8px;padding:0 13px 0 8px}
+.ops .color::before{content:"";width:28px;height:28px;background:var(--c);box-shadow:inset 0 0 0 1px #141a0b30}
+.mandos .nota{font-size:15px;line-height:1.4;max-width:62em}
+
+/* 8 motivos */
+.motivos{padding-top:clamp(100px,20vh,210px)}
+.motivos h2{padding:0 var(--lado);margin-bottom:clamp(24px,3.4vw,56px);max-width:12em}
+.tarjetas{display:grid;grid-template-columns:1.28fr 1fr .86fr}
+.tarjeta{min-height:clamp(380px,40vw,680px);padding:clamp(20px,2.6vw,46px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.tarjeta svg{width:clamp(110px,11vw,190px);height:auto;fill:none;stroke:currentColor;stroke-width:1.5;overflow:visible}
+.tarjeta h3{font-weight:500;font-size:clamp(23px,2vw,36px);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.tarjeta p{max-width:25em}
+.t1{background:var(--verde);color:var(--cal)}.t2{background:var(--teja);color:var(--cal)}.t3{background:var(--cal2)}
+.mas{padding:26px var(--lado) 0;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;font-size:clamp(18px,1.5vw,23px)}
+.mas ul{display:flex;flex-wrap:wrap;gap:0 22px}
+.mas a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* 9 opiniones */
+.opis{padding:clamp(110px,22vh,230px) 0 0;overflow:clip}
+.tira{display:flex;gap:.55em;width:max-content;white-space:nowrap}
+.cartas{display:flex;gap:max(8px,.9vw);padding:clamp(26px,3.6vw,60px) var(--lado) 0;width:max-content;align-items:flex-start}
+.carta{width:min(78vw,430px);min-height:270px;background:var(--cal2);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.carta:nth-child(2){margin-top:44px}.carta:nth-child(3){margin-top:14px}
+.carta h3{font-weight:500;font-size:27px;letter-spacing:-.02em;line-height:1.1}
+.carta.v{background:var(--verde);color:var(--cal)}
+.cifras{display:grid;grid-template-columns:auto auto minmax(0,1.3fr);gap:20px clamp(30px,7vw,130px);padding:clamp(60px,10vh,110px) var(--lado) 0;justify-content:center}
+.cifras dt{font-size:clamp(64px,9vw,164px);line-height:.95;letter-spacing:-.05em}
+.cifras dd{max-width:15em;margin-top:8px}
+.cifras>div{display:flex;flex-direction:column}
+
+/* 10 donde y visita */
+.donde{padding:clamp(120px,24vh,250px) var(--lado) 0}
+.visita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:max(8px,.9vw);padding:clamp(100px,18vh,190px) var(--lado) clamp(90px,16vh,170px)}
+.visita .izq{padding-right:clamp(0px,7vw,140px)}
+.visita .izq p{margin:22px 0;max-width:26em}
+.vias{display:grid;gap:2px;margin-top:26px}
+.vias a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;border-top:1px solid #141a0b40;text-decoration:none}
+.vias a b{font-weight:600}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;align-content:start}
+form.f label{display:grid;gap:6px;font-weight:600;font-size:16px;align-content:start;min-width:0}
+form.f .an{grid-column:1/-1}
+form.f input,form.f select,form.f textarea{width:100%;min-height:52px;padding:12px;border:1px solid #141a0b80;background:#FBF9F5;border-radius:0;font-weight:400;font-size:17px;appearance:none}
+form.f select{background:#FBF9F5 linear-gradient(45deg,transparent 50%,#141A0B 50%) calc(100% - 20px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,#141A0B 50%) calc(100% - 14px) 55%/7px 7px no-repeat,#FBF9F5}
+form.f select{background:#FBF9F5;appearance:auto}
+form.f textarea{min-height:110px;resize:vertical}
+form.f .ck{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}
+form.f .ck input{width:24px;min-height:24px;height:24px;flex:none;appearance:auto;accent-color:var(--verde)}
+.resumen{background:var(--cal2);padding:12px 14px;font-size:16px}
+
+/* 11 pie */
+.pie{background:var(--teja);color:var(--cal);padding:clamp(70px,12vh,130px) 0 max(100px,env(safe-area-inset-bottom));overflow:clip}
+.cols{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:30px;padding:0 var(--lado);font-size:clamp(18px,1.5vw,23px)}
+.cols a{white-space:nowrap;display:flex;align-items:center;min-height:44px;text-decoration:none}
+.cols div:last-child a{justify-content:flex-end;gap:12px;text-align:right}
+.cols div:last-child p{text-align:right;margin-top:10px}
+.pie .rotulo{white-space:nowrap;width:max-content;font:400 34vw/1 Forum,serif;letter-spacing:-.03em;margin:.12em 0 .1em}
+.fin{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;padding:0 var(--lado);font-size:16px}
+.fin a{display:inline-flex;min-height:44px;align-items:center}
+
+/* fichas */
+.ficha{padding:104px var(--lado) clamp(80px,14vh,150px)}
+.ficha .miga{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:5px}
+.ficha h1{margin:8px 0 clamp(24px,3vw,46px)}
+.fcuerpo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
+.fotos-f{display:grid;gap:max(8px,.9vw)}
+.fotos-f button{display:block;border:0;padding:0;background:none;cursor:zoom-in}
+.fotos-f img{width:100%}
+.ftxt{position:sticky;top:104px;font-size:19px}
+.ftxt .corto{font-size:clamp(23px,2vw,33px);line-height:1.2;letter-spacing:-.02em;margin-bottom:20px}
+.ftxt div p+p{margin-top:.8em}
+.ftxt ul{margin:24px 0;border-top:1px solid #141a0b40}
+.ftxt li{padding:11px 0;border-bottom:1px solid #141a0b26}
+.ftxt .pv{font-weight:600;margin-top:20px}
+.otras{margin-top:clamp(70px,12vh,130px)}
+.otras h2{font-weight:400;font-size:clamp(28px,3vw,50px);letter-spacing:-.03em;margin-bottom:20px}
+.otras .rej3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px max(8px,.9vw);align-items:start}
+.dudas{max-width:900px}
+.dudas details{border-top:1px solid #141a0b40}
+.dudas summary{min-height:64px;display:flex;align-items:center;font-size:clamp(20px,1.8vw,27px);letter-spacing:-.015em;cursor:pointer}
+.dudas details p{padding:0 0 22px;max-width:38em}
+
+/* flotantes */
+.flot{position:fixed;right:max(16px,1.4vw);bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:flex;gap:8px;transition:transform .4s var(--sale),opacity .3s,visibility .3s}
+.flot a,.flot button{min-width:54px;height:54px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--verde);color:var(--cal);box-shadow:0 0 0 1px #f3efe855;text-decoration:none;cursor:pointer;font-weight:600;font-size:16px}
+.flot .pide{display:none}
+.oculta .flot{transform:translateY(90px);opacity:0;visibility:hidden}
+
+/* palabras */
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .05em .2em;margin:-.14em -.05em -.2em}
+.pal>i{display:inline-block;font-style:normal}
+@media (hover:hover) and (pointer:fine){
+.btn:hover{background:#3a4a20}.btn.c:hover,.cab .btn:hover{background:#fff;color:var(--seto)}[data-tema=cal] .cab .btn:hover{background:#3a4a20;color:var(--cal)}.btn.l:hover{background:#141a0b14}
+.hueco-f:hover .n b{text-decoration-color:currentColor}.flot a:hover,.flot button:hover{background:#3a4a20}.nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+}
+@media(min-width:901px){
+.anda .montaje{height:190vh}
+.anda .pega{position:sticky;top:0}
+.pega{position:relative;height:100vh;min-height:620px;padding-top:84px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.mandos{padding-block:18px 22px;grid-template-columns:auto auto auto;justify-content:space-between;align-items:start}
+.mandos .nota{grid-column:1/3;order:1}.mandos .btn{order:2;justify-self:end;align-self:end}
+}
+@media(min-width:901px) and (max-width:1340px){.mandos{gap:14px 20px}.ops{gap:4px}.ops button{padding:0 10px;font-size:15px}.ops .color{padding:0 9px 0 6px;gap:6px}.ops .color::before{width:22px;height:22px}}
+@media(min-width:901px) and (max-width:1220px){.mandos{grid-template-columns:auto auto}.mandos .nota{grid-column:1/-1}.mandos .btn{order:0}}
+@media(max-width:900px){
+.nav a:not(.btn),.nav .btn{display:none}
+.movil{display:flex;gap:8px}
+.movil a,.movil button{min-width:48px;height:48px;border:0;display:flex;align-items:center;justify-content:center;background:var(--cal);color:var(--seto);font-weight:600;font-size:16px;padding:0 14px;cursor:pointer}
+.movil a{padding:0}
+[data-tema=cal] .movil>*{background:var(--verde);color:var(--cal)}
+.logo{width:138px;height:46px}
+.cab{padding-block:10px}
+.portada .cielo{inset:0;background:#4d4458}
+.portada .cielo img{position:absolute;left:0;top:13%;height:72%;object-position:52.5% 50%}
+.portada .cielo::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#4d4458 13%,#4d445800 30%,#1c100600 66%,#1c1006 85%)}
+.portada .cielo::after{background:linear-gradient(#141a0b55,transparent 26%)}
+.portada .gigante{font-size:min(23vw,15svh)}
+.portada h1{inset:0 0 auto;height:calc(100svh - 130px);min-height:404px}
+.portada .p2{bottom:.1em}
+.portada .abajo{bottom:20px;max-width:none}
+.portada .abajo p{margin-bottom:10px;font-size:clamp(15px,4.5vw,19px);letter-spacing:-.015em;white-space:nowrap;max-width:none}
+.frase .b{max-width:none}
+.frase.osc{padding-top:26vh}
+.crece{height:auto;aspect-ratio:1}
+.dia{padding-top:110px}
+.rejilla{grid-template-columns:minmax(0,1fr);row-gap:40px}
+.rejilla>:nth-child(4n+3){align-self:start}
+.precio{padding:20px 0 0}
+.dos,.visita,.fcuerpo{grid-template-columns:minmax(0,1fr)}
+.isabel .enderezada,.donde .enderezada{order:-1;margin-bottom:22px}
+.dos .txt,.visita .izq{padding-right:0}
+.anda .puerta{height:390vh}
+.escena .grande{font-size:clamp(40px,11.6vw,72px);max-width:7.6em}
+.c-maceta,.c-centro{display:none}
+.vista{height:44svh;min-height:270px;position:sticky;top:68px;z-index:1}
+.mandos{padding-block:16px 0;gap:13px}.mandos legend{margin-bottom:5px}.ops{gap:5px}.ops button{padding:0 11px}.ops .color{padding:0 10px 0 7px;gap:7px}
+.mandos .btn{justify-self:start}
+.tarjetas{grid-template-columns:minmax(0,1fr)}
+.tarjeta{min-height:320px;padding:24px var(--lado)}
+.tarjeta svg{width:110px}
+.cifras{grid-template-columns:auto auto;justify-content:space-between}
+.cifras>:last-child{grid-column:1/-1}
+.visita .izq{margin-bottom:34px}
+.cols{grid-template-columns:1fr 1fr}
+.cols div:last-child{grid-column:1/-1}.cols div:last-child a{justify-content:flex-start;text-align:left}.cols div:last-child p{text-align:left}
+.pie .rotulo{font-size:46vw}
+.ficha{padding-top:84px}.ftxt{position:static}
+.otras .rej3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.otras .rej3 .n{flex-direction:column;gap:0}.otras .rej3 .n i{text-align:left}
+.flot{left:0;right:0;bottom:0;gap:0;padding-bottom:env(safe-area-inset-bottom);background:var(--verde)}
+.flot a,.flot button{flex:1;border-radius:0;box-shadow:none;height:58px}
+.flot button{flex:0 0 62px;border-right:1px solid #f3efe833}
+.flot .pide{display:flex;background:var(--cal);color:var(--seto)}
+}
+@media(max-width:480px){form.f{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.flot .t{display:none}}
+</style>
+</head>
+<body data-tema="portada" class="oculta">
+<a class="salto" href="#visita">Ir a pedir visita</a>
+<div data-aviso hidden style="position:relative;z-index:50;background:#94553F;color:#F3EFE8;padding:10px 20px;display:flex;justify-content:space-between"><a data-aviso-texto href="#"></a><button data-aviso-cerrar aria-label="Cerrar el aviso">×</button></div>
+<header class="cab">
+  <a class="logo" href="#" aria-label="Finca El Cortijo, inicio"><img class="cl" src="web/marca/logo-horizontal-claro.svg" alt="" width="172" height="58"><img class="os" src="web/marca/logo-horizontal.svg" alt="" width="172" height="58"></a>
+  <nav class="nav" aria-label="Principal"><a href="#dia">La finca</a><a href="#montaje">Vuestro montaje</a><a href="#donde">Dónde está</a><a data-llamar data-campo="empresa.telefono"></a><a class="btn" href="#visita">Pedir visita</a></nav>
+  <div class="movil"><a data-llamar aria-label="Llamar a la finca"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.500 1.500a11 11 0 0 0 5 5l1.500 -2.500l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></a><button data-menu-abrir aria-controls="menu" aria-expanded="false">Menú</button></div>
+</header>
+<div class="menu-m" id="menu" data-menu hidden>
+  <button class="cierra" data-menu-abrir aria-controls="menu">Cerrar</button>
+  <nav aria-label="Menú"><a href="#dia">La finca</a><a href="#montaje">Vuestro montaje</a><a href="#donde">Dónde está</a><a href="#/preguntas">Preguntas</a><a href="#visita">Pedir visita</a></nav>
+  <div class="datos"><a data-llamar data-campo="empresa.telefono"></a><a data-correo></a></div>
+</div>
+
+<main>
+<div data-inicio>
+
+<section class="portada" data-t="portada">
+  <div class="cielo"><img src="web/fotos/portada-atardecer.webp" width="1440" height="1440" fetchpriority="high" alt="Portón de madera de Finca El Cortijo al anochecer, con los faroles encendidos"></div>
+  <div class="noche"></div>
+  <h1 class="gigante"><span class="p1">Finca </span><span class="p2">El Cortijo</span></h1>
+  <div class="abajo"><p data-campo="portada.frase"></p><a class="btn c" href="#visita">Pedir visita</a></div>
+</section>
+
+<section class="frase osc" data-t="osc"><p class="grande" data-enciende><span class="a" data-campo="textos.frase1_a"></span> <span class="b" data-campo="textos.frase1_b"></span></p></section>
+
+<section class="osc" data-t="osc"><figure class="crece" data-crece><img src="web/fotos/jardin-mesa-redonda.webp" width="1600" height="1066" loading="lazy" alt="Mesas redondas montadas en el césped, bajo los árboles"><figcaption data-campo="textos.foto1"></figcaption></figure></section>
+
+<section class="dia osc" id="dia" data-t="osc">
+  <h2 class="titulo" data-sube data-campo="textos.dia_titulo"></h2>
+  <div class="rejilla"><template data-lista="espacios"><a class="hueco-f" data-ir data-apaga><span class="v"><img data-foto="foto" loading="lazy"></span><span class="n"><b data-campo="nombre"></b><i data-campo="dato"></i></span></a></template>
+  <div class="precio"><h3 class="titulo" data-sube data-campo="textos.precio_titulo"></h3><p data-campo="textos.precio_texto"></p><a class="btn c" href="#visita">Pedir visita</a></div></div>
+</section>
+
+<section class="isabel osc" data-t="osc">
+  <h2 class="titulo" data-sube data-campo="textos.isabel_titulo"></h2>
+  <div class="dos"><div class="txt"><div data-parrafos="textos.isabel_texto" data-lineas></div><div class="btns"><a class="btn c" href="#visita">Pedir visita</a></div></div>
+  <figure class="enderezada" data-endereza><img src="web/fotos/mesa-flores.webp" width="1280" height="1600" loading="lazy" alt="Mesa larga con una cascada de flores de colores en el jardín"><figcaption data-campo="textos.isabel_pie"></figcaption></figure></div>
+</section>
+
+<section class="puerta osc" id="puerta">
+  <div class="escena"><svg class="porton" viewBox="0 340 1540 1110" aria-hidden="true" fill="none"><defs><radialGradient id="halo"><stop offset="0" stop-color="#F2B45A" stop-opacity=".62"/><stop offset=".35" stop-color="#F2B45A" stop-opacity=".2"/><stop offset="1" stop-color="#F2B45A" stop-opacity="0"/></radialGradient></defs><g class="obra">
+<path d="M290 1230V545M1250 1230V545M-900 1300L290 1240M2440 1300L1250 1240"/>
+<path d="M255 545V500H1285V545zM300 500l24-28h892l24 28"/>
+<path d="M262 574q14.9 -22.3 29.8 0.0M277 563l10 -40M292 574q14.9 -22.3 29.8 0.0M307 563l10 -40M322 574q14.9 -22.3 29.8 0.0M336 563l10 -40M351 574q14.9 -22.3 29.8 0.0M366 563l10 -40M381 574q14.9 -22.3 29.8 0.0M396 563l10 -40M411 574q14.9 -22.3 29.8 0.0M426 563l10 -40M440 574q14.9 -22.3 29.8 0.0M455 563l10 -40M470 574q14.9 -22.3 29.8 0.0M485 563l10 -40"/><path d="M1040 574q14.9 -22.3 29.8 0.0M1055 563l10 -40M1070 574q14.9 -22.3 29.8 0.0M1085 563l10 -40M1100 574q14.9 -22.3 29.8 0.0M1114 563l10 -40M1129 574q14.9 -22.3 29.8 0.0M1144 563l10 -40M1159 574q14.9 -22.3 29.8 0.0M1174 563l10 -40M1189 574q14.9 -22.3 29.8 0.0M1204 563l10 -40M1218 574q14.9 -22.3 29.8 0.0M1233 563l10 -40M1248 574q14.9 -22.3 29.8 0.0M1263 563l10 -40"/>
+<path d="M290 860L-900 760M290 905L-900 812M1250 860L2440 760M1250 905L2440 812"/>
+<path d="M290 892q-19.8 28.1 -39.7 -3.2M270 905l-13 -54M250 889q-19.8 28.1 -39.7 -3.2M230 901l-13 -54M211 886q-19.8 28.1 -39.7 -3.2M191 898l-13 -54M171 882q-19.8 28.1 -39.7 -3.2M151 895l-13 -54M131 879q-19.8 28.1 -39.7 -3.2M112 892l-13 -54M92 876q-19.8 28.1 -39.7 -3.2M72 889l-13 -54M52 873q-19.8 28.1 -39.7 -3.2M32 885l-13 -54M12 870q-19.8 28.1 -39.7 -3.2M-7 882l-13 -54M-27 866q-19.8 28.1 -39.7 -3.2M-47 879l-13 -54M-67 863q-19.8 28.1 -39.7 -3.2M-87 876l-13 -54M-107 860q-19.8 28.1 -39.7 -3.2M-126 873l-13 -54M-146 857q-19.8 28.1 -39.7 -3.2M-166 869l-13 -54M-186 854q-19.8 28.1 -39.7 -3.2M-206 866l-13 -54M-226 850q-19.8 28.1 -39.7 -3.2M-245 863l-13 -54M-265 847q-19.8 28.1 -39.7 -3.2M-285 860l-13 -54M-305 844q-19.8 28.1 -39.7 -3.2M-325 857l-13 -54M-345 841q-19.8 28.1 -39.7 -3.2M-364 853l-13 -54M-384 838q-19.8 28.1 -39.7 -3.2M-404 850l-13 -54M-424 834q-19.8 28.1 -39.7 -3.2M-444 847l-13 -54M-464 831q-19.8 28.1 -39.7 -3.2M-483 844l-13 -54M-503 828q-19.8 28.1 -39.7 -3.2M-523 841l-13 -54M-543 825q-19.8 28.1 -39.7 -3.2M-563 837l-13 -54M-583 822q-19.8 28.1 -39.7 -3.2M-602 834l-13 -54M-622 818q-19.8 28.1 -39.7 -3.2M-642 831l-13 -54M-662 815q-19.8 28.1 -39.7 -3.2M-682 828l-13 -54M-702 812q-19.8 28.1 -39.7 -3.2M-722 825l-13 -54M-741 809q-19.8 28.1 -39.7 -3.2M-761 821l-13 -54M-781 806q-19.8 28.1 -39.7 -3.2M-801 818l-13 -54M-821 802q-19.8 28.1 -39.7 -3.2M-840 815l-13 -54M-860 799q-19.8 28.1 -39.7 -3.2M-880 812l-13 -54"/><path d="M1250 892q19.8 -31.4 39.7 -3.2M1270 876l13 -54M1290 889q19.8 -31.4 39.7 -3.2M1310 873l13 -54M1329 886q19.8 -31.4 39.7 -3.2M1349 870l13 -54M1369 882q19.8 -31.4 39.7 -3.2M1389 867l13 -54M1409 879q19.8 -31.4 39.7 -3.2M1428 863l13 -54M1448 876q19.8 -31.4 39.7 -3.2M1468 860l13 -54M1488 873q19.8 -31.4 39.7 -3.2M1508 857l13 -54M1528 870q19.8 -31.4 39.7 -3.2M1547 854l13 -54M1567 866q19.8 -31.4 39.7 -3.2M1587 851l13 -54M1607 863q19.8 -31.4 39.7 -3.2M1627 847l13 -54M1647 860q19.8 -31.4 39.7 -3.2M1666 844l13 -54M1686 857q19.8 -31.4 39.7 -3.2M1706 841l13 -54M1726 854q19.8 -31.4 39.7 -3.2M1746 838l13 -54M1766 850q19.8 -31.4 39.7 -3.2M1785 835l13 -54M1805 847q19.8 -31.4 39.7 -3.2M1825 831l13 -54M1845 844q19.8 -31.4 39.7 -3.2M1865 828l13 -54M1885 841q19.8 -31.4 39.7 -3.2M1904 825l13 -54M1924 838q19.8 -31.4 39.7 -3.2M1944 822l13 -54M1964 834q19.8 -31.4 39.7 -3.2M1984 819l13 -54M2004 831q19.8 -31.4 39.7 -3.2M2023 815l13 -54M2043 828q19.8 -31.4 39.7 -3.2M2063 812l13 -54M2083 825q19.8 -31.4 39.7 -3.2M2103 809l13 -54M2123 822q19.8 -31.4 39.7 -3.2M2142 806l13 -54M2162 818q19.8 -31.4 39.7 -3.2M2182 803l13 -54M2202 815q19.8 -31.4 39.7 -3.2M2222 799l13 -54M2242 812q19.8 -31.4 39.7 -3.2M2262 796l13 -54M2281 809q19.8 -31.4 39.7 -3.2M2301 793l13 -54M2321 806q19.8 -31.4 39.7 -3.2M2341 790l13 -54M2361 802q19.8 -31.4 39.7 -3.2M2380 787l13 -54M2400 799q19.8 -31.4 39.7 -3.2M2420 783l13 -54"/>
+<path d="M112 1252V890H232V1246M128 1250V906H216V1246M1330 940h110v150h-110zM1348 958h74v114h-74z"/>
+<path d="M490 1230V545M1050 1230V545"/>
+<circle class="luz" cx="392" cy="632" r="150" fill="url(#halo)"/><g class="hierro"><circle cx="392" cy="583" r="7"/><path d="M392 590l-22 28h44zM375 618h34v42h-34zM370 660h44M386 618v42M398 618v42M392 660v14"/></g><rect class="llama" x="377" y="620" width="30" height="38"/><circle class="luz" cx="1148" cy="632" r="150" fill="url(#halo)"/><g class="hierro"><circle cx="1148" cy="583" r="7"/><path d="M1148 590l-22 28h44zM1131 618h34v42h-34zM1126 660h44M1142 618v42M1154 618v42M1148 660v14"/></g><rect class="llama" x="1133" y="620" width="30" height="38"/>
+<rect class="hueco" x="520" y="560" width="500" height="670"/>
+<g class="hoja izq"><rect class="tapa" x="520" y="560" width="250" height="670"/><rect x="558" y="610" width="174" height="110"/><rect x="574" y="626" width="142" height="78"/><rect x="558" y="760" width="174" height="250"/><rect x="574" y="776" width="142" height="218"/><rect x="558" y="1060" width="174" height="110"/><rect x="574" y="1076" width="142" height="78"/><rect x="532" y="575" width="226" height="640"/><circle cx="645" cy="885" r="24"/><circle cx="645" cy="892" r="13"/></g><g class="hoja der"><rect class="tapa" x="770" y="560" width="250" height="670"/><rect x="808" y="610" width="174" height="110"/><rect x="824" y="626" width="142" height="78"/><rect x="808" y="760" width="174" height="250"/><rect x="824" y="776" width="142" height="218"/><rect x="808" y="1060" width="174" height="110"/><rect x="824" y="1076" width="142" height="78"/><rect x="782" y="575" width="226" height="640"/><circle cx="895" cy="885" r="24"/><circle cx="895" cy="892" r="13"/></g>
+<rect class="marco" x="506" y="546" width="528" height="690"/></g></svg>
+  <h2 class="grande" data-campo="textos.puerta"></h2>
+  <img class="cosa c-silla" src="web/objetos/silla.webp" width="474" height="821" alt="" loading="lazy" decoding="async" data-d="-0.62,-0.42" data-m="-0.55,-0.62" style="--alto:40vh"><img class="cosa c-lampara" src="web/objetos/lampara.webp" width="641" height="900" alt="" loading="lazy" decoding="async" data-d="0.66,-0.3" data-m="0.62,-0.6" style="--alto:52vh"><img class="cosa c-tinaja" src="web/objetos/tinaja.webp" width="499" height="533" alt="" loading="lazy" decoding="async" data-d="-0.6,0.52" data-m="-0.55,0.62" style="--alto:34vh"><img class="cosa c-ramo" src="web/objetos/ramo.webp" width="682" height="855" alt="" loading="lazy" decoding="async" data-d="0.68,0.46" data-m="0.58,0.62" style="--alto:46vh"><img class="cosa c-maceta" src="web/objetos/maceta.webp" width="380" height="338" alt="" loading="lazy" decoding="async" data-d="-0.74,-0.18" data-m="0,0" style="--alto:26vh"><img class="cosa c-copa" src="web/objetos/copa.webp" width="379" height="734" alt="" loading="lazy" decoding="async" data-d="0.4,-0.66" data-m="0.3,-0.72" style="--alto:32vh"><img class="cosa c-bajoplato" src="web/objetos/bajoplato.webp" width="603" height="360" alt="" loading="lazy" decoding="async" data-d="-0.34,0.7" data-m="-0.4,0.66" style="--alto:24vh"><img class="cosa c-centro" src="web/objetos/centro.webp" width="900" height="410" alt="" loading="lazy" decoding="async" data-d="0.56,0.6" data-m="0,0" style="--alto:32vh"></div>
+</section>
+
+<section class="frase cal" id="montaje" data-t="cal"><h2 class="grande" data-enciende><span class="a" data-campo="textos.montaje_a"></span> <span class="b" data-campo="textos.montaje_b"></span></h2></section>
+<section class="montaje" data-t="cal"><div class="pega">
+  <div class="vista" data-crece><img src="web/ia/interior.webp" width="1500" height="1000" loading="lazy" alt="El sitio elegido de la finca, con las mesas montadas"></div>
+  <div class="mandos">
+    <fieldset><legend>Sitio</legend><div class="ops" data-op="sitio"><button type="button" aria-pressed="true" value="interior">Interior</button><button type="button" aria-pressed="false" value="arboles">Árboles</button><button type="button" aria-pressed="false" value="noche">De noche</button><button type="button" aria-pressed="false" value="piscina">Piscina</button></div></fieldset>
+    <fieldset><legend>Mantel</legend><div class="ops" data-op="mantel"><button type="button" aria-pressed="true" value="foto">Original</button><button type="button" class="color" style="--c:#B06248" aria-pressed="false" value="teja">Teja</button><button type="button" class="color" style="--c:#96A68A" aria-pressed="false" value="salvia">Salvia</button><button type="button" class="color" style="--c:#DDCFB4" aria-pressed="false" value="lino">Lino</button><button type="button" class="color" style="--c:#7690AC" aria-pressed="false" value="azul">Azul</button></div></fieldset>
+    <fieldset><legend>Flores</legend><div class="ops" data-op="flores"><button type="button" aria-pressed="true" value="blancas">Blancas</button><button type="button" aria-pressed="false" value="de color">De color</button><button type="button" aria-pressed="false" value="solo verde">Solo verde</button></div></fieldset>
+    <a class="btn" href="#visita" data-llevar>Pedir visita con este montaje</a>
+    <p class="nota" data-campo="textos.montaje_nota"></p>
+  </div></div>
+</section>
+
+<section class="motivos" data-t="cal">
+  <h2 class="titulo" data-sube data-campo="textos.motivos_titulo"></h2>
+  <div class="tarjetas">
+    <article class="tarjeta t1"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M6 116V22h108v94M2 22V12h116v10zM32 116V34h56v82M60 34v82"/><path pathLength="1" d="M38 41h16v14H38zM38 63h16v26H38zM38 96h16v13H38zM66 41h16v14H66zM66 63h16v26H66zM66 96h16v13H66zM16 40l5-6l5 6v12h-10zM94 40l5-6l5 6v12h-10z"/></svg><div><h3>Un solo evento al día</h3><p>No coincidís con otra boda ni hay prisa por recoger para la siguiente. Hasta las 04:00.</p></div></article>
+    <article class="tarjeta t2"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M6 50q9 -13.500 18 0q9 -13.500 18 0q9 -13.500 18 0q9 -13.500 18 0q9 -13.500 18 0q9 -13.500 18 0M15 43L27 16M33 43L42 16M51 43L55 16M69 43L66 16M87 43L79 16M105 43L93 16M24 16h72"/><path pathLength="1" d="M10 62v14M26 72v16M42 62v14M58 72v16M74 62v14M90 72v16M106 62v14M18 98v14M50 98v14M82 98v14"/></svg><div><h3>Si llueve, a cubierto</h3><p>Hay plan B dentro. En la visita veis cómo quedaría montado para los que seáis.</p></div></article>
+    <article class="tarjeta t3"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M34 8h52c2 34 -4 54 -26 58c-22 -4 -28 -24 -26 -58zM60 66v34M38 112c2 -10 12 -12 22 -12s20 2 22 12zM54 78h12"/><path pathLength="1" d="M34 22h52M42 22l22 40M58 22l16 30M74 22l8 14M78 22L56 62M62 22L46 52M46 22l-8 14"/></svg><div><h3>El catering, el que elijáis</h3><p>Hay que contratar uno: la finca no se alquila sin servicio de restauración.</p></div></article>
+  </div>
+  <div class="mas"><p data-campo="textos.motivos_mas"></p><ul><template data-lista="celebraciones"><li><a data-ir data-campo="nombre"></a></li></template></ul></div>
+</section>
+
+<section class="opis" data-t="cal">
+  <h2 class="tira titulo"><span data-campo="textos.opiniones_tira"></span><span aria-hidden="true" data-campo="textos.opiniones_tira"></span><span aria-hidden="true" data-campo="textos.opiniones_tira"></span><span aria-hidden="true" data-campo="textos.opiniones_tira"></span></h2>
+  <div class="cartas"><template data-lista="resumenes"><article class="carta"><h3 data-campo="titulo"></h3><p data-campo="texto"></p></article></template>
+  <article class="carta v"><h3>Leedlas enteras en su ficha</h3><p><a class="btn c" href="https://www.bodas.net/fincas/el-cortijo--e123967" target="_blank" rel="noopener">Ver en Bodas.net</a></p></article></div>
+  <dl class="cifras"><template data-lista="confianza"><div><dt data-campo="cifra"></dt><dd data-campo="texto"></dd></div></template></dl>
+</section>
+
+<section class="donde" id="donde" data-t="cal">
+  <h2 class="titulo" data-sube data-campo="textos.donde_titulo"></h2>
+  <div class="dos"><div class="txt"><div data-parrafos="textos.donde_texto" data-lineas></div><p><span data-campo="empresa.direccion"></span>, <span data-campo="empresa.cp"></span></p><div class="btns"><a class="btn" data-mapa>Abrir en Google Maps</a></div></div>
+  <figure class="enderezada" data-endereza><img src="web/fotos/entrada-dia.webp" width="1600" height="1066" loading="lazy" alt="Entrada de la finca de día: portón oscuro, muro blanco, tejas y una tinaja"></figure></div>
+</section>
+
+<section class="visita" id="visita" data-t="cal">
+  <div class="izq"><h2 class="titulo" data-sube data-campo="textos.visita_titulo"></h2><p data-campo="textos.visita_texto"></p>
+    <div class="vias"><a data-llamar><span>Teléfono</span><b data-campo="empresa.telefono"></b></a><a data-whatsapp="Hola, queremos ver la finca"><span>WhatsApp</span><b>639 302 562</b></a><a href="mailto:info@fincaelcortijo.es"><span>Correo</span><b data-campo="empresa.correo"></b></a></div></div>
+  <div><form class="f" data-peticion="Visita">
+    <label class="an">¿Qué celebráis?<select name="asunto" data-opciones="celebraciones" required><option value="">Elegid</option></select></label>
+    <label>Fecha o mes<input name="Fecha" placeholder="Septiembre de 2027" required></label>
+    <label>Invitados, más o menos<input name="Invitados" type="number" inputmode="numeric" min="1" max="600" required></label>
+    <label>Nombre<input name="nombre" autocomplete="name" required></label>
+    <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+    <label class="an">Cuándo podéis venir a verla<input name="Visita" placeholder="Un sábado por la mañana"></label>
+    <label class="an">Algo que debamos saber<textarea name="mensaje"></textarea></label>
+    <input type="hidden" name="Montaje" value=""><p class="resumen an" data-resumen hidden></p>
+    <label class="ck an"><input type="checkbox" name="acepto" required><span>Acepto que uséis estos datos para contestarme.</span></label>
+    <button class="btn an">Pedir visita</button>
+    <template data-gracias><p class="titulo">Recibido</p><p style="margin-top:16px" data-campo="textos.enviado"></p></template>
+  </form></div>
+</section>
+</div>
+<div data-paginas hidden></div>
+</main>
+
+<template data-pagina="espacios"><article class="ficha"><a class="miga" href="#dia">Volver a El día, en orden</a><h1 class="titulo" data-campo="nombre"></h1>
+  <div class="fcuerpo"><div class="fotos-f" data-galeria><template data-lista="fotos"><button aria-label="Ver la foto grande"><img data-foto="."></button></template></div>
+  <div class="ftxt"><p class="corto" data-campo="corto"></p><div data-parrafos="texto"></div><ul><template data-lista="incluye"><li data-campo="."></li></template></ul><div class="btns"><a class="btn" href="#visita">Pedir visita</a><a class="btn l" data-whatsapp="Hola, tenemos una duda sobre {nombre}">Preguntar por WhatsApp</a></div></div></div>
+  <div class="otras"><h2>Más momentos del día</h2><div class="rej3"><template data-lista="espacios" data-menos data-max="3"><a class="hueco-f" data-ir><span class="v"><img data-foto="foto" loading="lazy"></span><span class="n"><b data-campo="nombre"></b><i data-campo="dato"></i></span></a></template></div></div></article></template>
+
+<template data-pagina="celebraciones"><article class="ficha"><a class="miga" href="#">Volver al inicio</a><h1 class="titulo" data-campo="nombre"></h1>
+  <div class="fcuerpo"><div class="fotos-f" data-galeria><template data-lista="fotos"><button aria-label="Ver la foto grande"><img data-foto="."></button></template></div>
+  <div class="ftxt"><p class="corto" data-campo="corto"></p><div data-parrafos="texto"></div><p class="pv" data-si="precio" data-campo="precio"></p><ul><template data-lista="incluye"><li data-campo="."></li></template></ul><div class="btns"><a class="btn" href="#visita">Pedir visita</a><a class="btn l" data-whatsapp="Hola, queremos información sobre {nombre}">Preguntar por WhatsApp</a></div></div></div>
+  <div class="otras"><h2>Otras celebraciones</h2><div class="rej3"><template data-lista="celebraciones" data-menos data-max="3"><a class="hueco-f" data-ir><span class="v"><img data-foto="foto" loading="lazy"></span><span class="n"><b data-campo="nombre"></b></span></a></template></div></div></article></template>
+
+<template data-pagina="preguntas"><article class="ficha"><a class="miga" href="#">Volver al inicio</a><h1 class="titulo">Preguntas de las parejas</h1><div class="dudas"><template data-lista="preguntas"><details><summary data-campo="p"></summary><p data-campo="r"></p></details></template></div><div class="btns" style="margin-top:34px"><a class="btn" href="#visita">Pedir visita</a></div></article></template>
+
+<footer class="pie" data-t="teja">
+  <div class="cols"><div><a href="#dia">La finca</a><a href="#montaje">Vuestro montaje</a><a href="#/preguntas">Preguntas</a><a href="#visita">Pedir visita</a></div>
+  <div><a href="https://www.instagram.com/fincaelcortijoelche/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/ElCortijoElche" target="_blank" rel="noopener">Facebook</a><a href="https://www.bodas.net/fincas/el-cortijo--e123967" target="_blank" rel="noopener">Bodas.net</a></div>
+  <div><a data-llamar><span>Teléfono</span> <span data-campo="empresa.telefono"></span></a><a data-whatsapp="Hola, queremos ver la finca"><span>WhatsApp</span> <span>639 302 562</span></a><a data-correo></a><p><span data-campo="empresa.direccion"></span>, <span data-campo="empresa.cp"></span></p></div></div>
+  <p class="rotulo" aria-hidden="true">El Cortijo</p>
+  <div class="fin"><p>Maqueta de demostración hecha por Innovarte Agency. No es la web oficial de la finca.</p><a href="https://www.fincaelcortijo.es/politica-privacidad" target="_blank" rel="noopener">Política de privacidad</a></div>
+</footer>
+
+<div class="flot" data-flotantes><button data-asistente aria-label="Preguntar al asistente"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20l-3 -3h-3a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3h6M17 3c.3 2.300 1.200 3.200 3.500 3.500c-2.300 .3 -3.200 1.200 -3.500 3.500c-.3 -2.300 -1.200 -3.200 -3.500 -3.500c2.300 -.3 3.200 -1.200 3.500 -3.500zM20 12v2a3 3 0 0 1 -3 3h-2l-3 3M7.500 11h.01M12 13h.01M8 13.500h2"/></svg></button><a data-whatsapp="Hola, queremos ver la finca" aria-label="Escribir por WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650 -3.800a9 9 0 1 1 3.400 2.900l-5.050 .9M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg><span class="t">WhatsApp</span></a><a class="pide" href="#visita">Pedir visita</a></div>
+
+<script src="web/datos.js"></script><script src="web/fotos.js"></script>
+<script src="web/vendor/gsap.min.js"></script><script src="web/vendor/ScrollTrigger.min.js"></script><script src="web/vendor/lenis.min.js"></script>
+<script src="web/motor.js"></script>
+<script src="web/cortijo.js"></script>
+
+<div style="background:#101010;color:#9a9a9a;font:13px/1.5 system-ui,sans-serif;padding:14px 20px;text-align:center;border-top:1px solid #2f2f2f">
+  Maqueta de demostración preparada por <a href="https://innovarteweb.com" style="color:#E8434D;text-decoration:none">Innovarte Agency</a>
+  para Finca El Cortijo. No es la web oficial de Finca El Cortijo. Las fotos de producto son suyas.
+  · <a href="mailto:innovarte.sl@gmail.com" style="color:#E8434D;text-decoration:none">innovarte.sl@gmail.com</a>
+</div>
+</body>
+</html>
