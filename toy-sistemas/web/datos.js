@@ -1,0 +1,93 @@
+/* Contenido de la web de Toy Sistemas. Lo edita el panel. Fuentes: toysistemas.com y puertastoy.com, vistas el 26 y 27/12/2026. */
+window.DATOS = {
+  slug: 'toy-sistemas',
+  empresa: { nombre: 'Toy Sistemas', telefono: '965 458 791', whatsapp: '34669885640', correo: 'info@toysistemas.com', direccion: 'C/ Antonio Mora Fernández, 26', cp: '03202 Elche (Alicante)', mapa: 'Toy Sistemas, C/ Antonio Mora Fernández, 26, 03202 Elche', instagram: 'https://www.instagram.com/toyseguridad/', facebook: 'https://www.facebook.com/Toy-Sistemas-SL-245351082293865/' },
+  aviso: { activo: false, texto: '', enlace: '#presupuesto' },
+  portada: { titular: 'Hacemos su puerta. Y la montamos.', frase: 'Más de 40 años en seguridad. Desde 1998, también en puertas automáticas.' },
+  textos: {
+    linea: 'Puertas de garaje y cancelas en Elche y Alicante',
+    abre1: 'Cerrada, protege su casa.', abre2: 'Abierta, no ocupa la entrada.',
+    acabados: 'Elija el panel. Y el color que quiera.',
+    medir: 'Vamos a medir a su casa.', medir_texto: 'La visita y el presupuesto no tienen coste ni compromiso.',
+    garantia: 'años de garantía.', garantia_texto: 'Entran los repuestos, el trabajo y los desplazamientos.',
+    dentro: 'Lo que la mueve va por dentro.', dentro_texto: 'Muelles, guías y herrajes de acero galvanizado. Los muelles trabajan a mucha presión, por eso la monta siempre un montador de la empresa.',
+    obras: 'Puertas ya montadas. Mire cómo quedan.',
+    cierre: 'Mándenos una foto del hueco. Le preparamos el presupuesto.', cierre_texto: 'Con la foto y unas medidas aproximadas podemos empezar. Luego vamos a medir.',
+    ia: 'Vea su puerta puesta', ia_texto: 'La misma fachada con tres puertas. La blanca es una obra real; las otras dos están puestas con IA y son orientativas.',
+    despues: 'Nos manda una foto y las medidas aproximadas.\nVamos a medir el hueco, sin coste ni compromiso.\nLa instala un montador de la empresa.\nQueda con garantía de 3 años.',
+    alicante: 'C/ Vall de Laguart, 6, 03006 Alicante', telefono_alicante: '966 141 244'
+  },
+  confianza: [{ cifra: '1998', texto: 'con puertas automáticas desde ese año' }, { cifra: '+40', texto: 'años de experiencia en seguridad' }, { cifra: '2', texto: 'sedes, en Elche y en Alicante' }],
+  opiniones: [],
+  preguntas: [
+    { p: '¿Cuánto cuesta una puerta?', r: 'Depende del tipo, de las medidas y del acabado. Mándenos una foto del hueco y las medidas aproximadas y le preparamos el presupuesto. [Pedir presupuesto](#presupuesto).', claves: ['precio', 'cuesta', 'cuanto vale', 'presupuesto', 'tarifa'] },
+    { p: '¿Van a casa a medir?', r: 'Sí. Vamos a ver el hueco y a medir sin coste ni compromiso.', claves: ['medir', 'visita', 'medicion', 'medidas', 'venir'] },
+    { p: '¿Qué garantía tienen?', r: 'Tres años, con repuestos, trabajo y desplazamientos incluidos.', claves: ['garantia', 'averia', 'se rompe'] },
+    { p: '¿Qué puerta va mejor en mi garaje?', r: 'La [seccional](#/puertas/seccional) sube en paneles y queda bajo el techo. La [enrollable](#/puertas/enrollable) se recoge en un rollo encima del hueco. Con una foto le decimos cuál cabe.', claves: ['garaje', 'mejor', 'seccional', 'enrollable', 'recomienda', 'diferencia'] },
+    { p: '¿Pueden poner motor a la puerta que ya tengo?', r: 'Sí. Ponemos motor a puertas que ya existen y también las reparamos. [Motores y reparación](#/servicios/motores-y-reparacion).', claves: ['motor', 'motorizar', 'automatizar', 'reparar', 'reparacion', 'arreglar', 'mando'] },
+    { p: '¿Hace falta obra?', r: 'Muchas veces no. Una basculante o una corredera de interior se puede cambiar por una seccional aprovechando el premarco. Si hiciera falta albañil, va aparte del presupuesto.', claves: ['obra', 'albañil', 'premarco', 'basculante'] },
+    { p: '¿En qué colores se hacen?', r: 'En cualquier color de la carta RAL y en imitación madera. Puede [probar los acabados](#acabados) en esta página o verlos en la exposición de Elche.', claves: ['color', 'ral', 'madera', 'acabado', 'exposicion'] },
+    { p: '¿Dónde trabajan?', r: 'En Elche, Alicante y otros municipios de la provincia, como Santa Pola, Crevillente, Aspe, Novelda, Torrevieja, San Vicente o Benidorm.', claves: ['donde', 'zona', 'pueblo', 'santa pola', 'torrevieja', 'benidorm', 'direccion'] },
+    { p: '¿Tienen cajas fuertes?', r: 'Sí, nuevas y de ocasión, y somos servicio técnico oficial de FAC y ARFE. [Ver cajas fuertes](#/servicios/cajas-fuertes).', claves: ['caja', 'fuerte', 'fac', 'arfe'] },
+    { p: '¿Qué horario tienen?', r: 'El horario no lo tengo aquí. Llámenos al 965 458 791 o escríbanos por WhatsApp y se lo decimos.', claves: ['horario', 'hora', 'abren', 'cierran', 'abierto'] }
+  ],
+  asistente: { nombre: 'Asistente de Toy Sistemas', saludo: 'Buenas. Pregúnteme por puertas, motores, garantía o presupuesto.', sugerencias: ['¿Qué puerta va mejor en mi garaje?', '¿Van a casa a medir?', '¿Pueden poner motor a la puerta que ya tengo?'] },
+  colecciones: {
+    puertas: { nombre: 'Puertas', uno: 'puerta',
+      campos: [['nombre', 'Nombre'], ['corto', 'Frase corta'], ['texto', 'Texto de la ficha', 'area'], ['incluye', 'Qué puede elegir', 'lista'], ['nota_foto', 'Nota debajo de la foto'], ['precio', 'Precio']],
+      filas: [
+        { id: 'seccional', nombre: 'Seccional de garaje', familia: 'Casa', corto: 'Sube en paneles y queda bajo el techo.', texto: 'La hoja se divide en paneles que suben, doblan por la guía y quedan en horizontal bajo el techo del garaje. La entrada queda libre y no hace falta sitio delante para abrirla.\nSe fabrica para su hueco. Pide poco espacio por encima, y si el dintel es muy bajo se puede hacer con dintel reducido o en vertical, tipo guillotina.\nSi hoy tiene una basculante de chapa o una corredera de interior, se puede cambiar por una seccional aprovechando el premarco. Lleva marcado CE.', foto: 'seccional-marron', fotos: ['seccional-marron', 'seccional-blanca', 'seccional-arcos', 'seccional-blanca-palmera'], incluye: ['Panel acanalado, liso, unicanal, gofrado o imitación madera', 'Cualquier color RAL', 'Puerta peatonal dentro de la hoja', 'Con motor o manual'], precio: '' },
+        { id: 'enrollable', nombre: 'Enrollable de garaje', familia: 'Casa', corto: 'Se recoge en un rollo encima del hueco.', texto: 'Las lamas suben y se enrollan sobre el eje, encima del hueco. El techo del garaje queda libre, para una luz, un trastero alto o unas vigas.\nVale para vivienda, comercio e industria. Se hace manual o con motor, en varios materiales y diseños de lama.\nEn la exposición de Elche puede ver las lamas y los acabados antes de decidir.', foto: 'enrollable-madera', fotos: ['enrollable-madera', 'enrollable-blanca'], incluye: ['Manual o con motor', 'Distintas lamas y materiales', 'Lacado en cualquier color RAL', 'Tono madera'], precio: '' },
+        { id: 'cancela-corredera', nombre: 'Cancela corredera', familia: 'Casa', corto: 'La hoja se va a un lado, pegada al muro.', texto: 'Se desliza en paralelo al muro. Va bien cuando la entrada tiene cuesta o cuando el coche queda cerca de la puerta y no hay sitio para que las hojas giren.\nLa fabricamos en hierro, aluminio o panel sándwich. Usted nos da la idea y la hacemos.\nSe puede poner una peatonal a juego al lado, con el mismo panel y el mismo color.', foto: 'corredera-madera', fotos: ['corredera-madera', 'cancela-madera'], incluye: ['Hierro, aluminio o panel sándwich', 'Peatonal a juego', 'Tono madera o color', 'Con motor o manual'], precio: '' },
+        { id: 'cancela-abatible', nombre: 'Cancela abatible', familia: 'Casa', corto: 'Una o dos hojas que giran.', texto: 'Las hojas giran como las de una puerta normal. Es la solución cuando no hay muro libre a los lados para que la hoja se deslice.\nLa fabricamos en hierro, aluminio o panel sándwich, con el dibujo que nos pida: lamas en horizontal, barrotes o panel ciego.\nNecesita sitio libre para el giro. Con una foto de la entrada le decimos si cabe.', foto: 'cancela-azul', fotos: ['cancela-azul', 'cancela-barrotes'], incluye: ['Hierro, aluminio o panel sándwich', 'Lamas, barrotes o panel ciego', 'Con motor o manual'], precio: '' },
+        { id: 'peatonal', nombre: 'Puerta peatonal', familia: 'Casa', corto: 'Para entrar a pie, a juego con la cancela.', texto: 'La puerta de la calle, hecha con el mismo panel y el mismo color que la del coche, para que la fachada quede igual de lado a lado.\nLa fabricamos en hierro, aluminio o panel sándwich. En la foto lleva buzón y tirador en la propia hoja.\nSi no hay sitio al lado, la peatonal puede ir dentro de la puerta del garaje.', foto: 'peatonal-blanca', fotos: ['peatonal-blanca', 'cancela-blanca-peatonal'], incluye: ['Hierro, aluminio o panel sándwich', 'Mismo acabado que la cancela', 'Buzón y tirador en la hoja'], precio: '' },
+        { id: 'persiana-de-comercio', nombre: 'Persiana de comercio', familia: 'Comercio', corto: 'Ciega, o troquelada para que se vea el escaparate.', texto: 'Cierre metálico enrollable para el local. La ciega tapa todo el hueco; la troquelada deja ver el escaparate con la persiana bajada.\nSe hace manual o con motor y se laca en cualquier color de la carta RAL.\nTambién reparamos y ponemos motor a la que ya tenga.', foto: 'persiana-troquelada', fotos: ['persiana-troquelada'], incluye: ['Ciega o troquelada', 'Manual o con motor', 'Lacado en cualquier color RAL'], precio: '' },
+        { id: 'cristal-automatica', nombre: 'Automática de cristal', familia: 'Comercio', corto: 'Se abre sola al llegar el cliente.', texto: 'Para farmacias, comercios, hoteles, ópticas y supermercados. Facilita el paso a personas con discapacidad y se cierra después de cada paso, así que se va menos el frío y el calor.\nMontamos operadores de la marca italiana NICE y ponemos también el cristal y la perfilería.\nSe le puede añadir un bloqueo para que no la abran a mano.', foto: 'cristal-comercio', fotos: ['cristal-comercio'], nota_foto: 'Imagen de ejemplo.', incluye: ['Corredera de una hoja', 'Corredera de doble hoja', 'Telescópica', 'Bloqueo contra apertura manual'], precio: '' },
+        { id: 'puerta-rapida', nombre: 'Puerta rápida', familia: 'Nave', corto: 'Lona de PVC para naves con mucho paso.', texto: 'Estructura de aluminio y lona de PVC que se enrolla deprisa. Se abre y se cierra a alta velocidad, así que la nave conserva la temperatura y entran menos polvo, humo y olores.\nSe usa en alimentación, logística, automóvil y farmacia, entre otros.\nLa lona se personaliza según lo que necesite cada empresa. Lleva marcado CE.', foto: 'puerta-rapida', fotos: ['puerta-rapida'], incluye: ['Estructura de aluminio', 'Lona de PVC personalizable', 'Marcado CE'], precio: '' }
+      ] },
+    servicios: { nombre: 'También', uno: 'servicio',
+      campos: [['nombre', 'Nombre'], ['corto', 'Frase corta'], ['texto', 'Texto de la ficha', 'area'], ['incluye', 'Qué incluye', 'lista'], ['precio', 'Precio']],
+      filas: [
+        { id: 'cajas-fuertes', nombre: 'Cajas fuertes', familia: 'Seguridad', corto: 'Nuevas, de ocasión y a medida.', texto: 'Vendemos cajas fuertes nuevas y de ocasión: electrónicas, mecánicas o con buzón. Las de ocasión están revisadas y funcionando.\nPodemos fabricarla a medida para que encaje en el hueco que ya tiene, sin obra. También pasamos una caja de mecánica a electrónica, o al revés, e instalamos retardos.\nSomos servicio técnico oficial de FAC y ARFE, ahora LK Seguridad. Nos encargamos del porte, con grúa si hace falta.', foto: 'dibujo-caja', incluye: ['Venta de nuevas y de ocasión', 'A medida del hueco', 'Cambio de cerradura mecánica a electrónica', 'Transporte'], precio: '' },
+        { id: 'candados', nombre: 'Candados', familia: 'Seguridad', corto: 'Candados Toy y marca propia.', texto: 'Distribuimos los candados Toy para persianas y puertas metálicas desde el 81. Llevan llave de discos.\nTenemos además una marca propia, más económica, con llave tubular.\nSi no sabe cuál le va a su cierre, mándenos una foto por WhatsApp.', foto: 'dibujo-candado', incluye: ['Candados Toy, con llave de discos', 'Marca propia, con llave tubular', 'Para persianas y puertas metálicas'], precio: '' },
+        { id: 'extintores', nombre: 'Extintores', familia: 'Seguridad', corto: 'Venta, revisión y aviso de cuándo toca.', texto: 'Vendemos extintores en la provincia de Alicante y hacemos su mantenimiento según la normativa: comercios, bares, naves y comunidades.\nGuardamos la fecha de su próxima revisión y le avisamos. Usted no tiene que acordarse.\nInstalamos también sistemas completos para garajes y comunidades, con mangueras, tuberías y detectores de humo.', foto: 'dibujo-extintor', incluye: ['Venta y mantenimiento', 'Aviso de la próxima revisión', 'Instalaciones contra incendios'], precio: '' },
+        { id: 'motores-y-reparacion', nombre: 'Motores y reparación', familia: 'Puertas', corto: 'Para la puerta que ya tiene.', texto: 'Ponemos motor a puertas que ya existen y reparamos las que fallan, tanto de particulares como de empresas.\nSomos distribuidor y servicio técnico de XL Automatismos y trabajamos con casi todas las marcas de primer nivel.\nSi la puerta se ha quedado parada, no toque los muelles: trabajan a mucha presión. Llámenos o mándenos una foto.', foto: 'seccional-interior', incluye: ['Motor para puertas ya instaladas', 'Reparación de puertas y persianas', 'Servicio técnico de XL Automatismos'], precio: '' }
+      ] },
+    obras: { nombre: 'Obras', uno: 'obra',
+      campos: [['nombre', 'Nombre'], ['acabado', 'Qué se ve']],
+      filas: [
+        { id: 'o1', nombre: 'Cancela tono nogal', familia: 'Cancelas', tipo: 'cancela-corredera', acabado: 'Panel con canal central, entre dos pilares claros.', foto: 'portada' },
+        { id: 'o2', nombre: 'Seccional tono madera', familia: 'Seccionales', tipo: 'seccional', acabado: 'Panel unicanal y marco gris oscuro.', foto: 'seccional-madera' },
+        { id: 'o3', nombre: 'Corredera y peatonal', familia: 'Cancelas', tipo: 'cancela-corredera', acabado: 'Las dos en el mismo tono madera, entre muros de piedra.', foto: 'corredera-madera' },
+        { id: 'o4', nombre: 'Tres garajes iguales', familia: 'Seccionales', tipo: 'seccional', acabado: 'Seccionales lisas en gris, una al lado de otra.', foto: 'seccional-garajes' },
+        { id: 'o5', nombre: 'Cancela blanca', familia: 'Cancelas', tipo: 'cancela-corredera', acabado: 'Panel acanalado entre pilares blancos.', foto: 'cancela-blanca' },
+        { id: 'o6', nombre: 'Enrollable granate', familia: 'Enrollables', tipo: 'enrollable', acabado: 'Lama lacada en granate brillante.', foto: 'enrollable-granate' },
+        { id: 'o7', nombre: 'Seccional con peatonal', familia: 'Seccionales', tipo: 'seccional', acabado: 'Roja anaranjada, con la puerta de paso dentro de la hoja.', foto: 'seccional-roja-peatonal' },
+        { id: 'o8', nombre: 'Persianas de local', familia: 'Enrollables', tipo: 'persiana-de-comercio', acabado: 'Una troquelada y una ciega.', foto: 'persianas-comercio' },
+        { id: 'o9', nombre: 'Seccional gris oscuro', familia: 'Seccionales', tipo: 'seccional', acabado: 'Panel acanalado, en una fachada con piedra.', foto: 'seccional-negra' },
+        { id: 'o10', nombre: 'Cancela tono acacia', familia: 'Cancelas', tipo: 'cancela-corredera', acabado: 'Con la peatonal dentro de la hoja.', foto: 'cancela-madera' },
+        { id: 'o11', nombre: 'Seccional blanca ancha', familia: 'Seccionales', tipo: 'seccional', acabado: 'Panel acanalado para un hueco muy ancho.', foto: 'seccional-blanca' },
+        { id: 'o12', nombre: 'Cancela de lamas', familia: 'Cancelas', tipo: 'cancela-abatible', acabado: 'Marrón, con lamas horizontales, bajo un arco de piedra.', foto: 'cancela-lamas-marron' },
+        { id: 'o13', nombre: 'Enrollable tono madera', familia: 'Enrollables', tipo: 'enrollable', acabado: 'Lama en tono madera, en fachada de azulejo.', foto: 'enrollable-madera' },
+        { id: 'o14', nombre: 'Dos hojas en azul', familia: 'Cancelas', tipo: 'cancela-abatible', acabado: 'Azul oscuro con líneas claras.', foto: 'cancela-azul' },
+        { id: 'o15', nombre: 'Seccional marrón', familia: 'Seccionales', tipo: 'seccional', acabado: 'Con peatonal dentro de la hoja.', foto: 'seccional-marron' },
+        { id: 'o16', nombre: 'Persianas troqueladas', familia: 'Enrollables', tipo: 'persiana-de-comercio', acabado: 'Cuatro seguidas, en un porche.', foto: 'persiana-troquelada' },
+        { id: 'o17', nombre: 'Blanca con peatonal', familia: 'Cancelas', tipo: 'peatonal', acabado: 'Portón y puerta a juego, en panel acanalado.', foto: 'cancela-blanca-peatonal' },
+        { id: 'o18', nombre: 'Huecos con arco', familia: 'Seccionales', tipo: 'seccional', acabado: 'Dos seccionales blancas, una con peatonal.', foto: 'seccional-arcos' },
+        { id: 'o19', nombre: 'Cancela de barrotes', familia: 'Cancelas', tipo: 'cancela-abatible', acabado: 'Blanca, deja ver el jardín.', foto: 'cancela-barrotes' },
+        { id: 'o20', nombre: 'Puerta rápida roja', familia: 'Otras', tipo: 'puerta-rapida', acabado: 'Lona de PVC, en una nave.', foto: 'puerta-rapida' }
+      ] },
+    colores: { nombre: 'Colores', uno: 'color', campos: [['nombre', 'Nombre'], ['ral', 'RAL'], ['tono', 'Tono en pantalla']],
+      filas: [
+        { id: 'c1', nombre: 'Gris antracita', ral: 'RAL 7016', tono: '#383E42' }, { id: 'c2', nombre: 'Blanco tráfico', ral: 'RAL 9016', tono: '#F1F0EA' },
+        { id: 'c3', nombre: 'Azul genciana', ral: 'RAL 5010', tono: '#0E4C7E' }, { id: 'c4', nombre: 'Rojo vino', ral: 'RAL 3005', tono: '#5E2028' },
+        { id: 'c5', nombre: 'Verde musgo', ral: 'RAL 6005', tono: '#114232' }, { id: 'c6', nombre: 'Marfil claro', ral: 'RAL 1015', tono: '#E6D2B5' },
+        { id: 'c7', nombre: 'Marrón sepia', ral: 'RAL 8014', tono: '#4A3526' }, { id: 'c8', nombre: 'Aluminio blanco', ral: 'RAL 9006', tono: '#A1A1A0' }
+      ] }
+  },
+  peticion: { uno: 'petición de presupuesto', titulo: 'Presupuestos', estados: [['nueva', 'Nueva'], ['visita', 'Ir a medir'], ['enviado', 'Presupuesto enviado'], ['aceptado', 'Aceptado'], ['montada', 'Montada'], ['perdido', 'Perdido']],
+    ejemplos: [
+      { nombre: 'Ejemplo: Marta R.', telefono: '600 000 002', asunto: 'Seccional de garaje', campos: { 'Ancho': '2,60 m', 'Alto': '2,20 m', 'Motor': 'Sí', 'Población': 'Elche' }, mensaje: 'Ahora hay una basculante de chapa.' },
+      { nombre: 'Ejemplo: Antonio G.', telefono: '600 000 003', asunto: 'Cancela corredera', campos: { 'Ancho': '4 m', 'Alto': '1,80 m', 'Motor': 'Sí', 'Población': 'Santa Pola' }, mensaje: 'Con peatonal a juego.' },
+      { nombre: 'Ejemplo: Paula S.', telefono: '600 000 004', asunto: 'Persiana de comercio', campos: { 'Motor': 'No lo sé', 'Población': 'Alicante' }, mensaje: '' }] }
+};
