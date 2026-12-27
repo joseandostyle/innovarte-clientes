@@ -198,9 +198,11 @@ window.DATOS = {
   },
   {
    "p": "¿Compran máquinas usadas?",
-   "r": "No tenemos ese dato publicado. Llame al 965 440 261 y se lo confirmamos.",
+   "r": "Llámenos al 965 440 261, díganos qué máquina es y se lo confirmamos.",
    "claves": [
     "compran",
+    "compran maquina",
+    "compran usada",
     "comprar mi",
     "vender mi",
     "tasar",
