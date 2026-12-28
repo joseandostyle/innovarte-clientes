@@ -26,7 +26,7 @@ window.DATOS = {
  },
  "textos": {
   "cocina_titulo": "Arroces, pescado y carne a la brasa",
-  "cocina_texto": "En comedores con vigas, cuadros y antigüedades.",
+  "cocina_texto": "En un ambiente clásico y elegante, entre cuadros y antigüedades.",
   "casa_titulo": "Una casa de labranza de 1830",
   "casa_texto": "Rafael Reyes la restauró por completo y en 1986 abrió el restaurante. Quedan en pie muchos de sus muros originales.",
   "casa_texto2": "Hoy la lleva su hijo Chencho.",

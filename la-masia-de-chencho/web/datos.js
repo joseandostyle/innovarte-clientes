@@ -25,7 +25,7 @@ window.DATOS = {
   "frase": "Restaurante, salones y jardines en el campo de Elche."
  },
  "textos": {
-  "casa_a": "Arroces, pescado y carne a la brasa, en comedores con vigas, cuadros y",
+  "casa_a": "Arroces, pescado y carne a la brasa, en un ambiente clásico y elegante, entre cuadros y",
   "casa_sub": "antigüedades.",
   "casa_b": "",
   "casa_nota": "desde 1986",
@@ -35,7 +35,7 @@ window.DATOS = {
   "venga_titulo": "Venga a comer",
   "venga_nota": "(sin prisa)",
   "venga_sub": "La mesa, con mantel y lámpara",
-  "venga_texto": "Comedores con vigas y cuadros. Y en la carta, además de los arroces, pescado, carne a la brasa y cinco postres.",
+  "venga_texto": "Comedores clásicos y elegantes, con cuadros en las paredes. Y en la carta, además de los arroces, pescado, carne a la brasa y cinco postres.",
   "bodas_titulo": "O a casarse",
   "bodas_nota": "(con todos los suyos)",
   "bodas_sub": "De 120 a 300 invitados",
