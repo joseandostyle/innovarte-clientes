@@ -49,13 +49,6 @@ function bodega() {
   inp.addEventListener('input', () => { const c = entender(inp.value); if (c) { est.con = c; en.textContent = 'Buscamos para: ' + NOMBRE[c].toLowerCase() + '.'; pinta(); } else en.textContent = inp.value.trim().length > 3 ? 'Ese plato no lo reconocemos. Elija el tipo aquí debajo.' : ''; });
   pinta();
 }
-function tipos() {
-  const t = $('#tipos'), vs = $('#vs');
-  D.tipos.forEach(x => t.append(crea(`<button type="button" class="et" data-t="${seg(x.nombre)}">${seg(x.nombre)}<i>${seg(x.cuantos)}</i></button>`)));
-  const pon = n => { $$('.et', t).forEach(b => b.setAttribute('aria-pressed', b.dataset.t === n)); vs.innerHTML = filas('vinos').filter(v => v.familia === n).slice(0, 4).map(ficha).join(''); vs.style.gridTemplateColumns = innerWidth > 820 && vs.children.length < 4 ? `repeat(${vs.children.length},minmax(0,1fr))` : ''; };
-  t.addEventListener('click', e => { const b = e.target.closest('.et'); if (b) { pon(b.dataset.t); if (window.ScrollTrigger) ScrollTrigger.refresh(); } }); pon('Tintos');
-}
-
 /* ---------- cabecera del color del tramo que tiene debajo ---------- */
 const claro = c => c === '#F4F0E9' || c === '#E6E1D8';
 function cabecera() {
@@ -68,41 +61,9 @@ function cabecera() {
   addEventListener('scroll', pide, { passive: true }); addEventListener('resize', pide); document.addEventListener('motor:pagina', pide); addEventListener('hashchange', () => setTimeout(pide, 60)); g();
 }
 
-/* ---------- el viaje de la botella ---------- */
-function botella() {
-  const viaje = $('#viaje'), lz = $('#botella'); let B; if (quieto || !window.THREE) return;
-  try { B = BOTELLA.crear(lz); } catch (e) { return; }
-  html.classList.add('con-3d');
-  let K = [], ahora = null, sucio = true, cae = 0; const raton2 = { x: 0, v: 0 };
-  const P = (y, x, yy, s, rz, ry, rx) => ({ y, x, yy, s, rz, ry, rx });
-  function claves() {
-    if (!viaje.offsetHeight) return; const h = innerHeight, w = innerWidth, base = viaje.getBoundingClientRect().top + scrollY, arr = s => { const e = $(s); return e.getBoundingClientRect().top + scrollY - base; };
-    const rot = arr('#rotulo'), casa = arr('#casa');
-    if (w > 820) { const s = Math.min(.98, w / h * .62); K = [P(0, .475, .43, s, -33, -14, 5), P(casa * .55, .45, .49, s * .94, -13, 62, -20), P(casa + h * .02, .465, .55, s * .89, 14, 172, -14), P(casa + h * .42, .47, .555, s * .88, 9, 188, -10), P((casa + rot) / 2 + h * .3, .46, .55, s * .91, -4, 262, -4), P(rot - h * .35, .475, .55, s * .9, -5, 318, -2), P(rot, .5, .54, s * .87, 0, 360, 0), P(rot + h * 1.3, .5, .54, s * .87, 0, 378, 0)]; }
-    else { const bb = $('.portada .btns').getBoundingClientRect(), pt = $('#portada').getBoundingClientRect().top, bajo = bb.bottom - pt + 14, s = Math.min(.66, w / h * 1.32), s0 = Math.min(s, (h - bajo) / h), fa = arr('.casa .fach'), pq = arr('.casa .peq'), ch = arr('.casa .chica');
-      K = [P(0, .36, (bajo + (s0 * h) / 2 + Math.max(0, (h - bajo - s0 * h) * .22)) / h, s0, -31, -14, 5), P(casa * .2, .62, .5, s, -14, 50, -14), P(casa * .42, .885, .49, s * .95, 2, 104, -12), P(casa - h * .2, .89, .5, s * .92, 6, 150, -8), P(fa - h * .72, .9, .5, s * .92, 5, 168, -6), P(fa - h * .1, .5, .52, s, 14, 184, -12), P(pq - h * .72, .74, .5, s * .96, 8, 196, -8), P(pq - h * .45, .9, .5, s * .9, 4, 240, -4), P(ch - h * .3, .86, .5, s * .9, -4, 290, -2), P(rot - h * .3, .62, .46, s * .92, -5, 330, 0), P(rot, .5, .42, s * .9, 0, 360, 0), P(rot + h * 1.1, .5, .42, s * .9, 0, 376, 0)]; }
-    sucio = true; }
-  const C = ['x', 'yy', 's', 'rz', 'ry', 'rx'];
-  function en(y) { if (y <= K[0].y) return K[0]; const u = K[K.length - 1]; if (y >= u.y) return u; let i = 0; while (K[i + 1].y < y) i++; const a = K[i], b = K[i + 1], z = K[i - 1] || a, c = K[i + 2] || b, L = b.y - a.y, t = (y - a.y) / L, o = {};
-    for (const k of C) { const pend = (p, q) => q.y === p.y ? 0 : (q[k] - p[k]) / (q.y - p.y); const d = pend(a, b); let m1 = i ? (pend(z, a) + d) / 2 : 0, m2 = K[i + 2] ? (pend(b, c) + d) / 2 : 0; if (pend(z, a) * d <= 0) m1 = 0; if (pend(b, c) * d <= 0) m2 = 0;
-      const t2 = t * t, t3 = t2 * t; o[k] = (2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * L * m1 + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * L * m2; } return o; }
-  function cuadro(tm, dt) {
-    if (!viaje.offsetHeight) return; const r = viaje.getBoundingClientRect(); if (r.bottom < -40) return;
-    const o = en(-r.top), f = ahora ? 1 - Math.pow(.0009, Math.min(dt, 60) / 1000) : 1; if (!ahora) ahora = { ...o };
-    let mov = 0; for (const k of C) { const d = o[k] - ahora[k]; ahora[k] += d * f; mov += Math.abs(d) * (k[0] === 'r' ? .01 : 1); }
-    raton2.v += (raton2.x - raton2.v) * .06; mov += Math.abs(raton2.x - raton2.v) * .02;
-    if (cae < 1) { cae = Math.min(1, cae + dt / 1300); sucio = true; }
-    if (mov < .00006 && !sucio) return; sucio = false; const q = Math.pow(1 - cae, 3);
-    B.pinta({ x: ahora.x + q * .16, y: ahora.yy - q * 1.25, s: ahora.s, rz: ahora.rz - q * 38, ry: ahora.ry + raton2.v * 7 - q * 120, rx: ahora.rx }); }
-  gsap.ticker.add((t, dt) => cuadro(t, dt)); gsap.ticker.lagSmoothing(0);
-  if (raton) addEventListener('pointermove', e => { raton2.x = e.clientX / innerWidth * 2 - 1; }, { passive: true });
-  const med = () => { if (!viaje.offsetHeight) return; B.medir(); claves(); }; let an = innerWidth; addEventListener('resize', med); ScrollTrigger.addEventListener('refresh', med); med();
-  window.__botella = { B, claves: () => K };
-}
-
 /* ---------- tiza, rótulo, notas, fotos ---------- */
 const TZ = raton || innerWidth > 820 ? [[13, 15, 15], [71, 11, 19], [27, 62, 11], [66, 66, 15], [88, 40, 9]] : [[5, 13, 27], [70, 9, 26], [3, 52, 21], [76, 54, 20], [44, 2, 13]];
-const JUEGOS = [['arroz', 'gamba', 'pez', 'cebolla', 'arroz'], ['copa', 'uva', 'aceituna', 'arco', 'rama'], ['llama', 'seta', 'rama', 'llama', 'aceituna']];
+const JUEGOS = [['arroz', 'gamba', 'pez', 'cebolla', 'arroz'], ['gamba', 'pez', 'aceituna', 'arco', 'rama'], ['llama', 'seta', 'rama', 'llama', 'aceituna']];
 function escena() {
   const caja = $('#tizas'); TZ.forEach((p, i) => { const d = crea(`<div class="tz" style="left:${p[0]}%;top:${p[1]}%;--t:${p[2]}vw"></div>`); JUEGOS.forEach((j, n) => d.append(crea(`<img src="web/deco/tiza-${j[i]}.webp" alt="" width="420" height="420" class="${n ? '' : 'v'}">`))); caja.append(d); });
   const gr = $('#tizag'), as = $$('.arroces .lis a'); filas('arroces').forEach((a, i) => gr.append(crea(`<img src="web/deco/tiza-${a.tiza}.webp" alt="" width="420" height="420" class="${i ? '' : 'on'}" loading="lazy">`)));
@@ -120,7 +81,6 @@ function escena() {
   $$('.escribe').forEach(t => gsap.fromTo(t, { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% -8% -20% 0%)', ease: 'none', scrollTrigger: { trigger: t, start: 'top 88%', end: 'top 52%', scrub: .4 } }));
   $$('.lenta').forEach(m => gsap.fromTo(m, { yPercent: 0 }, { yPercent: -10.7, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('.venga .d img,.casa .chica img').forEach(m => gsap.fromTo(m, { y: 46 }, { y: -26, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: .5 } }));
-  if (innerWidth > 820) $$('[data-sube]').forEach(m => gsap.fromTo(m, { y: +m.dataset.sube }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.esca', start: 'top bottom', end: 'top 12%', scrub: .5 } }));
   gsap.fromTo('.fin', { xPercent: 7 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.fin', start: 'top bottom', end: 'bottom bottom', scrub: .5 } });
 }
 
@@ -154,9 +114,9 @@ document.addEventListener('submit', e => { const c = e.target.closest('.m-chat')
   pon('m-yo', d => { d.textContent = t; }); setTimeout(() => pon('m-el', d => { d.innerHTML = contestar(t); }), quieto ? 0 : 380); }, true);
 window.BODEGA.contestar = contestar;
 let hecho = false;
-const empieza = () => { if (hecho) return; hecho = true; enlaces(document); tipos(); bodega(); cabecera(); if (window.gsap) gsap.registerPlugin(ScrollTrigger); escena();
+const empieza = () => { if (hecho) return; hecho = true; enlaces(document); bodega(); cabecera(); if (window.gsap) gsap.registerPlugin(ScrollTrigger); escena();
   if (raton && !quieto && window.Lenis) { const l = new Lenis({ lerp: .11 }); l.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => l.raf(t * 1000)); window.__lenis = l; }
-  const letras = Promise.all(['900 100px Epilogue', '800 74px Epilogue', "400 200px 'Reenie Beanie'"].map(f => document.fonts.load(f))); Promise.race([letras, new Promise(r => setTimeout(r, 2500))]).then(() => { botella(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }); };
+  const letras = Promise.all(['900 100px Epilogue', '800 74px Epilogue', "400 200px 'Reenie Beanie'"].map(f => document.fonts.load(f))); Promise.race([letras, new Promise(r => setTimeout(r, 2500))]).then(() => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }); };
 document.addEventListener('motor:listo', empieza); if (html.classList.contains('listo')) empieza();
 let antes = false; addEventListener('hashchange', () => { const f = location.hash.startsWith('#/'); if (antes && !f && window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 80); antes = f; });
 })();

@@ -21,8 +21,8 @@ window.DATOS = {
   "enlace": "#celebraciones"
  },
  "portada": {
-  "titular": "Arroces, brasa y 1.696 vinos en una casa de 1830.",
-  "frase": "Restaurante, bodega y jardines en el campo de Elche."
+  "titular": "Arroces y brasa en una casa de 1830.",
+  "frase": "Restaurante, salones y jardines en el campo de Elche."
  },
  "textos": {
   "casa_a": "La casa es de 1830 y aquí se labraba la tierra. Rafael Reyes la restauró",
@@ -30,19 +30,18 @@ window.DATOS = {
   "casa_b": "y en 1986 abrió el restaurante. Muchos de sus muros son los originales.",
   "casa_nota": "desde 1986",
   "casa_texto": "Entre palmeras y olivos, con antigüedades y pinturas en los comedores. Hoy lleva la casa su hijo Chencho, que es el sumiller.",
-  "rotulo": "Chencho, el sumiller de la casa, fue el mejor de España en 2011. Su carta tiene 1.696 vinos.",
+  "rotulo": "Arroces, pescado y carne a la brasa, en comedores con vigas, cuadros y antigüedades.",
   "arroces": "Siete en la carta. Mínimo dos personas.",
   "venga_titulo": "Venga a comer",
-  "venga_nota": "(y a beber)",
+  "venga_nota": "(sin prisa)",
   "venga_sub": "La mesa, con mantel y lámpara",
   "venga_texto": "Comedores con vigas y cuadros. Y en la carta, además de los arroces, pescado, carne a la brasa y cinco postres.",
   "bodas_titulo": "O a casarse",
   "bodas_nota": "(con todos los suyos)",
   "bodas_sub": "De 120 a 300 invitados",
   "bodas_texto": "Ceremonia civil y cóctel en 3.000 m² de jardín, y banquete en el salón. Bodas desde 130 € por invitado. Grupos, desde 76 €, IVA incluido.",
-  "vino_pie": "1.696 vinos en la carta. Toque un tipo y le enseñamos algunos.",
   "bodega_titulo": "Pregúntele a la bodega",
-  "bodega_texto": "Díganos qué van a comer y le proponemos tres vinos de la carta de la casa, con su precio.",
+  "bodega_texto": "Chencho, el sumiller, fue el mejor de España en 2011. Díganos qué van a comer y le proponemos tres vinos de la carta de la casa, con su precio.",
   "bodega_aviso": "Es una muestra: elige entre 35 vinos de su carta (precios del 28/12/2026) con un maridaje propuesto por nosotros. En la web definitiva contestaría la IA con la carta entera y las normas del sumiller.",
   "pedir_titulo": "Cuéntenos qué celebran",
   "pedir_texto": "Con la fecha y los invitados ya se le puede contestar con opciones.",
@@ -349,7 +348,7 @@ window.DATOS = {
   },
   {
    "p": "¿Qué vinos dulces y fondillones hay?",
-   "r": "86 dulces en la carta. Entre ellos, los fondillones Primitivo Quiles 1948 (72 €, 9 € la copa) y Brotons 1978 (62 €, 8 € la copa). [Ver la bodega](#vinos).",
+   "r": "86 dulces en la carta. Entre ellos, los fondillones Primitivo Quiles 1948 (72 €, 9 € la copa) y Brotons 1978 (62 €, 8 € la copa). [Ver la bodega](#bodega).",
    "claves": [
     "fondillon",
     "fondillón",
@@ -363,7 +362,7 @@ window.DATOS = {
   },
   {
    "p": "¿Tienen cava y champagne?",
-   "r": "Sí, 79 espumosos. Por ejemplo, María Casanovas Brut de Brut (30 €), Recaredo Terrers 2021 (46 €) o el champagne Benoit Lahaye Millésime 2019 (90 €). [Ver la bodega](#vinos).",
+   "r": "Sí, 79 espumosos. Por ejemplo, María Casanovas Brut de Brut (30 €), Recaredo Terrers 2021 (46 €) o el champagne Benoit Lahaye Millésime 2019 (90 €). [Ver la bodega](#bodega).",
    "claves": [
     "cava",
     "cavas",
@@ -378,7 +377,7 @@ window.DATOS = {
   },
   {
    "p": "¿Qué blancos y rosados hay?",
-   "r": "481 blancos y 14 rosados. Do Ferreiro 2025, albariño, sale a 34 € y a 7,50 € la copa. [Ver la bodega](#vinos).",
+   "r": "481 blancos y 14 rosados. Do Ferreiro 2025, albariño, sale a 34 € y a 7,50 € la copa. [Ver la bodega](#bodega).",
    "claves": [
     "blanco",
     "blancos",
@@ -395,7 +394,7 @@ window.DATOS = {
   },
   {
    "p": "¿Qué tintos hay?",
-   "r": "982 tintos. De Alicante, por ejemplo, Arbui 2023 (30 €, 6,50 € la copa) y El Sequé 2022 (42 €). [Ver la bodega](#vinos).",
+   "r": "982 tintos. De Alicante, por ejemplo, Arbui 2023 (30 €, 6,50 € la copa) y El Sequé 2022 (42 €). [Ver la bodega](#bodega).",
    "claves": [
     "tinto",
     "tintos",
@@ -409,7 +408,7 @@ window.DATOS = {
   },
   {
    "p": "¿Tienen jerez y oportos?",
-   "r": "46 generosos y de licor y 8 oportos tintos. Fino Ynocente, a 7,50 € la copa. Niepoort LBV 2016, a 5 €. [Ver la bodega](#vinos).",
+   "r": "46 generosos y de licor y 8 oportos tintos. Fino Ynocente, a 7,50 € la copa. Niepoort LBV 2016, a 5 €. [Ver la bodega](#bodega).",
    "claves": [
     "jerez",
     "fino",
@@ -426,7 +425,7 @@ window.DATOS = {
   },
   {
    "p": "¿Cuántos vinos tienen?",
-   "r": "1.696 en su carta digital. El sumiller, Chencho, fue el mejor de España en 2011 según la web de la casa. [Ver la bodega](#vinos).",
+   "r": "1.696 en su carta digital. El sumiller, Chencho, fue el mejor de España en 2011 según la web de la casa. [Ver la bodega](#bodega).",
    "claves": [
     "bodega",
     "cuantos vinos",
@@ -546,11 +545,11 @@ window.DATOS = {
  ],
  "asistente": {
   "nombre": "La Masía",
-  "saludo": "Buenas. Pregunte por los arroces, el vino, un menú de grupo o una boda.",
+  "saludo": "Buenas. Pregunte por los arroces, una reserva, un menú de grupo o una boda.",
   "sugerencias": [
    "¿Qué arroces tienen?",
    "¿Cuánto cuesta una boda?",
-   "¿Qué vino pido con un arroz?"
+   "¿Tienen menús para grupos?"
   ]
  },
  "colecciones": {
