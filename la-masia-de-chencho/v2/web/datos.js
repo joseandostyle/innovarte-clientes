@@ -22,11 +22,13 @@ window.DATOS = {
  },
  "portada": {
   "titular": "La mesa está puesta desde 1986",
-  "frase": "Restaurante y celebraciones en una casa de 1830, en el campo de Elche."
+  "frase": "Arroces, brasa y celebraciones en el campo de Elche."
  },
  "textos": {
+  "cocina_titulo": "Arroces, pescado y carne a la brasa",
+  "cocina_texto": "En comedores con vigas, cuadros y antigüedades.",
   "casa_titulo": "Una casa de labranza de 1830",
-  "casa_texto": "Rafael Reyes la restauró por completo y en 1986 abrió el restaurante. Quedan en pie muchos de sus muros originales, y en los comedores hay pinturas y antigüedades.",
+  "casa_texto": "Rafael Reyes la restauró por completo y en 1986 abrió el restaurante. Quedan en pie muchos de sus muros originales.",
   "casa_texto2": "Hoy la lleva su hijo Chencho.",
   "carta_titulo": "La carta",
   "carta_nota": "Los arroces, para dos personas como mínimo. Si alguien de la mesa tiene una alergia, dígalo al reservar.",
