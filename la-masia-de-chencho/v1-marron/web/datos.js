@@ -25,12 +25,12 @@ window.DATOS = {
   "frase": "Restaurante, salones y jardines en el campo de Elche."
  },
  "textos": {
-  "casa_a": "La casa es de 1830 y aquí se labraba la tierra. Rafael Reyes la restauró",
-  "casa_sub": "entera",
-  "casa_b": "y en 1986 abrió el restaurante. Muchos de sus muros son los originales.",
+  "casa_a": "Arroces, pescado y carne a la brasa, en comedores con vigas, cuadros y",
+  "casa_sub": "antigüedades.",
+  "casa_b": "",
   "casa_nota": "desde 1986",
-  "casa_texto": "Entre palmeras y olivos, con antigüedades y pinturas en los comedores. Hoy lleva la casa su hijo Chencho, que es el sumiller.",
-  "rotulo": "Arroces, pescado y carne a la brasa, en comedores con vigas, cuadros y antigüedades.",
+  "casa_texto": "Entre palmeras y olivos, en el campo de Elche. Hoy la lleva Chencho, hijo del fundador.",
+  "rotulo": "La casa es de 1830 y aquí se labraba la tierra. Rafael Reyes la restauró entera y en 1986 abrió el restaurante. Muchos de sus muros son los originales.",
   "arroces": "Siete en la carta. Mínimo dos personas.",
   "venga_titulo": "Venga a comer",
   "venga_nota": "(sin prisa)",
