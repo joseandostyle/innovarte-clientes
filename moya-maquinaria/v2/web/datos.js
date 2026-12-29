@@ -86,23 +86,23 @@ window.DATOS = {
  "textos": {
   "paso1": "Se cortan las piezas",
   "paso1t": "Con troquel o con cuchilla automática. De aquí sale la piel lista para trabajar.",
-  "paso2": "La piel coge forma",
+  "paso2": "Se da forma a la piel",
   "paso2t": "Se rebaja, se cose y se moldean el talón y la pala antes de llegar a la horma.",
   "paso3": "Se monta en la horma",
   "paso3t": "Las pinzas estiran el corte y lo fijan por la puntera. Después, talones, cola y piso.",
   "paso4": "Se limpia y se termina",
   "paso4t": "Cantos limpios, forma repasada y listo para su caja.",
-  "rueda": "¿Qué tiene que hacer?",
+  "rueda": "¿Qué trabajo necesita hacer?",
   "ruedat": "Elija el trabajo y le enseñamos las máquinas que tenemos.",
   "tarjeta1": "Entra usada",
   "tarjeta1t": "Máquinas de las marcas con las que trabaja el calzado: Atom, Cerim, Norba, Ormac.",
   "tarjeta2": "Mecánica",
-  "tarjeta2t": "La parte hidráulica y la neumática, que son las que hacen la fuerza.",
+  "tarjeta2t": "Revisión de la parte hidráulica y neumática.",
   "tarjeta3": "Electricidad",
   "tarjeta3t": "Cuadro, mandos y electrónica. También la adaptamos a la normativa de seguridad.",
-  "tarjeta4": "Sale restaurada",
+  "tarjeta4": "Restaurada",
   "tarjeta4t": "Con aspecto de nueva y lista para volver a la fábrica.",
-  "restauracion": "Restauramos en casa",
+  "restauracion": "Restauración en nuestro taller",
   "contacto": "Díganos qué máquina busca",
   "contactot": "Si tiene una foto o la placa de la máquina, adjúntela y vamos más rápido."
  },
@@ -3307,7 +3307,7 @@ window.DATOS = {
     {
      "id": "mantenimiento-de-compresores",
      "nombre": "Compresores",
-     "corto": "Revisamos su compresor, sea de la marca que sea.",
+     "corto": "Revisión y mantenimiento de compresores de todas las marcas.",
      "foto": "compresor-sala",
      "fotos": [
       "compresor-sala"
@@ -3322,7 +3322,7 @@ window.DATOS = {
     {
      "id": "adaptacion-a-la-normativa",
      "nombre": "Normativa",
-     "corto": "Dejamos su máquina en regla, con su documentación.",
+     "corto": "Adaptación a la normativa de seguridad, con su documentación.",
      "foto": "taller",
      "fotos": [
       "taller"
@@ -3337,7 +3337,7 @@ window.DATOS = {
     {
      "id": "montaje-de-instalaciones",
      "nombre": "Instalaciones",
-     "corto": "Montamos lo que hace falta para que la fábrica funcione.",
+     "corto": "Electricidad, refrigeración, aspiración y aire comprimido.",
      "foto": "equipo",
      "fotos": [
       "equipo"

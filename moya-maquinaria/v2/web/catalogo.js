@@ -1,4 +1,4 @@
-/* Catálogo: filtros, «Dígalo con sus palabras» y la rueda de trabajos */
+/* Catálogo: filtros, «Buscador de máquinas» y la rueda de trabajos */
 (function () {
   const sin = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -82,7 +82,7 @@
     const mar = cat.querySelector('#f-mar'); if (mar.options.length < 2) [...new Set(M.map(m => m.marca))].filter(m => m !== 'Otras').sort((a, b) => a.localeCompare(b, 'es')).forEach(m => mar.add(new Option(m, m)));
     mar.value = est.marca; cat.querySelector('#f-est').value = est.estado; const inp = cat.querySelector('input[name=q]'); if (document.activeElement !== inp) inp.value = est.q;
     cat.querySelector('#f-dice').innerHTML = `<b>${L.length} ${L.length === 1 ? 'máquina' : 'máquinas'}</b>${est.q ? ` para «${esc(est.q)}»` : ''}`;
-    cat.querySelector('#rej').innerHTML = L.length ? L.slice(0, est.n).map(m => carta(m, e && e.motivo)).join('') : '<div class="nada"><h2>Ahora no tenemos ninguna así</h2><p>Entran máquinas a menudo. Díganos cuál busca y se lo miramos.</p><a class="btn rojo" href="#contacto">Decirles qué busco</a></div>';
+    cat.querySelector('#rej').innerHTML = L.length ? L.slice(0, est.n).map(m => carta(m, e && e.motivo)).join('') : '<div class="nada"><h2>No hay máquinas con esa búsqueda</h2><p>Entran máquinas a menudo. Díganos cuál busca y lo consultamos.</p><a class="btn rojo" href="#contacto">Pedir una máquina</a></div>';
     cat.querySelector('#mas').hidden = L.length <= est.n;
   }
   function parecidas() {
