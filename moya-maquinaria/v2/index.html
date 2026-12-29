@@ -163,10 +163,8 @@ footer.pie{position:relative;z-index:2;background:#000;color:#fff}
 .fabrica{display:grid;grid-template-columns:minmax(0,3fr) minmax(330px,1fr);height:clamp(440px,calc(100svh - var(--cab) - var(--tit,190px)),820px);border-bottom:1px solid var(--raya)}
 .escena{position:relative;overflow:hidden;background:var(--barro);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .escena img,.escena canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mando{position:absolute;right:16px;bottom:16px;display:flex;gap:1px}
-.mando button,.flechas button{width:56px;height:56px;border:0;background:var(--tinta);color:#fff;display:grid;place-items:center;transition:background-color .15s ease-out,transform .12s ease-out}
-.mando svg,.flechas svg{width:24px;height:24px}.mando button:active,.flechas button:active{transform:scale(.96)}
-.mando .para{width:auto;padding:0 18px;display:flex;align-items:center;gap:10px;font-weight:600}
+.flechas button{width:56px;height:56px;border:0;background:var(--tinta);color:#fff;display:grid;place-items:center;transition:background-color .15s ease-out,transform .12s ease-out}
+.flechas svg{width:24px;height:24px}.flechas button:active{transform:scale(.96)}
 .pasos{overflow:hidden;border-left:1px solid var(--raya);display:flex;flex-direction:column;min-width:0}
 .pest{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--raya);flex:none}
 .pest button{position:relative;min-height:62px;padding:6px 2px;border:0;border-left:1px solid var(--raya);background:#fff;font-weight:600;font-size:15px;line-height:1.2;color:var(--gris);overflow:hidden}
@@ -240,7 +238,6 @@ footer.pie{position:relative;z-index:2;background:#000;color:#fff}
  .fabrica{grid-template-columns:minmax(0,1fr);height:auto}.escena{height:min(44svh,92vw);min-height:250px}.escena img,.escena canvas{object-position:50% 62%}
  .pasos{border-left:0}.pest button{min-height:66px;font-size:16px}
  .paso{padding:18px var(--lado) 20px}.paso h2{font-size:27px}.paso .btn{min-height:58px;font-size:18px}.paso .real{padding-top:16px}
- .mando{right:10px;bottom:10px}
  .compara{height:min(118vw,70svh)}.sala header p{font-size:17px}
  .trabajos{display:contents}.trabajos header{background:#fff;padding:36px var(--lado) 18px}.trabajos ol{background:var(--raya);display:grid;grid-template-columns:1fr 1fr;gap:1px;border-block:1px solid var(--raya)}
  .trabajos li button{grid-template-columns:1fr;min-height:66px;border-top:0;padding:6px 14px;background:#fff;height:100%}.trabajos li button i,.trabajos li button span{display:none}.trabajos li button b,.trabajos li button[aria-pressed=true] b{font-size:19px;line-height:1.2}
@@ -285,8 +282,7 @@ footer.pie{position:relative;z-index:2;background:#000;color:#fff}
     <a class="btn" href="#/catalogo" data-proceso="">Ver las&nbsp;<span data-n="">188</span>&nbsp;máquinas</a></div>
   </section>
 <section class="fabrica" id="fabrica" aria-label="Cómo se hace un zapato, en cuatro pasos">
- <div class="escena" id="escena"><picture><source media="(max-width:860px)" srcset="web/maqueta/m/026.webp"><img src="web/maqueta/d/026.webp" alt="Maqueta de una fábrica de calzado: una pieza de piel roja pasa por cuatro máquinas hasta ser un zapato" width="1440" height="960" fetchpriority="high"></picture><canvas id="maqueta" aria-hidden="true"></canvas>
-  <div class="mando"><button id="p-antes" aria-label="Paso anterior"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M33 10H2M11 1L2 10l9 9"/></svg></button><button class="para" id="p-para" aria-pressed="false"><span>Parar</span></button><button id="p-despues" aria-label="Paso siguiente"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 10h31M23 1l9 9-9 9"/></svg></button></div></div>
+ <div class="escena" id="escena"><picture><source media="(max-width:860px)" srcset="web/maqueta/m/026.webp"><img src="web/maqueta/d/026.webp" alt="Maqueta de una fábrica de calzado: una pieza de piel roja pasa por cuatro máquinas hasta ser un zapato" width="1440" height="960" fetchpriority="high"></picture><canvas id="maqueta" aria-hidden="true"></canvas></div>
  <div class="pasos"><div class="pest" role="tablist" aria-label="Los cuatro pasos"><button role="tab" id="pest1" aria-controls="paso1" aria-selected="true"><b>1</b>Cortar</button><button role="tab" id="pest2" aria-controls="paso2" aria-selected="false"><b>2</b>Dar forma</button><button role="tab" id="pest3" aria-controls="paso3" aria-selected="false"><b>3</b>Montar</button><button role="tab" id="pest4" aria-controls="paso4" aria-selected="false"><b>4</b>Acabar</button></div>
   <div class="hojas">
    <article class="paso va" id="paso1" role="tabpanel" aria-labelledby="pest1"><h2 data-campo="textos.paso1"></h2><p data-campo="textos.paso1t"></p><a class="btn rojo" href="#/catalogo" data-proceso="Cortado">Ver las&nbsp;<span data-n="Cortado"></span>&nbsp;de cortado</a><a class="real" href="#/maquinas/troqueladora-atom-se20-mq6403"><img data-foto="maq-atom-se20" src="web/fotos/maq-atom-se20.webp" alt="" width="1200" height="1600" loading="lazy"><span><b>Atom SE20</b>Restaurada, en nuestra sala</span></a></article>

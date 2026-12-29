@@ -5,7 +5,7 @@
   const alVer = (e, f, m = .35) => { const o = new IntersectionObserver(l => l.forEach(x => f(x.isIntersecting)), { threshold: m }); o.observe(e); };
 
   /* ---- La fábrica: cada paso es una escena de dos segundos y medio ---- */
-  const escena = $('#escena'), lienzo = $('#maqueta'), c = lienzo.getContext('2d'), pest = $$('.pest button'), hojas = $$('.paso'), para = $('#p-para');
+  const escena = $('#escena'), lienzo = $('#maqueta'), c = lienzo.getContext('2d'), pest = $$('.pest button'), hojas = $$('.paso');
   const TRAMO = [[0, 28], [29, 62], [63, 97], [98, 132]], DURA = 2600, LEE = 5200, fotos = {};
   let paso = 0, desde = 0, solo = !quieto, viendo = false, ultima = null, antes = null, dir = '', pedido = 0;
   const cual = i => `web/maqueta/${dir}/${String(i).padStart(3, '0')}.webp`;
@@ -15,21 +15,18 @@
   const cargado = p => { let n = 0; for (let i = TRAMO[p][0]; i <= TRAMO[p][1]; i++) if (lista(fotos[dir + i])) n++; return n / (TRAMO[p][1] - TRAMO[p][0] + 1); };
   function medir() { const d = innerWidth <= 860 ? 'm' : 'd', r = Math.min(devicePixelRatio || 1, 2); dir = d; lienzo.width = Math.round(escena.clientWidth * r); lienzo.height = Math.round(escena.clientHeight * r); document.documentElement.style.setProperty('--tit', $('#titular').offsetHeight + 'px'); if (ultima) pinta(ultima, 1); }
   function pinta(m, a) { const w = lienzo.width, h = lienzo.height, e = Math.max(w / m.naturalWidth, h / m.naturalHeight), x = m.naturalWidth * e, y = m.naturalHeight * e, py = innerWidth <= 860 ? .62 : .5; c.globalAlpha = a; c.drawImage(m, (w - x) / 2, (h - y) * py, x, y); c.globalAlpha = 1; }
-  function letrero() { para.querySelector('span').textContent = solo ? 'Parar' : 'Ver otra vez'; para.setAttribute('aria-label', solo ? 'Parar la animación' : 'Ver otra vez los cuatro pasos'); }
-  function pon(p) { paso = (p + 4) % 4; desde = 0; antes = ultima; pest.forEach((b, i) => { b.setAttribute('aria-selected', i === paso); b.tabIndex = i === paso ? 0 : -1; b.style.setProperty('--v', i === paso && !solo ? 1 : 0); }); hojas.forEach((h, i) => h.classList.toggle('va', i === paso)); if (dir) carga(paso); letrero(); mueve(); }
+  function pon(p) { paso = (p + 4) % 4; desde = 0; antes = ultima; pest.forEach((b, i) => { b.setAttribute('aria-selected', i === paso); b.tabIndex = i === paso ? 0 : -1; b.style.setProperty('--v', i === paso && !solo ? 1 : 0); }); hojas.forEach((h, i) => h.classList.toggle('va', i === paso)); if (dir) carga(paso); mueve(); }
   const elige = p => { solo = false; pon(p); };
   function cuadro(t) {
     pedido = 0; if (!viendo || !dir) return;
     if (!desde) { if (cargado(paso) < .7) { mueve(); return; } desde = t; }
     const q = lim((t - desde) / DURA, 0, 1), [a, b] = TRAMO[paso]; let i = Math.round(a + (b - a) * (quieto ? 1 : su(q))); while (i > a && !lista(fotos[dir + i])) i--;
     const m = fotos[dir + i]; if (lista(m) && (m !== ultima || antes)) { pinta(m, 1); const f = quieto ? 1 : (t - desde) / 260; if (antes && f < 1) pinta(antes, 1 - f); else antes = null; ultima = m; }
-    if (solo) { const v = lim((t - desde) / (DURA + LEE), 0, 1); pest[paso].style.setProperty('--v', v); if (q === 1) carga((paso + 1) % 4); if (v === 1) { if (paso === 3) { solo = false; letrero(); return; } pon(paso + 1); return; } }
+    if (solo) { const v = lim((t - desde) / (DURA + LEE), 0, 1); pest[paso].style.setProperty('--v', v); if (q === 1) carga((paso + 1) % 4); if (v === 1) { if (paso === 3) { solo = false; return; } pon(paso + 1); return; } }
     if (q < 1 || solo || antes) mueve();
   }
   const mueve = () => { if (!pedido) pedido = requestAnimationFrame(cuadro); };
   pest.forEach((b, i) => { b.onclick = () => elige(i); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { elige(i + d); pest[paso].focus(); } }; });
-  $('#p-antes').onclick = () => elige(paso - 1); $('#p-despues').onclick = () => elige(paso + 1);
-  para.onclick = () => { if (solo) { solo = false; pest[paso].style.setProperty('--v', 1); letrero(); } else { solo = true; pon(0); } };
 
   /* ---- Pasar con el dedo ---- */
   window.DEDO = (e, f) => { let x = null, y; e.addEventListener('touchstart', t => { x = t.touches[0].clientX; y = t.touches[0].clientY; }, { passive: true }); e.addEventListener('touchend', t => { if (x === null) return; const dx = t.changedTouches[0].clientX - x, dy = t.changedTouches[0].clientY - y; x = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) f(dx < 0 ? 1 : -1); }, { passive: true }); };
