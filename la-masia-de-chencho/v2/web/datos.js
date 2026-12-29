@@ -21,8 +21,8 @@ window.DATOS = {
   "enlace": "#celebraciones"
  },
  "portada": {
-  "titular": "La mesa está puesta desde 1986",
-  "frase": "Arroces, brasa y celebraciones en el campo de Elche."
+  "titular": "Arroces y brasa desde 1986",
+  "frase": "Restaurante, salones y jardines en el campo de Elche."
  },
  "textos": {
   "cocina_titulo": "Arroces, pescado y carne a la brasa",
@@ -35,9 +35,9 @@ window.DATOS = {
   "celebra_titulo": "Bodas y celebraciones",
   "celebra_texto": "Dos salones, 3.000 m² de jardín y una cocina solo para los banquetes.",
   "pedir_titulo": "Cuéntenos qué celebran",
-  "pedir_texto": "Con la fecha y los invitados, la casa ya puede contestarle con opciones.",
-  "bodega_corto": "Chencho, además de llevar la casa, es sumiller: el mejor de España en 2011. Si duda con el vino, pregunte.",
-  "bodega_titulo": "¿Qué vino le va a su plato?",
+  "pedir_texto": "Indíquenos la fecha y el número de invitados y le enviaremos opciones.",
+  "bodega_corto": "Chencho dirige la casa y es sumiller: el mejor de España en 2011. Le ayudará a elegir el vino.",
+  "bodega_titulo": "Le recomendamos el vino",
   "bodega_texto": "Díganos qué van a comer y le proponemos tres vinos de la carta de la casa, con su precio.",
   "bodega_aviso": "Es una muestra: elige entre 35 vinos de su carta (precios del 28/12/2026) con un maridaje propuesto por nosotros. En la web definitiva contestaría la IA con la carta entera y las normas del sumiller.",
   "llegar_titulo": "En el campo de Elche, entre palmeras"
@@ -78,7 +78,7 @@ window.DATOS = {
   },
   {
    "p": "¿Qué vino pido con un arroz?",
-   "r": "Con marisco y pescado suele ir un blanco o un cava. Con carne, brasa o setas, un tinto. [Pregúntele a la bodega](#/la-bodega) y le salen tres vinos de la carta con su precio.",
+   "r": "Con marisco y pescado suele ir un blanco o un cava. Con carne, brasa o setas, un tinto. [Consulte el recomendador](#/la-bodega) y le salen tres vinos de la carta con su precio.",
    "claves": [
     "que vino",
     "qué vino",
@@ -584,7 +584,7 @@ window.DATOS = {
       "Gamba blanca",
       "Mínimo dos personas"
      ],
-     "corto": "La única de fideo, negra y con sepia.",
+     "corto": "Fideuá negra, con sepia y gamba blanca.",
      "texto": "Fideo en lugar de arroz, negro, con sepia y gamba blanca.\nEstá también entre los platos principales de su menú de grupo de 99 €.",
      "familia": "Fideuá",
      "plato": "marisco"
@@ -599,7 +599,7 @@ window.DATOS = {
       "Setas de temporada",
       "Mínimo dos personas"
      ],
-     "corto": "Meloso y de carne, para una mesa de tinto.",
+     "corto": "Meloso, con rabo de toro y setas.",
      "texto": "Meloso, con rabo de toro y setas. Las setas son las de cada temporada, así que cambian durante el año.\nSe pide para dos personas como mínimo.",
      "familia": "Meloso",
      "plato": "carne"
@@ -630,7 +630,7 @@ window.DATOS = {
       "Setas de temporada",
       "Mínimo dos personas"
      ],
-     "corto": "El de caza, meloso y con setas.",
+     "corto": "Meloso, con pichón y setas.",
      "texto": "Meloso, con pichón y setas de temporada.\nSe pide para dos personas como mínimo.",
      "familia": "Meloso",
      "plato": "carne"
@@ -1719,7 +1719,7 @@ window.DATOS = {
       "salon-privado-lamparas",
       "copas-ventanal"
      ],
-     "texto": "Los menús están cerrados y con el vino dentro, así que saben lo que cuesta antes de llamar.\nDigan cuántos son y si prefieren estar sentados o de pie.",
+     "texto": "Menús cerrados, con el vino y el IVA incluidos en el precio.\nDigan cuántos son y si prefieren estar sentados o de pie.",
      "incluye": [
       "Cóctel de pie: 76 €",
       "Menús sentados: 79, 85, 95 y 99 €",
@@ -1793,7 +1793,7 @@ window.DATOS = {
      "precio": "95 €, IVA incluido",
      "corto": "Salpicón de bogavante y arroz de rape y gamba blanca.",
      "foto": "comedor-cuadros",
-     "texto": "Sube el marisco: salpicón de bogavante de primero y, entre los principales, el arroz meloso de rape y gamba blanca de Santa Pola.",
+     "texto": "Con más marisco: salpicón de bogavante de primero y, entre los principales, el arroz meloso de rape y gamba blanca de Santa Pola.",
      "incluye": [
       "Aperitivos: pan artesano y AOVE, anchoas del Cantábrico con tomate cherry Lobello, croqueta de jamón y boletus y pulpo a la llama",
       "Primero: salpicón de bogavante",
@@ -1825,7 +1825,7 @@ window.DATOS = {
      "precio": "76 €, IVA incluido",
      "corto": "Trece bocados, postre y bodega, sin sentarse.",
      "foto": "aperitivo-cucharas",
-     "texto": "Para un grupo que prefiere moverse. Trece bocados salados, el postre y los mismos vinos que los menús sentados.",
+     "texto": "Para grupos que prefieren un formato de pie. Trece bocados salados, el postre y los mismos vinos que los menús sentados.",
      "incluye": [
       "Fríos: mini marinera murciana, catalanas de lomo ibérico, hueva de mújol con almendra, tartar de atún en cucurucho de sésamo y salpicón cremoso de marisco",
       "Calientes: mini bikini trufado, champiñones en tempura, gamba blanca con teriyaki, pulpo a la llama, buñuelos de bacalao al pil pil, croquetas de jamón y boletus, montadito de pluma ibérica y contramuslo de pollo crujiente",

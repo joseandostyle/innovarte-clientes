@@ -6,8 +6,11 @@
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const B = window.DATOS || {}, FOTOS = window.FOTOS || {}, SLUG = B.slug || 'web';
 const copia = x => JSON.parse(JSON.stringify(x));
-const D = copia(B);
-try { const c = JSON.parse(localStorage.getItem(SLUG + '-datos') || 'null'); if (c) for (const k in c) D[k] = k === 'colecciones' ? Object.assign({}, D[k], c[k]) : c[k]; } catch (e) { /* sin cambios del panel */ }
+const D = copia(B), I = B.interfaz || {}, RAIZ = B.raiz || ''; // I y RAIZ: solo en las versiones en otro idioma (kit/idiomas.mjs)
+const tx = (k, es) => I[k] === undefined ? es : I[k], re = (k, es) => I.re && I.re[k] ? new RegExp(I.re[k]) : es;
+try { const c = JSON.parse(localStorage.getItem(SLUG + '-datos') || 'null');
+  if (c && B.interfaz) { for (const k in c.colecciones || {}) ((D.colecciones[k] || {}).filas || []).forEach(f => { const o = (c.colecciones[k].filas || []).find(x => x.id === f.id); if (o) { f.oculto = o.oculto; if (/^[\d.,\s€]*$/.test(o.precio || '')) f.precio = o.precio; } }); }
+  else if (c) for (const k in c) D[k] = k === 'colecciones' ? Object.assign({}, D[k], c[k]) : c[k]; } catch (e) { /* sin cambios del panel */ }
 const E = D.empresa || (D.empresa = {}), COL = D.colecciones || (D.colecciones = {});
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const llano = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -27,7 +30,7 @@ const rellenar = (t, item) => t.replace(/\{([^}]+)\}/g, (m, r) => { const v = va
 const telefono = t => { const n = String(t || '').replace(/\D/g, ''); return n ? 'tel:+' + (n.length === 9 ? '34' + n : n) : ''; };
 const enlaceWa = t => { let n = String(E.whatsapp || '').replace(/\D/g, ''); if (n.length === 9) n = '34' + n; return n ? 'https://wa.me/' + n + (t ? '?text=' + encodeURIComponent(t) : '') : ''; };
 const enlaceMapa = () => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(E.mapa || [E.nombre, E.direccion, E.cp].filter(Boolean).join(', '));
-const rutaFoto = id => /[/.]/.test(id) ? id : 'web/fotos/' + id + '.webp';
+const rutaFoto = id => /[/.]/.test(id) ? id : RAIZ + 'web/fotos/' + id + '.webp';
 const foto = (id, alt, extra) => { const m = FOTOS[id] || []; return '<img src="' + esc(rutaFoto(id)) + '" alt="' + esc(alt || '') + '"' + (m[0] ? ' width="' + m[0] + '" height="' + m[1] + '"' : '') + ' ' + (extra || 'loading="lazy" decoding="async"') + '>'; };
 
 /* ---------- pintar: data-si, data-lista, data-campo, data-parrafos, data-foto, data-attr ---------- */
@@ -47,7 +50,7 @@ function pintar(raiz, item) {
       const it = x && typeof x === 'object' ? Object.assign({ n: i + 1, nn: String(i + 1).padStart(2, '0') }, x) : x;
       if (col && it && it.id) { caja.firstElementChild && (caja.firstElementChild.dataset.id = it.id); if (it.familia && caja.firstElementChild) caja.firstElementChild.dataset.familia = it.familia; $$('[data-ir]', caja).forEach(a => { a.href = '#/' + col + '/' + it.id; a.removeAttribute('data-ir'); }); }
       pintar(caja, it);
-      if (typeof x === 'string' && item && item.nombre) $$('img', caja).forEach(im => { if (!im.alt) im.alt = item.nombre + (l.length > 1 ? ', foto ' + (i + 1) : ''); });
+      if (typeof x === 'string' && item && item.nombre) $$('img', caja).forEach(im => { if (!im.alt) im.alt = item.nombre + (l.length > 1 ? tx('foto', ', foto ') + (i + 1) : ''); });
       trozo.append(...caja.childNodes);
     });
     t.after(trozo); t.remove();
@@ -96,8 +99,8 @@ function galeria(g) {
   const ims = $$('img', g); ims.forEach((im, i) => { const b = im.closest('button,a') || im; if (b === im) { im.tabIndex = 0; im.setAttribute('role', 'button'); } b.addEventListener('click', e => { e.preventDefault(); ampliar(ims, i); }); b.addEventListener('keydown', e => { if (b === im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ampliar(ims, i); } }); });
 }
 function ampliar(ims, i) {
-  const d = document.createElement('dialog'); d.className = 'm-ampliar'; d.setAttribute('aria-label', 'Foto ampliada');
-  d.innerHTML = '<img alt=""><p></p><button type="button" data-x aria-label="Cerrar">×</button>' + (ims.length > 1 ? '<button type="button" data-a aria-label="Anterior">‹</button><button type="button" data-s aria-label="Siguiente">›</button>' : '');
+  const d = document.createElement('dialog'); d.className = 'm-ampliar'; d.setAttribute('aria-label', tx('ampliada', 'Foto ampliada'));
+  d.innerHTML = '<img alt=""><p></p><button type="button" data-x aria-label="' + tx('cerrar', 'Cerrar') + '">×</button>' + (ims.length > 1 ? '<button type="button" data-a aria-label="' + tx('anterior', 'Anterior') + '">‹</button><button type="button" data-s aria-label="' + tx('siguiente', 'Siguiente') + '">›</button>' : '');
   const ver = () => { const o = ims[i]; $('img', d).src = o.currentSrc || o.src; $('img', d).alt = o.alt; $('p', d).textContent = o.alt; };
   const mover = n => { i = (i + n + ims.length) % ims.length; ver(); };
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) d.close(); else if (e.target.closest('[data-a]')) mover(-1); else if (e.target.closest('[data-s]')) mover(1); });
@@ -125,7 +128,7 @@ function irA() {
   if (m && zona && t && (item || !m[2])) {
     if (!enPagina) altura = scrollY;
     enPagina = true; zona.replaceChildren(t.content.cloneNode(true)); pintar(zona, item || undefined); zona.hidden = false; if (inicio) inicio.hidden = true;
-    document.title = (item ? item.nombre || item.titulo : ($('h1', zona) || {}).textContent || '') + ' · ' + (E.nombre || '');
+    document.title = (item ? item.nombre || item.titulo : (($('h1', zona) || {}).textContent || '').replace(/\*/g, '')) + ' · ' + (E.nombre || '');
     formularios(zona); scrollTo(0, 0); const h1 = $('h1', zona); if (h1 && !primera) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
     document.dispatchEvent(new CustomEvent('motor:pagina', { detail: { coleccion: m[1], item } }));
   } else {
@@ -169,9 +172,9 @@ function guardarPeticion(p) {
   avisarPanel(p); document.dispatchEvent(new CustomEvent('motor:peticion', { detail: p })); return p;
 }
 async function avisarPanel(p) { // si en este aparato se activaron los avisos del panel, salta como saltaría en el móvil del negocio
-  try { if (localStorage.getItem(SLUG + '-avisos') !== '1' || Notification.permission !== 'granted') return; const base = new URL('panel/', location.href.split('#')[0].replace(/[^/]*$/, '')), r = await navigator.serviceWorker.getRegistration(base.href); if (r) await r.showNotification('Nueva ' + ((D.peticion || {}).uno || 'petición'), { body: [p.nombre, p.asunto, p.campos && Object.values(p.campos)[0]].filter(Boolean).slice(0, 3).join(' · '), icon: new URL('iconos/icono-192.png', base).href, badge: new URL('iconos/insignia-96.png', base).href, lang: 'es', tag: SLUG + p.id }); } catch (e) { /* sin avisos */ }
+  try { if (localStorage.getItem(SLUG + '-avisos') !== '1' || Notification.permission !== 'granted') return; const base = new URL(RAIZ + 'panel/', location.href.split('#')[0].replace(/[^/]*$/, '')), r = await navigator.serviceWorker.getRegistration(base.href); if (r) await r.showNotification('Nueva ' + ((D.peticion || {}).uno || 'petición'), { body: [p.nombre, p.asunto, p.campos && Object.values(p.campos)[0]].filter(Boolean).slice(0, 3).join(' · '), icon: new URL('iconos/icono-192.png', base).href, badge: new URL('iconos/insignia-96.png', base).href, lang: 'es', tag: SLUG + p.id }); } catch (e) { /* sin avisos */ }
 }
-const MENSAJE = { nombre: 'Dinos tu nombre.', telefono: 'Pon un teléfono de 9 cifras para poder llamarte.', correo: 'Ese correo no parece completo.', acepto: 'Marca la casilla para que podamos contestarte.' };
+const MENSAJE = { nombre: 'Dinos tu nombre.', telefono: 'Pon un teléfono de 9 cifras para poder llamarte.', correo: 'Ese correo no parece completo.', acepto: 'Marca la casilla para que podamos contestarte.' }; Object.assign(MENSAJE, I.errores);
 function formularios(raiz) {
   $$('form[data-peticion]', raiz).forEach(f => {
     if (f.dataset.listo) return; f.dataset.listo = '1'; f.noValidate = true;
@@ -182,38 +185,38 @@ function formularios(raiz) {
       e.preventDefault(); if (f.elements.web && f.elements.web.value) return;
       const campos = [...f.elements].filter(x => x.name && x.name !== 'web' && x.type !== 'submit');
       const mal = campos.find(x => (x.required && (x.type === 'checkbox' ? !x.checked : !x.value.trim())) || (x.value && x.type === 'tel' && x.value.replace(/\D/g, '').length < 9) || (x.value && x.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(x.value)));
-      if (mal) { mal.setAttribute('aria-invalid', 'true'); mal.focus(); av.textContent = MENSAJE[mal.name] || (mal.type === 'tel' ? MENSAJE.telefono : mal.type === 'email' ? MENSAJE.correo : 'Te falta rellenar esto.'); return; }
+      if (mal) { mal.setAttribute('aria-invalid', 'true'); mal.focus(); av.textContent = MENSAJE[mal.name] || (mal.type === 'tel' ? MENSAJE.telefono : mal.type === 'email' ? MENSAJE.correo : tx('falta', 'Te falta rellenar esto.')); return; }
       const p = { nombre: '', telefono: '', correo: '', asunto: '', mensaje: '', campos: {}, foto: '' };
       for (const x of campos) { if (x.type === 'checkbox' && x.name === 'acepto') continue; if (x.type === 'file') { if (x.files[0]) try { p.foto = await reducirFoto(x.files[0], 900); } catch (g) { /* sin foto */ } continue; } if ((x.type === 'radio' || x.type === 'checkbox') && !x.checked) continue; const v = x.value.trim(); if (!v) continue; if (x.name in p && x.name !== 'campos') p[x.name] = v; else { const et = x.dataset.etiqueta || (x.closest('label') && x.closest('label').childNodes[0].textContent.trim()) || x.name; p.campos[et.replace(/[:*?¿]/g, '').trim() || x.name] = v; } }
       if (!p.asunto) p.asunto = f.dataset.peticion || ''; guardarPeticion(p);
       const g = $('template[data-gracias]', f.parentElement) || $('template[data-gracias]'), c = document.createElement('div'); c.className = 'm-gracias'; c.tabIndex = -1; c.setAttribute('role', 'status');
       if (g) { c.append(g.content.cloneNode(true)); pintar(c, p); } else c.innerHTML = '<h3>Recibido' + (p.nombre ? ', ' + esc(p.nombre.split(' ')[0]) : '') + '.</h3><p>Te contestamos en cuanto lo veamos.</p>';
-      c.insertAdjacentHTML('beforeend', '<p class="m-demo">Web de demostración: esto no se ha enviado a nadie. Así os llegaría al panel.</p>'); f.replaceWith(c); c.focus({ preventScroll: false });
+      c.insertAdjacentHTML('beforeend', '<p class="m-demo">' + tx('demo', 'Web de demostración: esto no se ha enviado a nadie. Así os llegaría al panel.') + '</p>'); f.replaceWith(c); c.focus({ preventScroll: false });
     });
   });
 }
 
 /* ---------- asistente: contesta solo con los datos de la web ---------- */
 function responder(t) {
-  const q = llano(t), tel = E.telefono ? '<a href="' + telefono(E.telefono) + '">' + esc(E.telefono) + '</a>' : '', wa = enlaceWa(), con = [tel && 'en el ' + tel, wa && 'por <a href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>'].filter(Boolean).join(' o ');
+  const q = llano(t), tel = E.telefono ? '<a href="' + telefono(E.telefono) + '">' + esc(E.telefono) + '</a>' : '', wa = enlaceWa(), con = [tel && tx('enEl', 'en el ') + tel, wa && tx('por', 'por ') + '<a href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp</a>'].filter(Boolean).join(tx('o', ' o '));
   const pal = q.split(/[^a-z0-9ñ]+/).filter(x => x.length > 2);
-  if (/^(hola|buenas|buenos|hey|ey)\b/.test(q) && pal.length < 3) return '¡Hola! ¿Qué necesitas saber?';
-  if (/^(gracias|vale|ok|perfecto|genial)\b/.test(q)) return 'A ti. Si te queda alguna duda, aquí estamos.';
-  if (/persona|humano|hablar con|llamar|telefono/.test(q) && con) return con[0].toUpperCase() + con.slice(1) + '.';
+  if (re('hola', /^(hola|buenas|buenos|hey|ey)\b/).test(q) && pal.length < 3) return tx('hola', '¡Hola! ¿Qué necesitas saber?');
+  if (re('gracias', /^(gracias|vale|ok|perfecto|genial)\b/).test(q)) return tx('gracias', 'A ti. Si te queda alguna duda, aquí estamos.');
+  if (re('persona', /persona|humano|hablar con|llamar|telefono/).test(q) && con) return con[0].toUpperCase() + con.slice(1) + '.';
   // 1) preguntas preparadas  2) fichas por su nombre: gana la que más palabras acierta
   const punt = (cl, extra) => (cl || []).reduce((s, c) => { const k = llano(c); return s + (k.includes(' ') ? (q.includes(k) ? 3 : 0) : pal.some(p => p === k || (k.length > 3 && (p.startsWith(k) || (p.length > 4 && k.startsWith(p))))) ? 2 : 0); }, 0) + (extra || 0);
   let mejor = null; (D.preguntas || []).forEach(x => { const n = punt(x.claves && x.claves.length ? x.claves : llano(x.p).split(/\W+/).filter(w => w.length > 4)); if (n && (!mejor || n > mejor.n)) mejor = { n, r: esc(x.r).replace(/\[([^\]]+)\]\((#[^)\s]*|https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>') }; });
-  for (const c in COL) fichasDe(c).forEach(f => { const n = punt(llano(f.nombre || f.titulo || '').split(/\W+/).filter(w => w.length > 3)); if (n >= 2 && (!mejor || n > mejor.n)) mejor = { n, r: '<b>' + esc(f.nombre || f.titulo) + '.</b> ' + esc(f.corto || '') + (f.precio ? ' ' + esc(f.precio) + '.' : '') + (PLANT[c] ? ' <a href="#/' + c + '/' + esc(f.id) + '">Ver la ficha</a>.' : '') }; });
+  for (const c in COL) fichasDe(c).forEach(f => { const n = punt(llano(f.nombre || f.titulo || '').split(/\W+/).filter(w => w.length > 3)); if (n >= 2 && (!mejor || n > mejor.n)) mejor = { n, r: '<b>' + esc(f.nombre || f.titulo) + '.</b> ' + esc(f.corto || '') + (f.precio ? ' ' + esc(f.precio) + '.' : '') + (PLANT[c] ? ' <a href="#/' + c + '/' + esc(f.id) + '">' + tx('ficha', 'Ver la ficha') + '</a>.' : '') }; });
   if (mejor && mejor.n >= 2) return mejor.r;
   if (/horar|abr[ei]|abiert|cierr|cerrad|a que hora|cuando/.test(q) && (E.horario || []).length) { const h = horario(); return (h ? esc(h.texto) + '. ' : '') + 'Horario: ' + E.horario.map(x => esc(x.dias.toLowerCase()) + ', ' + esc(x.horas.toLowerCase())).join('; ') + '.'; }
-  if (/donde|direcci|llegar|ubicaci|mapa|aparca|parking/.test(q) && E.direccion) return 'Estamos en ' + esc([E.direccion, E.cp].filter(Boolean).join(', ')) + '. <a href="' + esc(enlaceMapa()) + '" target="_blank" rel="noopener">Cómo llegar</a>.';
-  if (/whats|escrib|mensaje|correo|email|mail/.test(q)) return (con ? con[0].toUpperCase() + con.slice(1) : '') + (E.correo ? (con ? '. También en ' : 'Por correo, en ') + '<a href="mailto:' + esc(E.correo) + '">' + esc(E.correo) + '</a>' : '') + '.';
-  return 'Eso es mejor que lo confirme una persona' + (con ? ': ' + con : '') + '.';
+  if (re('donde', /donde|direcci|llegar|ubicaci|mapa|aparca|parking/).test(q) && E.direccion) return tx('estamos', 'Estamos en ') + esc([E.direccion, E.cp].filter(Boolean).join(', ')) + '. <a href="' + esc(enlaceMapa()) + '" target="_blank" rel="noopener">' + tx('llegar', 'Cómo llegar') + '</a>.';
+  if (re('correo', /whats|escrib|mensaje|correo|email|mail/).test(q)) return (con ? con[0].toUpperCase() + con.slice(1) : '') + (E.correo ? (con ? tx('tambien', '. También en ') : tx('porCorreo', 'Por correo, en ')) + '<a href="mailto:' + esc(E.correo) + '">' + esc(E.correo) + '</a>' : '') + '.';
+  return tx('nose', 'Eso es mejor que lo confirme una persona') + (con ? ': ' + con : '') + '.';
 }
 function asistente() {
   const bs = $$('[data-asistente]'); if (!bs.length) return; const A = D.asistente || {};
-  const c = document.createElement('div'); c.className = 'm-chat'; c.id = 'm-chat'; c.hidden = true; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Asistente de ' + (E.nombre || 'la web'));
-  c.innerHTML = '<header><span><b>' + esc(A.nombre || 'Asistente') + '</b><small>Responde con los datos de la web</small></span><button type="button" data-cerrar aria-label="Cerrar el asistente">×</button></header><div class="m-mensajes" aria-live="polite"></div><div class="m-sugerencias"></div><form><input placeholder="Una pregunta…" autocomplete="off" aria-label="Pregunta para el asistente" maxlength="300"><button>Enviar</button></form>';
+  const c = document.createElement('div'); c.className = 'm-chat'; c.id = 'm-chat'; c.hidden = true; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', tx('asistenteDe', 'Asistente de ') + (E.nombre || 'la web'));
+  c.innerHTML = '<header><span><b>' + esc(A.nombre || 'Asistente') + '</b><small>' + tx('responde', 'Responde con los datos de la web') + '</small></span><button type="button" data-cerrar aria-label="' + tx('cerrarAsistente', 'Cerrar el asistente') + '">×</button></header><div class="m-mensajes" aria-live="polite"></div><div class="m-sugerencias"></div><form><input placeholder="' + tx('pregunta', 'Una pregunta…') + '" autocomplete="off" aria-label="' + tx('preguntaPara', 'Pregunta para el asistente') + '" maxlength="300"><button>' + tx('enviar', 'Enviar') + '</button></form>';
   document.body.append(c); const M = $('.m-mensajes', c), I = $('input', c);
   const decir = (h, yo) => { const d = document.createElement('div'); d.className = yo ? 'm-yo' : 'm-el'; if (yo) d.textContent = h; else d.innerHTML = h; M.append(d); M.scrollTop = M.scrollHeight; };
   const preguntar = t => { t = t.trim(); if (!t) return; decir(t, true); setTimeout(() => decir(responder(t)), reducido ? 0 : 380); };
