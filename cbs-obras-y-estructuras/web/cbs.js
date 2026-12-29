@@ -107,7 +107,7 @@ function cuentanos(){ const que=$('#que'), fot=$('#fot'), lee=$('#lee'), as=$('#
   const nota='<small>Es orientativo y no sustituye la visita de un técnico. En esta maqueta contesta con reglas sencillas y todavía no mira las fotos. En la web definitiva lo lee una IA, con las fotos.</small>';
   function leer(tocar){ const crudo=que.value.trim(), x=crudo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''), n=fot.files?fot.files.length:0;
     const med=x.match(/\d[\d.,]*\s*(m2|m²|metros|m\b)/), re=x.length>5?REG.find(g=>g.r.test(x)):null, mal=/grieta|hierro|se cae|caen|cayendo|hundi|despren|cede|peligro/.test(x);
-    $('#par-t').textContent=re?'Obras nuestras que se le parecen':'Algunas obras nuestras'; poner(re?re.o:BASE); par.value=re?re.t:'';
+    $('#par-t').textContent=re?'Obras parecidas':'Algunas obras nuestras'; poner(re?re.o:BASE); par.value=re?re.t:'';
     if(re&&tocar) [...sel.options].forEach(o=>{ if(o.textContent===re.s||o.value===re.s) sel.value=o.value; });
     const li=(ok,t)=>'<li'+(ok?' class="si"':'')+'><i></i><span>'+esc(t)+(ok?'':'')+'</span></li>';
     const lista=li(med,med?'Medidas: '+med[0]:'Medidas aproximadas')+li(n>0,n?n+(n===1?' foto':' fotos')+' del sitio':'Fotos del sitio')+li(/plano|proyecto/.test(x),/plano|proyecto/.test(x)?'Hay proyecto o planos':'Planos o proyecto, si los hay')+li(/licencia/.test(x),/licencia/.test(x)?'Licencia: nos lo cuentas en el texto':'Si ya hay licencia')+(re?li(false,re.x):'');
