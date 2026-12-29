@@ -169,7 +169,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
  <div class="foto"><img src="web/fotos/portada.webp" alt="Cocina con isla, columnas de madera y encimera blanca" width="1284" height="1020" fetchpriority="high">
  <svg class="hueco" viewBox="147 135 963 765" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg></div>
  <div class="dentro">
-  <div><h1 data-campo="portada.titular">Cocinas, armarios y carpintería en Alicante</h1><p data-campo="portada.frase">Los fabricamos a vuestra medida y os los montamos.</p></div>
+  <div><h1 data-campo="portada.titular">Cocinas, armarios y carpintería en Alicante</h1><p data-campo="portada.frase">Fabricación propia a medida y montaje.</p></div>
   <div><form class="busca" role="search"><label for="q">Buscad lo que queréis hacer</label><div class="campo"><input id="q" type="search" placeholder="¿Qué queréis hacer?" autocomplete="off" aria-label="Buscad lo que queréis hacer"><button aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div><div class="ejs"><button type="button">cocina con isla</button><button type="button">armario bajo escalera</button><button type="button">pérgola</button></div><div class="res" hidden aria-live="polite"></div></form>
   <div class="btns"><a class="btn" href="#contacto">Pedir presupuesto</a><a class="btn b" data-whatsapp="Hola, os escribo desde la web. Quería información.">WhatsApp</a></div></div>
  </div>
@@ -181,7 +181,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
   <div class="pasos">
    <div class="paso"><h2 data-campo="textos.casa_titulo">Lo que hacemos</h2><p class="tx" data-campo="textos.casa_texto"></p><p class="baja" data-campo="textos.casa_baja"></p></div>
    <template data-lista="servicios" data-filtro="familia=En la casa"><div class="paso pr"><span class="num"></span><h3 data-campo="nombre"></h3><p class="tx" data-campo="corto"></p><p class="da peq" data-campo="dato"></p><a class="sub" data-ir data-campo="enlace"></a></div></template>
-   <div class="paso"><h3 data-campo="textos.fin_titulo">Del dibujo a la obra</h3><p class="tx" data-campo="textos.fin_texto"></p><a class="sub" href="#obras">Ver las obras</a></div>
+   <div class="paso"><h3 data-campo="textos.fin_titulo">Proyecto en 3D antes de fabricar</h3><p class="tx" data-campo="textos.fin_texto"></p><a class="sub" href="#obras">Ver las obras</a></div>
   </div>
   <div class="minis"><template data-lista="servicios" data-filtro="familia=En la casa"><img class="mini" data-foto="foto" loading="lazy"></template></div>
   <div class="barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -191,7 +191,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
 <section class="frase claro" data-tono="claro"><p id="frase" data-campo="textos.frase"></p><a class="sub" href="#tienda">Cómo llegar a la tienda</a></section>
 
 <section class="obras" id="obras" data-tono="claro">
- <div class="fija"><canvas id="lienzo-obras" aria-hidden="true"></canvas><h2>Obras nuestras</h2>
+ <div class="fija"><canvas id="lienzo-obras" aria-hidden="true"></canvas><h2>Nuestras obras</h2>
   <template data-lista="obras" data-filtro="familia=Obra"><div class="obra"><div class="marco"><img data-foto="foto" loading="lazy"></div><div class="eti osc"><span class="hilo"></span><b data-campo="nombre"></b><p data-campo="corto"></p><a class="sub" data-ir data-attr="aria-label=Ver la obra: {nombre}">Ver la obra</a></div></div></template>
   <div class="cuenta"><span id="cuenta">01 / 06</span><div class="barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  </div>
@@ -211,7 +211,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
 </section>
 
 <section class="ia claro" id="vuestra-cocina" data-tono="claro">
- <div class="form"><h2 data-campo="textos.ia_titulo">Vuestra cocina, con otros frentes</h2><p class="in" data-campo="textos.ia_texto"></p>
+ <div class="form"><h2 data-campo="textos.ia_titulo">Probad otros frentes en vuestra cocina</h2><p class="in" data-campo="textos.ia_texto"></p>
   <fieldset><legend>1. Foto de vuestra cocina</legend><label class="sube"><input type="file" accept="image/*" id="ia-foto"><span id="ia-nom">Elegir una foto, o seguid con la de ejemplo</span></label></fieldset>
   <fieldset><legend>2. Frentes</legend><div class="mues" id="ia-frente"></div></fieldset>
   <fieldset><legend>3. Encimera y pared</legend><div class="mues" id="ia-enc"></div></fieldset></div>
@@ -219,7 +219,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
   <div class="bajo"><p class="peq"><span id="ia-dice"></span> <span data-campo="textos.ia_nota"></span></p><a class="btn" id="ia-wa" href="#contacto">Enviar por WhatsApp</a></div></div>
 </section>
 
-<section class="dudas claro" data-tono="claro"><div><h2>Lo que nos preguntan</h2><button type="button" class="sub" data-asistente>Preguntar otra cosa</button></div><div><template data-lista="preguntas" data-max="6"><details><summary data-campo="p"></summary><p data-campo="r"></p></details></template></div></section>
+<section class="dudas claro" data-tono="claro"><div><h2>Preguntas frecuentes</h2><button type="button" class="sub" data-asistente>Preguntar otra cosa</button></div><div><template data-lista="preguntas" data-max="6"><details><summary data-campo="p"></summary><p data-campo="r"></p></details></template></div></section>
 
 <section class="cierre osc" id="contacto" data-tono="negro">
  <svg class="veta" viewBox="0 0 1440 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -246,7 +246,7 @@ h1:focus,h1:focus-visible{outline:0}.lienzo{overflow-x:clip}.peq{font-size:15px;
  </div>
  <div class="enl"><a class="sub" href="#lo-que-hacemos">Qué hacemos</a><a class="sub" href="#obras">Obras</a><a class="sub" href="https://www.facebook.com/carpinteriamuchamiel.es/" rel="noopener" target="_blank">Facebook</a><a class="sub" href="#/aviso-legal">Aviso legal y privacidad</a><a class="sub fin" href="#">Volver arriba</a></div>
  <div class="nombre" aria-hidden="true"><svg viewBox="0 -24 1000 292"><g id="sierra"></g><text x="-6" y="240" textLength="1006" lengthAdjust="spacingAndGlyphs">Muchamiel</text></svg></div>
- <p class="aviso peq" style="color:#cfcdca">Maqueta de demostración hecha por Innovarte Agency para Carpintería Muchamiel. No es su web oficial. La casa es un dibujo nuestro, las fotos salen de su web y los ejemplos de «Vuestra cocina, con otros frentes» están hechos con IA.</p>
+ <p class="aviso peq" style="color:#cfcdca">Maqueta de demostración hecha por Innovarte Agency para Carpintería Muchamiel. No es su web oficial. La casa es un dibujo nuestro, las fotos salen de su web y los ejemplos de «Probad otros frentes en vuestra cocina» están hechos con IA.</p>
 </section>
 </div>
 <div data-paginas hidden></div>
