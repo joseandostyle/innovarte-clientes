@@ -46,7 +46,7 @@
   for (let r = .44; r <= 1.001; r += .0135) { const n = Math.round(2 * Math.PI * r / .0142); for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, u = a / (2 * Math.PI) * D, k = Math.round(u), l = Math.abs(u - k); if (r > .86 && l > .27 - .07 * (r - .86) / .14) continue; if (r > .7 && r < .722) continue; puntos.push([Math.cos(a) * r, Math.sin(a) * r, r > .86 ? k % D : -1, r]); } }
   for (let r = .12; r <= .3; r += .0135) { const n = Math.round(2 * Math.PI * r / .0142); for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI; puntos.push([Math.cos(a) * r, Math.sin(a) * r, -1, r]); } }
   function rueda() {
-    rp = 0; if (!rv) return; const w = die.clientWidth, h = die.clientHeight, r0 = Math.min(devicePixelRatio || 1, 2), mv = innerWidth <= 860; if (!w) return;
+    rp = 0; if (!rv && !quieto) return; const w = die.clientWidth, h = die.clientHeight, r0 = Math.min(devicePixelRatio || 1, 2), mv = innerWidth <= 860; if (!w) return;
     const A = Math.round(w * r0), B = Math.round(h * r0); if (die.width !== A || die.height !== B) { die.width = A; die.height = B; } d.setTransform(r0, 0, 0, r0, 0, 0); d.clearRect(0, 0, w, h);
     const f = meta - giro; giro = quieto || Math.abs(f) < .002 ? meta : giro + f * .1; luz = quieto ? 1 : Math.min(1, luz + .05);
     const R = mv ? w * .8 : Math.max(w * .54, h * .74), X = w / 2, Y = h * .13 + R * .74, g = giro - Math.PI / 2, co = Math.cos(g), si = Math.sin(g), inc = .8, sen = .6, t = Math.max(1.5, R * .0046);
@@ -56,6 +56,7 @@
   }
   const gira = () => { if (!rp) rp = requestAnimationFrame(rueda); };
   document.addEventListener('rueda', e => { elegido = e.detail; meta = -(e.detail * 2) * 2 * Math.PI / D; luz = 0; salen.scrollLeft = 0; gira(); });
+  if (quieto) addEventListener('load', () => gira());
   alVer(die, v => { rv = v; if (v) gira(); }, .05);
 
   /* ---- Tarjetas de la restauración ---- */
