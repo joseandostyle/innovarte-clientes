@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="46" fill="#FFF8EC"/><g transform="translate(28.319999999999993 53) scale(1.12)">
+ 
+ <path fill="#F2A33A" d="M38 38C16 34 -2 16 -8 -6C-9 -10 -6 -13 -2 -12C18 -9 40 4 50 24Z"/><path fill="#F2A33A" d="M90 38C112 34 130 16 136 -6C137 -10 134 -13 130 -12C110 -9 88 4 78 24Z"/>
+ <path fill="#FFE3B8" d="M32 25C18 20 7 9 2 -4C16 -1 29 8 38 19Z"/><path fill="#FFE3B8" d="M96 25C110 20 121 9 126 -4C112 -1 99 8 90 19Z"/>
+ <path fill="#F2A33A" d="M26 42C26 21 43 9 64 9C85 9 102 21 102 42C102 61 83 90 64 90C45 90 26 61 26 42Z"/>
+ <circle cx="45" cy="46" r="6.500" fill="#22314A"/><circle cx="83" cy="46" r="6.500" fill="#22314A"/><circle cx="47.300" cy="43.600" r="2" fill="#fff"/><circle cx="85.300" cy="43.600" r="2" fill="#fff"/>
+ <path fill="#22314A" d="M54 73C54 68.500 58.500 67 64 67C69.500 67 74 68.500 74 73C74 78.500 68.500 82.500 64 82.500C59.500 82.500 54 78.500 54 73Z"/>
+ <g fill="#FFF8EC"><circle cx="64" cy="20" r="3.800"/><circle cx="52.500" cy="25" r="3"/><circle cx="75.500" cy="25" r="3"/></g></g></svg>
