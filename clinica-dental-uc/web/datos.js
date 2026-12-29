@@ -10,7 +10,7 @@ window.DATOS = {
   textos: {
     razones_titulo: 'Cada cosa, con su dentista.',
     r1_t: 'Cuatro dentistas', r1: 'Cada uno se dedica a lo suyo. Siempre que se puede, te lleva el mismo.',
-    r2_t: 'Años abiertos', r2: 'Más de 12.000 pacientes han pasado por la clínica.',
+    r2_t: 'Abiertos desde 1982', r2: 'Más de 12.000 pacientes han pasado por la clínica.',
     r3_t: 'Primera visita', r3: 'Sabes qué tienes, qué opciones hay y cuánto cuesta antes de empezar.',
     r4_t: 'Doce plazos', r4: 'Pagas el tratamiento en un año y sin intereses.',
     r5_t: 'Nueve especialidades', r5: 'Desde la primera revisión de un niño hasta un implante.',

@@ -55,7 +55,7 @@ h1{font-size:clamp(46px,6.9vw,100px);font-weight:600;letter-spacing:-.035em;line
 .turnos{height:auto;flex:1;background:var(--g);color:#fff;border-radius:12px 12px 36px 36px;display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:4px;margin:0 0 24px}
 .turno{flex:1;display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:9px 9px 26px 26px;transition:background-color .35s ease-out}.turno-ico{width:56px;height:56px;flex:none;background:#fff;border-radius:7px 7px 26px 26px;padding:9px;transition:background-color .35s ease-out,transform .35s ease-out}.turno-ico svg{width:100%;height:100%}.turno b{display:block;font:500 20px/1.2 var(--tit)}.turno small{font-size:16px;color:#D5DEE2}
 .turno.on{background:#56636D}.turno.on .turno-ico{background:var(--a);transform:rotate(-6deg) scale(1.06)}
-.anos{align-content:center;gap:12px}.ano{font:600 92px/1 var(--tit);letter-spacing:-.04em;color:var(--o);font-variant-numeric:tabular-nums}.ano-barra{width:78%;height:8px;background:var(--p2);display:block}.ano-barra i{display:block;height:100%;background:var(--t);transform-origin:0 0}
+.anos{align-content:center;gap:12px}.ano{font:600 92px/1 var(--tit);letter-spacing:-.04em;color:var(--o);font-variant-numeric:tabular-nums}.ano small{font-size:.46em;letter-spacing:-.02em}.ano-barra{width:78%;height:8px;background:var(--p2);display:block}.ano-barra i{display:block;height:100%;background:var(--t);transform-origin:0 0}
 .tres ol{width:100%;background:#fff;border-radius:10px 10px 30px 30px;padding:16px 22px;display:grid;gap:8px}.tres li{display:flex;align-items:center;gap:14px;font-weight:600;font-size:17px;color:#6A7780;transition:color .3s;min-height:34px;position:relative}.tres li::before{content:"";width:20px;height:20px;border:3px solid var(--t);background:#fff;transition:background-color .3s,border-color .3s;z-index:1}.tres li+li::after{content:"";position:absolute;left:8.5px;top:-20px;width:3px;height:26px;background:var(--t)}.tres li.on{color:var(--o)}.tres li.on::before{background:var(--o);border-color:var(--o)}
 .doce{align-content:center;gap:14px}.doce-c{display:grid;grid-template-columns:repeat(6,28px);gap:9px}.doce-c i{height:28px;background:var(--p2);transition:background-color .25s,transform .25s}.doce-c i.on{background:var(--t)}.doce-c i.on.ult{background:var(--a);transform:scale(1.14)}.doce-n{font-size:17px;color:var(--tx)}.doce-n b{font:600 24px var(--tit);color:var(--g);font-variant-numeric:tabular-nums}
 .ruleta{overflow:clip;margin-inline:-26px;place-items:center start}.ruleta-t{display:flex;gap:14px;align-items:center;transition:transform .6s cubic-bezier(.3,.9,.3,1)}.ruleta-t a{flex:none;width:84px;height:84px;padding:15px;border-radius:14px 14px 42px 42px;background:var(--p2);transition:transform .5s cubic-bezier(.3,.9,.3,1),background-color .4s}.ruleta-t a svg{width:100%;height:100%}.ruleta-t a.on{transform:scale(1.32);background:#fff}.ruleta-t a.on+a,.ruleta-t a:has(+a.on){transform:scale(.94)}
@@ -182,7 +182,7 @@ h1{font-size:clamp(46px,6.9vw,100px);font-weight:600;letter-spacing:-.035em;line
 <h2 class="centro" data-campo="textos.razones_titulo"></h2>
 <div class="mosaico">
 <article class="tj alta" data-mec="turnos"><div class="mec turnos"><template data-lista="dentistas"><div class="turno"><span class="turno-ico"><svg aria-hidden="true"><use data-attr="href=#{icono}"/></svg></span><span><b data-campo="nombre"></b><small data-campo="corto"></small></span></div></template></div><h3 data-campo="textos.r1_t"></h3><p data-campo="textos.r1"></p></article>
-<article class="tj"><div class="mec anos"><span class="ano" data-ano>1982</span><span class="ano-barra"><i></i></span></div><h3 data-campo="textos.r2_t"></h3><p data-campo="textos.r2"></p></article>
+<article class="tj"><div class="mec anos"><span class="ano"><span data-ano>44</span> <small>años</small></span><span class="ano-barra"><i></i></span></div><h3 data-campo="textos.r2_t"></h3><p data-campo="textos.r2"></p></article>
 <article class="tj" data-mec="pasos"><div class="mec tres"><ol><li>Exploración</li><li>Diagnóstico</li><li>Presupuesto</li></ol></div><h3 data-campo="textos.r3_t"></h3><p data-campo="textos.r3"></p></article>
 <article class="tj" data-mec="plazos"><div class="mec doce"><div class="doce-c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="doce-n"><b data-mes>12</b> de 12</span></div><h3 data-campo="textos.r4_t"></h3><p data-campo="textos.r4"></p></article>
 <article class="tj" data-mec="ruleta"><div class="mec ruleta"><div class="ruleta-t"><template data-lista="tratamientos"><a data-ir data-attr="aria-label=Ver {nombre}"><svg aria-hidden="true"><use data-attr="href=#{icono}"/></svg></a></template></div></div><h3 data-campo="textos.r5_t"></h3><p data-campo="textos.r5"></p></article>
@@ -364,7 +364,7 @@ document.addEventListener('motor:listo', () => {
   $$('.nube,.hero-movil,.kids-d,.fachada,.visita-u').forEach(x => vivos.observe(x));
   const enHero = new IntersectionObserver(([e]) => D.documentElement.classList.toggle('en-hero', e.isIntersecting && !inicio.hidden), { threshold: .25 }); enHero.observe($('.hero'));
 
-  const hoy = String(new Date().getFullYear()); $('[data-ano]').textContent = hoy;
+  const hoy = String(new Date().getFullYear()); $('[data-ano]').textContent = hoy - 1982;
   if (quieto) return;
 
   /* La U mira al ratón */
@@ -390,7 +390,7 @@ document.addEventListener('motor:listo', () => {
 
   /* Títulos: suben por líneas con el scroll */
   $$('[data-inicio] h2').forEach(h => gsap.from(h, { y: 26, opacity: .15, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 74%', scrub: .4 } }));
-  const ano = { n: 1982 }; gsap.to(ano, { n: +hoy, ease: 'none', onUpdate: () => $('[data-ano]').textContent = Math.round(ano.n), scrollTrigger: { trigger: '.anos', start: 'top 88%', end: 'top 34%', scrub: .3 } });
+  const ano = { n: 0 }; gsap.to(ano, { n: +hoy - 1982, duration: 1.2, ease: 'power2.out', onUpdate: () => $('[data-ano]').textContent = Math.round(ano.n), scrollTrigger: { trigger: '.anos', start: 'top 80%', once: true } });
   gsap.fromTo('.ano-barra i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.anos', start: 'top 88%', end: 'top 34%', scrub: .3 } });
   gsap.fromTo('.escaner .pasa', { attr: { width: 26 } }, { attr: { width: 575 }, ease: 'none', scrollTrigger: { trigger: '[data-escaner]', start: 'top 78%', end: 'bottom 66%', scrub: .5 } });
   gsap.fromTo('.escaner .lector', { x: -262 }, { x: 287, ease: 'none', scrollTrigger: { trigger: '[data-escaner]', start: 'top 78%', end: 'bottom 66%', scrub: .5 } });
