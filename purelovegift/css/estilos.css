@@ -196,7 +196,7 @@ textarea{display:block;width:100%;border:2px solid #A9808C;border-radius:10px;pa
 .lineas h3{font:700 1rem/1.3 Hanken}.lineas h3 a{text-decoration:none}.lineas p{font-size:15px;color:var(--gris);overflow-wrap:anywhere}.lineas strong{font-variant-numeric:tabular-nums}
 .cuantos{display:flex;align-items:center;margin:4px 0 0 -10px}.cuantos button{width:44px;height:44px;border:0;background:none;padding:12px}.cuantos span{min-width:22px;text-align:center;font-weight:700}
 .breve li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding-bottom:12px}
-.suma{display:flex;justify-content:space-between;font-size:1.15rem}
+.suma{display:flex;justify-content:space-between;font-size:1.15rem}.suma.parte{font-size:1rem}
 .vacio{padding:24px 0;display:grid;gap:16px;justify-items:start}
 .aviso-demo{background:#FBE3E9;border-radius:4px;padding:12px 16px;margin-top:14px;max-width:70ch}
 .datos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}.datos legend{font-weight:800;font-size:1.2rem;padding:0;margin-bottom:12px}.datos label{display:grid;gap:4px;font-weight:600}.datos .todo{grid-column:1/-1}.datos input{width:100%;min-height:50px;border:2px solid var(--linea);border-radius:10px;background:#fff;padding:0 14px}
