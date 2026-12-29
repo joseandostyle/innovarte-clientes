@@ -67,7 +67,7 @@
     mueve('p3', 9, 1.5); entra('.p3', 10); sale('.p3', 11.5);
     mueve('pa', 11.5, 1.5); entra('.partes', 12.4); T.to({}, { duration: 2.6 }, 13.4);
     $('#dia').addEventListener('input', (ev) => { hMano = +ev.target.value; repinta(); });
-    const TX = { encimera: 'La encimera. Una pieza que dobla en los dos costados. En KRION no hay juntas a la vista.', frente: 'Los cajones. Sin tirador y con la veta seguida. Guías y bisagras de Blum y Grass.', luz: 'El zócalo. Va metido hacia dentro para que quepan los pies y se esconda la luz.' };
+    const TX = { encimera: 'La encimera. Una pieza que baja por los dos laterales. En KRION no hay juntas a la vista.', frente: 'Los cajones. Sin tirador y con la veta seguida. Guías y bisagras de Blum y Grass.', luz: 'El zócalo. Retranqueado, con la luz integrada.' };
     $$('.punto').forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return quitaCerca(); $$('.punto').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#partes-tx').textContent = TX[b.dataset.p]; const de = cerca && mezcla.k > 0 ? Object.fromEntries(Object.keys(CERCA[b.dataset.p]).map((k) => [k, isla ? isla.e[k] : est[k]])) : null; const a = CERCA[b.dataset.p];
       if (de) { cerca = de; mezcla.k = 1; gsap.to(de, Object.assign({}, a, { duration: .9, ease: 'power2.inOut', onUpdate: repinta })); } else { cerca = Object.assign({}, a); gsap.to(mezcla, { k: 1, duration: .9, ease: 'power2.inOut', onUpdate: repinta }); } }));
   }
