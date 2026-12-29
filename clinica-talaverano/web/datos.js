@@ -8,20 +8,20 @@ window.DATOS = {
     horario: [{ dias: 'Horario', horas: 'Llámanos para confirmarlo' }], tramos: {}
   },
   aviso: { activo: false, texto: 'Cerramos por Navidad y volvemos el 4 de enero', enlace: '#contacto' },
-  portada: { titular: 'Pasa,', frase: 'Clínica dental en la calle Salvador de Elche. Más de 30 años de experiencia.' },
+  portada: { titular: 'Clínica dental', frase: 'Más de 30 años de experiencia, en la calle Salvador.' },
   textos: {
-    portada_2: 'te estábamos esperando.', bajar: 'Baja para entrar',
-    recepcion: 'Primero,', recepcion_2: 'conocernos.', recepcion_txt: 'La visita empieza hablando: cómo estás de salud y qué te trae por aquí.',
-    sala: 'Aquí se espera', sala_2: 'entre palmeras.', sala_txt: 'Desde 2018, más de 400 m², dos plantas y seis gabinetes. Los espacios los diseñó Helena Valero.',
+    portada_2: 'en Elche', bajar: 'Baja para entrar',
+    recepcion: 'Primero,', recepcion_2: 'te escuchamos', recepcion_txt: 'Te preguntamos por tu salud y por el motivo de la consulta.',
+    sala: 'Más de 400 m²', sala_2: 'y seis gabinetes', sala_txt: 'Dos plantas, desde 2018, con interiorismo de Helena Valero.',
     cita: '«Me daba un miedo terrible ir al dentista, pero en Clínica Talaverano me han hecho sentir muy cómoda y tranquila.»', cita_quien: 'Pilar Llorens, reseña de Google',
-    estudio: 'Miramos tu boca', estudio_2: 'en detalle.', estudio_txt: 'Exploración, estudio radiográfico, encías y articulación de la mandíbula.',
-    plan: 'Tu plan,', plan_2: 'explicado.', plan_txt: 'Los especialistas hacen el diagnóstico y te proponen las opciones. El tratamiento se decide contigo.',
-    hoja: 'Tu visita,', hoja_2: 'preparada.', hoja_txt: 'Cuenta con tus palabras qué te pasa y ven sabiendo quién te va a ver.',
-    prepara: 'Prepara tu', prepara_2: 'primera visita.', prepara_txt: 'Escribe qué te pasa o qué quieres arreglar. Te decimos qué especialidad suele verlo y qué haremos ese día.',
-    trat: 'Seis áreas,', trat_2: 'una sola clínica.', casos: 'Dos casos', casos_2: 'de la clínica.', casos_txt: 'Antes y después, con las fotos que publica la clínica. Cada boca es distinta.',
-    equipo: 'Quién te', equipo_2: 'va a ver.', equipo_txt: 'Hay especialistas por área y los casos se estudian en equipo. Estas son seis de las personas de la clínica.',
+    estudio: 'Exploración', estudio_2: 'completa', estudio_txt: 'Exploración, estudio radiográfico, encías y articulación de la mandíbula.',
+    plan: 'Plan de tratamiento', plan_2: 'personalizado', plan_txt: 'Hacemos el diagnóstico, te explicamos las opciones y decides con toda la información.',
+    hoja: 'Tu visita,', hoja_2: 'preparada', hoja_txt: 'Cuéntanos qué te pasa y te decimos qué especialidad lo trata.',
+    prepara: 'Prepara tu', prepara_2: 'primera visita', prepara_txt: 'Escribe qué te pasa o qué quieres mejorar. Te decimos qué especialidad lo trata y en qué consiste la primera visita.',
+    trat: 'Tratamientos', trat_2: 'dentales', casos: 'Casos', casos_2: 'reales', casos_txt: 'Antes y después de dos tratamientos. Cada caso es distinto.',
+    equipo: 'Nuestro', equipo_2: 'equipo', equipo_txt: 'Profesionales especializados por área que estudian cada caso en equipo.',
     premio: 'Premio Gaceta Dental 2024 al Mejor Trabajo en Comunicación y Marketing',
-    cierre: 'Empecemos por', cierre_2: 'lo que te pasa.', cierre_txt: 'Déjanos tu teléfono y te llamamos para concertar tu primera visita. O llámanos tú.'
+    cierre: 'Pide tu', cierre_2: 'primera visita', cierre_txt: 'Déjanos tu teléfono y te llamamos para concertar la cita.'
   },
   confianza: [{ cifra: '5,0', texto: 'de nota en Google' }],
   opiniones: [
@@ -54,15 +54,15 @@ window.DATOS = {
       filas: [
         { id: 'ortodoncia-invisible', nombre: 'Ortodoncia invisible', corto: 'Alineadores transparentes que corrigen la posición de los dientes. También brackets estéticos y metálicos.', foto: 'escaner', fotos: ['escaner', 'caso-ortodoncia'], pie: 'Una explicación con el modelo y la dentadura en pantalla.', quien: 'Dra. Olga Segarra y Dra. Esther Marin, ortodoncistas', lista: 'Qué se suele corregir', incluye: ['Dientes apiñados', 'Espacios entre dientes', 'Mordida abierta', 'Mordida cruzada', 'Sobremordida'], precio: 'Consúltanos',
           texto: 'Los alineadores son fundas transparentes que van moviendo los dientes hasta su sitio. La clínica trabaja con Invisalign y también con brackets, estéticos o metálicos.\nEs para quien tiene los dientes torcidos, juntos o separados, o una mordida que no encaja.\nEmpieza por un estudio de tu boca. Con él, la ortodoncista te dice qué opciones tienes y lo decidís juntos.' },
-        { id: 'implantes', nombre: 'Implantes', corto: 'Para volver a masticar y a pronunciar bien cuando falta un diente.', foto: 'cirugia', fotos: ['cirugia', 'caso-zirconio'], pie: 'Una intervención en la clínica.', quien: 'Dr. Emilio Sánchez Talaverano, cirugía y prótesis', lista: 'Qué pasa cuando falta un diente', incluye: ['Cuesta más masticar', 'Cambia la pronunciación', 'Los dientes de al lado se desplazan', 'Las piezas sanas cargan de más y pueden romperse'], precio: 'Consúltanos',
+        { id: 'implantes', nombre: 'Implantes', corto: 'Dientes fijos para recuperar los que faltan.', foto: 'cirugia', fotos: ['cirugia', 'caso-zirconio'], pie: 'Una intervención en la clínica.', quien: 'Dr. Emilio Sánchez Talaverano, cirugía y prótesis', lista: 'Qué pasa cuando falta un diente', incluye: ['Cuesta más masticar', 'Cambia la pronunciación', 'Los dientes de al lado se desplazan', 'Las piezas sanas cargan de más y pueden romperse'], precio: 'Consúltanos',
           texto: 'Un implante ocupa el lugar de la raíz que falta y sujeta un diente nuevo. Así recuperas la estética y la función de tu boca.\nEs para quien ha perdido una pieza o varias.\nEn la visita se hace un estudio radiográfico. Después el doctor te explica el plan y las opciones.' },
         { id: 'estetica-dental', nombre: 'Estética dental', corto: 'Carillas, coronas y blanqueamiento, después de estudiar tu boca.', foto: 'planificacion', fotos: ['planificacion', 'caso-zirconio'], pie: 'Una dentadura estudiada en pantalla.', quien: 'Dra. Laura Sánchez, estética dental', lista: 'Cómo se prepara', incluye: ['Radiografías y fotografías de la boca', 'Diseño de la sonrisa con un programa', 'Modelo 3D de tu dentadura', 'El tratamiento, en el orden que pide tu caso'], precio: 'Consúltanos',
           texto: 'Las carillas son láminas finas de porcelana que se pegan a la superficie del diente. Las coronas lo cubren entero.\nSe usan cuando hay manchas que no se van, dientes rotos, espacios o piezas con una forma distinta.\nPrimero se estudia y se diseña. El resultado depende de cómo está tu boca, y eso se ve en la valoración.' },
         { id: 'periodoncia', nombre: 'Periodoncia', corto: 'El cuidado de las encías: gingivitis y periodontitis, que muchos llaman piorrea.', foto: 'doctores', fotos: ['doctores', 'radiologia'], pie: 'Los casos se comentan en equipo.', quien: 'Dr. Galo Conesa, periodoncista', lista: 'Señales para venir', incluye: ['Las encías sangran al cepillarte o al comer', 'Están rojas o se retraen', 'Duele al masticar', 'Algún diente se mueve'], precio: 'Consúltanos',
           texto: 'La causan las bacterias que se acumulan entre la encía y el diente. Suele avanzar sin dolor, y en quien fuma puede no notarse.\nSe trata eliminando bacterias y sarro bajo la encía, con anestesia local. Si la infección es muy profunda, puede hacer falta una microcirugía.\nLa enfermedad es crónica: se mantiene estable con buena higiene y revisiones cada dos a seis meses.' },
-        { id: 'conservadora', nombre: 'Conservadora', corto: 'Arreglar el diente para no perderlo, por ejemplo cuando hay una caries.', foto: 'gabinete', fotos: ['gabinete', 'radiologia'], pie: 'Uno de los seis gabinetes.', quien: 'Consúltanos', lista: 'Qué se mira en la primera visita', incluye: ['Tu estado de salud en general', 'La boca en detalle', 'Un estudio radiográfico', 'Las encías y la articulación de la mandíbula'], precio: 'Consúltanos',
-          texto: 'Es la parte de la odontología que cura el diente y lo conserva en su sitio.\nEs para quien tiene una caries, una molestia con el frío o una pieza rota.\nEn la visita se explora y se hace el diagnóstico. Si hay varias formas de arreglarlo, te las explican antes de decidir.' },
-        { id: 'odontopediatria', nombre: 'Odontopediatría', corto: 'La boca de los niños, de los primeros dientes a los definitivos.', foto: 'sala-espera-sofas', fotos: ['sala-espera-sofas', 'recepcion'], pie: 'La sala de espera.', quien: 'Consúltanos', lista: 'Qué contarnos antes de venir', incluye: ['La edad del niño', 'Si es su primera vez en el dentista', 'Qué habéis notado en casa', 'Si le da miedo'], precio: 'Consúltanos',
+        { id: 'conservadora', nombre: 'Conservadora', corto: 'Empastes y tratamientos para conservar el diente.', foto: 'gabinete', fotos: ['gabinete', 'radiologia'], pie: 'Uno de los seis gabinetes.', quien: 'Consúltanos', lista: 'Qué se mira en la primera visita', incluye: ['Tu estado de salud en general', 'La boca en detalle', 'Un estudio radiográfico', 'Las encías y la articulación de la mandíbula'], precio: 'Consúltanos',
+          texto: 'Es la parte de la odontología que trata el diente para conservarlo.\nEs para quien tiene una caries, una molestia con el frío o una pieza rota.\nEn la visita se explora y se hace el diagnóstico. Si hay varias formas de arreglarlo, te las explican antes de decidir.' },
+        { id: 'odontopediatria', nombre: 'Odontopediatría', corto: 'Odontología infantil, desde los primeros dientes.', foto: 'sala-espera-sofas', fotos: ['sala-espera-sofas', 'recepcion'], pie: 'La sala de espera.', quien: 'Consúltanos', lista: 'Qué contarnos antes de venir', incluye: ['La edad del niño', 'Si es su primera vez en el dentista', 'Qué habéis notado en casa', 'Si le da miedo'], precio: 'Consúltanos',
           texto: 'Es el área que cuida los dientes de los niños mientras cambian.\nSirve para una revisión, para una caries en un diente de leche o para saber si más adelante necesitará ortodoncia.\nSi hace falta mover dientes, en la misma clínica están las ortodoncistas.' }
       ]
     },
