@@ -339,7 +339,7 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 <section class="casa" id="la-casa">
   <p class="pie-foto" data-campo="textos.chimenea">One of the rooms, with a fireplace, a stone wall and two balconies</p>
   <div class="soga" aria-hidden="true"><b></b><i></i><img src="../web/decorado/bombilla.svg" alt="" width="80" height="190"></div>
-  <h2 class="t" data-titular data-campo="textos.casa_titulo">The house still stands</h2>
+  <h2 class="t" data-titular data-campo="textos.casa_titulo">The story of the mansion</h2>
   <div class="fila"><div style="justify-self:end;max-width:19em"><p data-campo="textos.casa"></p><a class="ir" href="#/espacios/la-casa"><span class="rombo"></span><span>Its story</span></a></div>
   <div class="pas" data-vel="60"><div><div><img src="../web/decorado/fachada-porton.webp" alt="The great door of the mansion and its iron balconies, on Calle Miguel Soler" width="424" height="537" loading="lazy"></div></div></div><span></span></div>
 </section>
@@ -355,7 +355,7 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 
 <section class="habs" id="habitaciones">
   <p data-campo="textos.habitaciones"></p>
-  <div class="partido"><h2 class="t" id="t-habs">Four ways to sleep</h2><figure data-vel="40"><img data-foto="doble-entrada" src="../web/fotos/doble-entrada.webp" alt="Double bed with an old-style headboard and the stone above" width="1600" height="1067" loading="lazy"></figure></div>
+  <div class="partido"><h2 class="t" id="t-habs">Four types of room</h2><figure data-vel="40"><img data-foto="doble-entrada" src="../web/fotos/doble-entrada.webp" alt="Double bed with an old-style headboard and the stone above" width="1600" height="1067" loading="lazy"></figure></div>
   <div class="album"><template data-lista="habitaciones"><a class="pieza" data-ir data-attr="aria-label=See the room: {nombre}"><span class="rombo"></span><div class="im"><img data-foto="foto" loading="lazy"></div><h3 data-campo="nombre"></h3><span class="c" data-campo="corto"></span></a></template>
     <figure class="d1"><img data-foto="bano-ducha" src="../web/fotos/bano-ducha.webp" alt="White-tiled bathroom with a glass shower" width="1600" height="1067" loading="lazy"><figcaption>White tiles and a round mirror</figcaption></figure>
     <figure class="d2"><img data-foto="superior-cama" src="../web/fotos/superior-cama.webp" alt="Bed under a ceiling of wooden beams" width="640" height="427" loading="lazy"><figcaption>Exposed wooden beams</figcaption></figure></div>
@@ -381,13 +381,13 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 <div class="sangre noche"><img data-leve data-foto="fachada-noche" src="../web/fotos/fachada-noche.webp" alt="The mansion at night, on the corner of Calle Miguel Soler" width="1600" height="777" loading="lazy"></div>
 
 <section class="conserje" id="conserje">
-  <h2 class="t" data-titular data-campo="textos.conserje_titulo">Your getaway by message</h2>
+  <h2 class="t" data-titular data-campo="textos.conserje_titulo">Plan your getaway</h2>
   <div class="fila">
     <div class="chat" id="chat"><header><img src="../web/marca/simbolo-claro.svg" alt="" width="35" height="44"><div><b>Hotel reception</b><span>Demo using the hotel’s information</span></div></header><div class="hilo" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div class="chips"></div><form class="escribe"><input aria-label="Write a message" placeholder="Or type it here" autocomplete="off"><button>Send</button></form></div>
     <figure class="foto" data-vel="60"><img data-foto="superior-amplia" src="../web/fotos/superior-amplia.webp" alt="Balcony and sofa in a superior double" width="1600" height="1067" loading="lazy"></figure>
     <div class="m"><p data-campo="textos.conserje"></p><small>Availability and price are always confirmed by reception.</small><a class="ir" href="#reservar"><span class="rombo"></span><span>Go straight to the dates</span></a></div>
   </div>
-  <div class="pedir" id="reservar"><h2 class="t" data-titular>Request *your* dates</h2><p class="sub" data-campo="textos.nota_reserva"></p><div class="formu"><form data-peticion="Reserva"><label class="m2">Check-in<input type="date" name="llegada" data-etiqueta="Llegada" required></label><label class="m2">Check-out<input type="date" name="salida" data-etiqueta="Salida"></label><label class="m2">Guests<select name="personas" data-etiqueta="Personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="5 o más">5 or more</option></select></label><label class="m2">What you want<select name="asunto"><option value="Lo que haya">Any room</option><option value="Doble">Double</option><option value="Superior doble">Superior double</option><option value="Cuádruple">Quadruple</option><option value="Junior suite">Junior suite</option><option value="Celebraciones">Celebrations</option></select></label><label>Name<input name="nombre" autocomplete="name" required></label><label>Phone<input name="telefono" type="tel" autocomplete="tel" required></label><label class="w">Email<input name="correo" type="email" autocomplete="email"></label><label class="w">Anything we should know<textarea name="mensaje"></textarea></label><label class="ck w"><input type="checkbox" name="acepto" required><span>I agree to the hotel using this information to reply to me. <a href="#/aviso-legal">Legal notice</a></span></label><p class="nota w">The hotel is for guests aged 14 or over and pets are not accepted.</p><button class="btn lleno w">Send request</button><input type="hidden" name="idioma" data-etiqueta="Idioma" value="Inglés"></form><template data-gracias><div class="gracias"><h3 class="t">Received</h3><p>Reception will reply with the price and availability. If it is urgent, call +34 965 799 366.</p></div></template></div></div>
+  <div class="pedir" id="reservar"><h2 class="t" data-titular>Choose *your* dates</h2><p class="sub" data-campo="textos.nota_reserva"></p><div class="formu"><form data-peticion="Reserva"><label class="m2">Check-in<input type="date" name="llegada" data-etiqueta="Llegada" required></label><label class="m2">Check-out<input type="date" name="salida" data-etiqueta="Salida"></label><label class="m2">Guests<select name="personas" data-etiqueta="Personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="5 o más">5 or more</option></select></label><label class="m2">What you want<select name="asunto"><option value="Sin preferencia">Any room</option><option value="Doble">Double</option><option value="Superior doble">Superior double</option><option value="Cuádruple">Quadruple</option><option value="Junior suite">Junior suite</option><option value="Celebraciones">Celebrations</option></select></label><label>Name<input name="nombre" autocomplete="name" required></label><label>Phone<input name="telefono" type="tel" autocomplete="tel" required></label><label class="w">Email<input name="correo" type="email" autocomplete="email"></label><label class="w">Anything we should know<textarea name="mensaje"></textarea></label><label class="ck w"><input type="checkbox" name="acepto" required><span>I agree to the hotel using this information to reply to me. <a href="#/aviso-legal">Legal notice</a></span></label><p class="nota w">The hotel is for guests aged 14 or over and pets are not accepted.</p><button class="btn lleno w">Send request</button><input type="hidden" name="idioma" data-etiqueta="Idioma" value="Inglés"></form><template data-gracias><div class="gracias"><h3 class="t">Received</h3><p>Reception will reply with the price and availability. If it is urgent, call +34 965 799 366.</p></div></template></div></div>
   <div class="llegar"><div><h3 data-campo="empresa.direccion">C/ Miguel Soler, 22</h3><p data-campo="empresa.cp">03002 Alicante</p></div><div><h3>300 metres away</h3><p>The Explanada and Postiguet beach</p></div><div><a class="ir" href="#/como-llegar"><span class="rombo"></span><span>Getting here</span></a></div></div>
   <div class="fila-rombos" aria-hidden="true"></div>
 </section>
@@ -443,7 +443,7 @@ function inicia(){
   if(hecho)return;hecho=true;
   const D=MOTOR.datos,quieto=MOTOR.reducido;
   titulares(document);
-  const [a,b]=(D.textos.habitaciones_titulo||'Cuatro *maneras* | de dormir').split('|');
+  const [a,b]=(D.textos.habitaciones_titulo||'Cuatro *tipos* | de habitación').split('|');
   $('#t-habs').innerHTML='<span>'+manu(a.trim())+'</span> <span>'+manu((b||'').trim())+'</span>';
   // titular letra a letra
   const h=$('.portada h1');if(h){const t=h.textContent;if(!quieto){let n=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(p=>'<span aria-hidden="true" style="white-space:nowrap">'+[...p].map(l=>'<span class="l" style="--n:'+(n++)+'">'+esc(l)+'</span>').join('')+'</span>').join(' ')}h.classList.add('listo')}
@@ -465,7 +465,7 @@ function inicia(){
   ff.addEventListener('submit',e=>{e.preventDefault();pon({llegada:ff.llegada.value,salida:ff.salida.value,personas:ff.personas.value});rellena();irA()});
   document.addEventListener('click',e=>{const x=e.target.closest('[data-hab]');if(x){pon('asunto',x.dataset.hab);rellena()}},true);
   const f=$('form[data-peticion]');enlaza(f);
-  rellena=()=>{const o=lee();for(const k of ['llegada','salida','personas','mensaje'])if(k in o)f[k].value=o[k]||(k=='personas'?'2':'');if('asunto' in o)f.asunto.value=[...f.asunto.options].some(x=>x.value==o.asunto)?o.asunto:'Lo que haya'};
+  rellena=()=>{const o=lee();for(const k of ['llegada','salida','personas','mensaje'])if(k in o)f[k].value=o[k]||(k=='personas'?'2':'');if('asunto' in o)f.asunto.value=[...f.asunto.options].some(x=>x.value==o.asunto)?o.asunto:'Sin preferencia'};
   let espera=0;const pagina=()=>{titulares(document);
     clearTimeout(espera);espera=setTimeout(()=>{mira();if(window.ScrollTrigger&&!$('[data-inicio]').hidden)ScrollTrigger.refresh()},90)};
   document.addEventListener('motor:pagina',pagina);addEventListener('hashchange',()=>setTimeout(pagina,30));rellena();pagina();

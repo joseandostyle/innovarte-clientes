@@ -339,7 +339,7 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 <section class="casa" id="la-casa">
   <p class="pie-foto" data-campo="textos.chimenea">L’une des chambres, avec cheminée, mur de pierre et deux balcons</p>
   <div class="soga" aria-hidden="true"><b></b><i></i><img src="../web/decorado/bombilla.svg" alt="" width="80" height="190"></div>
-  <h2 class="t" data-titular data-campo="textos.casa_titulo">Toujours debout</h2>
+  <h2 class="t" data-titular data-campo="textos.casa_titulo">L’histoire du palais</h2>
   <div class="fila"><div style="justify-self:end;max-width:19em"><p data-campo="textos.casa"></p><a class="ir" href="#/espacios/la-casa"><span class="rombo"></span><span>Son histoire</span></a></div>
   <div class="pas" data-vel="60"><div><div><img src="../web/decorado/fachada-porton.webp" alt="Le portail du palais et ses balcons de fer, Calle Miguel Soler" width="424" height="537" loading="lazy"></div></div></div><span></span></div>
 </section>
@@ -355,7 +355,7 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 
 <section class="habs" id="habitaciones">
   <p data-campo="textos.habitaciones"></p>
-  <div class="partido"><h2 class="t" id="t-habs">Quatre façons de dormir</h2><figure data-vel="40"><img data-foto="doble-entrada" src="../web/fotos/doble-entrada.webp" alt="Lit double à la tête de lit de style ancien, et la pierre au-dessus" width="1600" height="1067" loading="lazy"></figure></div>
+  <div class="partido"><h2 class="t" id="t-habs">Quatre types de chambre</h2><figure data-vel="40"><img data-foto="doble-entrada" src="../web/fotos/doble-entrada.webp" alt="Lit double à la tête de lit de style ancien, et la pierre au-dessus" width="1600" height="1067" loading="lazy"></figure></div>
   <div class="album"><template data-lista="habitaciones"><a class="pieza" data-ir data-attr="aria-label=Voir la chambre : {nombre}"><span class="rombo"></span><div class="im"><img data-foto="foto" loading="lazy"></div><h3 data-campo="nombre"></h3><span class="c" data-campo="corto"></span></a></template>
     <figure class="d1"><img data-foto="bano-ducha" src="../web/fotos/bano-ducha.webp" alt="Salle de bains au carrelage blanc avec douche vitrée" width="1600" height="1067" loading="lazy"><figcaption>Carrelage blanc et miroir rond</figcaption></figure>
     <figure class="d2"><img data-foto="superior-cama" src="../web/fotos/superior-cama.webp" alt="Lit sous un plafond à poutres en bois" width="640" height="427" loading="lazy"><figcaption>Poutres en bois apparentes</figcaption></figure></div>
@@ -381,13 +381,13 @@ body:not(.baja) .cab{height:calc(var(--cab) + 14px);padding:var(--marco) 20px 0;
 <div class="sangre noche"><img data-leve data-foto="fachada-noche" src="../web/fotos/fachada-noche.webp" alt="Le palais la nuit, à l’angle de la Calle Miguel Soler" width="1600" height="777" loading="lazy"></div>
 
 <section class="conserje" id="conserje">
-  <h2 class="t" data-titular data-campo="textos.conserje_titulo">Votre escapade par message</h2>
+  <h2 class="t" data-titular data-campo="textos.conserje_titulo">Préparez votre escapade</h2>
   <div class="fila">
     <div class="chat" id="chat"><header><img src="../web/marca/simbolo-claro.svg" alt="" width="35" height="44"><div><b>Réception de l’hôtel</b><span>Démonstration avec les infos de l’hôtel</span></div></header><div class="hilo" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div class="chips"></div><form class="escribe"><input aria-label="Écrire un message" placeholder="Ou écrivez ici" autocomplete="off"><button>Envoyer</button></form></div>
     <figure class="foto" data-vel="60"><img data-foto="superior-amplia" src="../web/fotos/superior-amplia.webp" alt="Balcon et canapé dans une double supérieure" width="1600" height="1067" loading="lazy"></figure>
     <div class="m"><p data-campo="textos.conserje"></p><small>La disponibilité et le prix sont toujours confirmés par la réception.</small><a class="ir" href="#reservar"><span class="rombo"></span><span>Aller directement aux dates</span></a></div>
   </div>
-  <div class="pedir" id="reservar"><h2 class="t" data-titular>Demandez *vos* dates</h2><p class="sub" data-campo="textos.nota_reserva"></p><div class="formu"><form data-peticion="Reserva"><label class="m2">Arrivée<input type="date" name="llegada" data-etiqueta="Llegada" required></label><label class="m2">Départ<input type="date" name="salida" data-etiqueta="Salida"></label><label class="m2">Personnes<select name="personas" data-etiqueta="Personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="5 o más">5 ou plus</option></select></label><label class="m2">Votre souhait<select name="asunto"><option value="Lo que haya">Indifférent</option><option value="Doble">Double</option><option value="Superior doble">Double supérieure</option><option value="Cuádruple">Quadruple</option><option value="Junior suite">Junior suite</option><option value="Celebraciones">Événements</option></select></label><label>Nom<input name="nombre" autocomplete="name" required></label><label>Téléphone<input name="telefono" type="tel" autocomplete="tel" required></label><label class="w">E-mail<input name="correo" type="email" autocomplete="email"></label><label class="w">Quelque chose à nous signaler<textarea name="mensaje"></textarea></label><label class="ck w"><input type="checkbox" name="acepto" required><span>J’accepte que l’hôtel utilise ces données pour me répondre. <a href="#/aviso-legal">Mentions légales</a></span></label><p class="nota w">L’hôtel accueille les personnes de 14 ans ou plus et n’accepte pas les animaux.</p><button class="btn lleno w">Envoyer la demande</button><input type="hidden" name="idioma" data-etiqueta="Idioma" value="Francés"></form><template data-gracias><div class="gracias"><h3 class="t">Bien reçu</h3><p>La réception vous répond avec le prix et la disponibilité. Si c’est urgent, appelez le +34 965 799 366.</p></div></template></div></div>
+  <div class="pedir" id="reservar"><h2 class="t" data-titular>Choisissez *vos* dates</h2><p class="sub" data-campo="textos.nota_reserva"></p><div class="formu"><form data-peticion="Reserva"><label class="m2">Arrivée<input type="date" name="llegada" data-etiqueta="Llegada" required></label><label class="m2">Départ<input type="date" name="salida" data-etiqueta="Salida"></label><label class="m2">Personnes<select name="personas" data-etiqueta="Personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option value="5 o más">5 ou plus</option></select></label><label class="m2">Votre souhait<select name="asunto"><option value="Sin preferencia">Indifférent</option><option value="Doble">Double</option><option value="Superior doble">Double supérieure</option><option value="Cuádruple">Quadruple</option><option value="Junior suite">Junior suite</option><option value="Celebraciones">Événements</option></select></label><label>Nom<input name="nombre" autocomplete="name" required></label><label>Téléphone<input name="telefono" type="tel" autocomplete="tel" required></label><label class="w">E-mail<input name="correo" type="email" autocomplete="email"></label><label class="w">Quelque chose à nous signaler<textarea name="mensaje"></textarea></label><label class="ck w"><input type="checkbox" name="acepto" required><span>J’accepte que l’hôtel utilise ces données pour me répondre. <a href="#/aviso-legal">Mentions légales</a></span></label><p class="nota w">L’hôtel accueille les personnes de 14 ans ou plus et n’accepte pas les animaux.</p><button class="btn lleno w">Envoyer la demande</button><input type="hidden" name="idioma" data-etiqueta="Idioma" value="Francés"></form><template data-gracias><div class="gracias"><h3 class="t">Bien reçu</h3><p>La réception vous répond avec le prix et la disponibilité. Si c’est urgent, appelez le +34 965 799 366.</p></div></template></div></div>
   <div class="llegar"><div><h3 data-campo="empresa.direccion">C/ Miguel Soler, 22</h3><p data-campo="empresa.cp">03002 Alicante</p></div><div><h3>À 300 mètres</h3><p>L’Explanada et la plage du Postiguet</p></div><div><a class="ir" href="#/como-llegar"><span class="rombo"></span><span>Venir à l’hôtel</span></a></div></div>
   <div class="fila-rombos" aria-hidden="true"></div>
 </section>
@@ -443,7 +443,7 @@ function inicia(){
   if(hecho)return;hecho=true;
   const D=MOTOR.datos,quieto=MOTOR.reducido;
   titulares(document);
-  const [a,b]=(D.textos.habitaciones_titulo||'Cuatro *maneras* | de dormir').split('|');
+  const [a,b]=(D.textos.habitaciones_titulo||'Cuatro *tipos* | de habitación').split('|');
   $('#t-habs').innerHTML='<span>'+manu(a.trim())+'</span> <span>'+manu((b||'').trim())+'</span>';
   // titular letra a letra
   const h=$('.portada h1');if(h){const t=h.textContent;if(!quieto){let n=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(p=>'<span aria-hidden="true" style="white-space:nowrap">'+[...p].map(l=>'<span class="l" style="--n:'+(n++)+'">'+esc(l)+'</span>').join('')+'</span>').join(' ')}h.classList.add('listo')}
@@ -465,7 +465,7 @@ function inicia(){
   ff.addEventListener('submit',e=>{e.preventDefault();pon({llegada:ff.llegada.value,salida:ff.salida.value,personas:ff.personas.value});rellena();irA()});
   document.addEventListener('click',e=>{const x=e.target.closest('[data-hab]');if(x){pon('asunto',x.dataset.hab);rellena()}},true);
   const f=$('form[data-peticion]');enlaza(f);
-  rellena=()=>{const o=lee();for(const k of ['llegada','salida','personas','mensaje'])if(k in o)f[k].value=o[k]||(k=='personas'?'2':'');if('asunto' in o)f.asunto.value=[...f.asunto.options].some(x=>x.value==o.asunto)?o.asunto:'Lo que haya'};
+  rellena=()=>{const o=lee();for(const k of ['llegada','salida','personas','mensaje'])if(k in o)f[k].value=o[k]||(k=='personas'?'2':'');if('asunto' in o)f.asunto.value=[...f.asunto.options].some(x=>x.value==o.asunto)?o.asunto:'Sin preferencia'};
   let espera=0;const pagina=()=>{titulares(document);
     clearTimeout(espera);espera=setTimeout(()=>{mira();if(window.ScrollTrigger&&!$('[data-inicio]').hidden)ScrollTrigger.refresh()},90)};
   document.addEventListener('motor:pagina',pagina);addEventListener('hashchange',()=>setTimeout(pagina,30));rellena();pagina();
