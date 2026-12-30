@@ -15,6 +15,17 @@ document.addEventListener('motor:listo', () => {
   const foto = (f, alt) => `<img src="${esc(src(f))}" alt="${esc(alt)}" width="${med(f)[0]}" height="${med(f)[1]}" loading="lazy">`;
   const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tr = (p, a, b) => lim((p - a) / (b - a));
 
+  /* blanco o azul: cambia la clase de la página y el decorado; se recuerda en ese navegador */
+  const deco = () => 'web/decorado/' + (html.classList.contains('blanco') ? 'blanco/' : ''), VAR = /web\/decorado\/(blanco\/)?(?=(estanteria|hoja|cierre|tarima|abre)[-.])/;
+  const tono = () => {
+    const b = html.classList.contains('blanco');
+    $$('img[src*="web/decorado/"],source[srcset*="web/decorado/"]').forEach(m => { const k = m.tagName === 'SOURCE' ? 'srcset' : 'src', v = m.getAttribute(k), n = v.replace(VAR, deco()); if (n !== v) m.setAttribute(k, n); });
+    $$('[data-tono]').forEach(x => { $('b', x).textContent = b ? 'azul' : 'blanco'; x.setAttribute('aria-label', 'Ver la web en ' + (b ? 'azul' : 'blanco')); });
+    $('meta[name=theme-color]').content = b ? '#ffffff' : '#004878';
+  };
+  $$('[data-tono]').forEach(x => x.addEventListener('click', () => { html.classList.toggle('blanco'); try { localStorage.setItem('persianera-color', html.classList.contains('blanco') ? 'blanco' : 'azul'); } catch (e) {} tono(); document.dispatchEvent(new Event('tono')); }));
+  tono();
+
   /* cabecera */
   const cab = $('.cab'), pinta = () => cab.classList.toggle('baja', html.classList.contains('dentro') || scrollY > innerHeight * .7 || !!$('[data-paginas]:not([hidden])'));
   addEventListener('scroll', pinta, { passive: true }); pinta();
@@ -24,7 +35,7 @@ document.addEventListener('motor:listo', () => {
   /* escaparate */
   const T = $('#tarima'), N = $('.nombres'), caja = $('.escaparate'), ORD = sec();
   ORD.forEach((s, i) => {
-    T.insertAdjacentHTML('beforeend', `<img src="web/decorado/tarima-${s.id}.webp" alt="${i ? '' : esc(s.nombre + ' sobre una tarima azul')}" width="1600" height="960" ${i ? 'loading="lazy"' : ''}>`);
+    T.insertAdjacentHTML('beforeend', `<img src="${deco()}tarima-${s.id}.webp" alt="${i ? '' : esc(s.nombre + ' sobre una tarima azul')}" width="1600" height="960" ${i ? 'loading="lazy"' : ''}>`);
     N.insertAdjacentHTML('beforeend', `<button role="tab" aria-selected="false">${esc(s.nombre)}</button>`);
   });
   let turno = 0, reloj = 0, tocada = false, aLaVista = false;
@@ -138,7 +149,7 @@ document.addEventListener('motor:listo', () => {
     tiras.forEach(t => { const r = t.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const v = lim((y - r.top) / r.height, 0, t === fin ? .82 : 1); t.style.setProperty('--v', v * 100 + '%'); if (t === fin) { tirador.style.cssText = `top:${v * r.height - 4}px;opacity:${v > 0 ? 1 : 0}`; } });
     cruces.forEach(c => { const r = c.s.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 300 || !c.m) return; c.m.style.strokeDashoffset = c.L * (1 - lim((y - r.top) / r.height)) + (y <= r.top ? 1 : 0); });
   };
-  if (!anim) { tirador.style.cssText = 'top:82%'; fin.style.setProperty('--v', '82%'); $$('.pieza').forEach(p => { const i = new Image(700, 714); i.className = 'quieta'; i.loading = 'lazy'; i.alt = 'Puerta abierta'; i.src = `web/decorado/abre-${p.dataset.p}-10.webp`; $('canvas', p).replaceWith(i); }); return; }
+  if (!anim) { tirador.style.cssText = 'top:82%'; fin.style.setProperty('--v', '82%'); $$('.pieza').forEach(p => { const i = new Image(700, 714); i.className = 'quieta'; i.loading = 'lazy'; i.alt = 'Puerta abierta'; i.src = `${deco()}abre-${p.dataset.p}-10.webp`; $('canvas', p).replaceWith(i); }); return; }
 
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && window.Lenis) { lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); B.addEventListener('close', () => lenis.start()); $$('[data-buscar]').forEach(b => b.addEventListener('click', () => lenis.stop())); }
@@ -186,11 +197,12 @@ document.addEventListener('motor:listo', () => {
 
   /* 5: tres puertas que se abren */
   const TOT = 16, PZ = $$('.pieza').map((el, i) => ({ el, c: $('canvas', el).getContext('2d'), im: [], g: $('.gigante', el), b: $$('.brillo')[i], t: $('.txt', el), f: -1 }));
-  const carga = z => { if (z.im.length) return; for (let i = 0; i < TOT; i++) { const m = new Image(); m.src = `web/decorado/abre-${z.el.dataset.p}-${String(i).padStart(2, '0')}.webp`; m.onload = () => { z.f = -1; piezas(pv); }; z.im.push(m); } };
+  const carga = z => { if (z.im.length) return; for (let i = 0; i < TOT; i++) { const m = new Image(); m.src = `${deco()}abre-${z.el.dataset.p}-${String(i).padStart(2, '0')}.webp`; m.onload = () => { z.f = -1; piezas(pv); }; z.im.push(m); } };
   const cuadro = (z, f) => { f = Math.round(f * 12) / 12; if (f === z.f) return; const a = Math.floor(f), r = f - a, A = z.im[a], Z = z.im[Math.min(TOT - 1, a + 1)]; if (!A || !A.complete || !A.naturalWidth) return; z.f = f; z.c.clearRect(0, 0, 700, 714); z.c.globalAlpha = 1; z.c.drawImage(A, 0, 0, 700, 714); if (r > .02 && Z && Z.complete && Z.naturalWidth) { z.c.globalAlpha = r; z.c.drawImage(Z, 0, 0, 700, 714); z.c.globalAlpha = 1; } };
   let pv = 0;
+  document.addEventListener('tono', () => { PZ.forEach(z => { if (z.im.length) { z.im = []; z.f = -1; carga(z); } }); piezas(pv); });
   const piezas = p => { pv = p; PZ.forEach((z, i) => {
-    const t = p * 3 - i, en = i ? tr(t, -.04, .06) : 1, sa = i < 2 ? tr(t, .87, .97) : 0, o = Math.min(en, 1 - sa); z.el.style.opacity = o; z.el.style.visibility = o > 0 ? 'visible' : 'hidden'; z.b.style.opacity = o; if (o <= 0) return;
+    const t = p * 3 - i, en = i ? tr(t, -.04, .06) : 1, sa = i < 2 ? tr(t, .87, .97) : 0, o = Math.min(en, 1 - sa); z.el.style.opacity = o; z.el.style.visibility = o > 0 ? 'visible' : 'hidden'; z.b.style.opacity = o * (html.classList.contains('blanco') ? .16 : 1); if (o <= 0) return;
     cuadro(z, tr(t, .1, .78) * (TOT - 1)); z.t.style.transform = `translateY(${(1 - en) * 40 - sa * 40}px)`; const w = z.g.offsetWidth; z.g.style.transform = `translateX(${innerWidth * .62 - lim(t, -.1, 1.1) * (w * .55 + innerWidth * .34)}px)`; }); };
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { PZ.forEach(carga); o.disconnect(); } }, { rootMargin: '1800px' }).observe($('.piezas'));
   jugador({ sec: $('.piezas'), sitio: $('.piezas .fija'), luego: '#modelos', mueve: piezas, partes: ['LV', 'Provenzal', 'LH'].map((nombre, i) => ({ nombre, a: i / 3, h: (i + .8) / 3, b: (i + .999) / 3, entra: 3.4, para: 1.8, sale: .8 })) });

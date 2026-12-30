@@ -6,14 +6,14 @@
 <title>Puertas, cocinas y suelos en Elche · Comercial Persianera</title>
 <meta name="description" content="Almacén y exposición en Elche desde 1984: puertas, cocinas, suelos, tableros con corte y chapado, persianas y ferretería. Más de 1.000 m² de exposición.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#004878">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://comercialpersianera.com/">
 <link rel="icon" type="image/svg+xml" href="web/marca/icono.svg">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:title" content="Comercial Persianera · Puertas, cocinas, suelos y tableros en Elche"><meta property="og:description" content="Almacén y exposición en Elche desde 1984."><meta property="og:image" content="https://clientes.innovarteweb.com/comercial-persianera/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Comercial Persianera","url":"https://comercialpersianera.com/","inLanguage":"es"},{"@type":"HomeGoodsStore","name":"Comercial Persianera","url":"https://comercialpersianera.com/","telephone":"+34966664040","email":"info@comercialpersianera.com","foundingDate":"1984","address":{"@type":"PostalAddress","streetAddress":"Avda. de Crevillente, 13","postalCode":"03205","addressLocality":"Elche","addressRegion":"Alicante","addressCountry":"ES"},"sameAs":["https://www.instagram.com/ComercialPersianera/","https://www.facebook.com/ComercialPersianera"]}]}</script>
 <link rel="preload" href="web/letra/Geologica.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="web/decorado/estanteria.webp" media="(min-aspect-ratio:1/1)">
-<link rel="preload" as="image" href="web/decorado/estanteria-movil.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="web/decorado/blanco/estanteria.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="web/decorado/blanco/estanteria-movil.webp" media="(max-aspect-ratio:1/1)">
 <link rel="stylesheet" href="web/motor.css">
 <style>
 @font-face{font-family:Geologica;src:url(web/letra/Geologica.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -241,9 +241,47 @@ dialog.busca{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:m
  .ped .dos,.pie{grid-template-columns:minmax(0,1fr)}.visita{grid-template-columns:minmax(0,1fr)}.visita .marco{max-width:none}.tarj{gap:24px 14px}.tarj .marco{padding:7px}
  .filas .btn{flex:1 1 auto}.fotos{gap:8px}.fotos button:first-of-type{border-width:9px}.datos{justify-content:flex-start;flex-direction:column}.balda-t .flechas{display:none}
 }
+
+/* el botón blanco/azul de la cabecera */
+.tono{gap:9px}.tono i{width:20px;height:20px;flex:none;border:1.5px solid currentColor;background:linear-gradient(135deg,#fff 50%,#00669C 50%)}
+@media (max-width:1360px){.tono .l{display:none}}
+@media (max-width:900px){.cab{gap:8px;padding:0 12px}.cab .der{gap:0}.cab .ico{min-width:40px;padding:0 4px}.tono i{width:18px;height:18px}.tono{gap:6px!important;font-size:15px!important}}
+@media (max-width:374px){.tono b{display:none}}
+.tono b{font-weight:600}@media (max-width:1360px){.tono b{text-transform:capitalize}}
+
+/* en blanco (Jose, 30/12/2026): lo azul pasa a blanco y lo blanco a azul; el logo no cambia */
+html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F5F75;--raya:#0048784d;--tinta:#004878}
+.blanco body{color:var(--tinta)}
+.blanco :focus-visible{outline-color:#00669C}
+.blanco .btn{border-color:var(--tinta);color:var(--tinta)}.blanco .btn.p{background:var(--tinta);color:#fff}
+@media (hover:hover) and (pointer:fine){.blanco .btn:hover{background:var(--tinta);color:#fff}.blanco .btn.p:hover{background:#00669C}}
+.blanco .saltar{background:var(--tinta);color:#fff}
+.blanco .cab::before{background:linear-gradient(#fff,#ffffffd9 60%,transparent)}.blanco .cab.baja{box-shadow:0 1px 0 #00487826}
+.blanco .cab .tel{border-color:currentColor}
+.blanco .panel p{color:var(--tinta)}
+.blanco .sala-frase,.blanco .sala-quieta figcaption,.blanco .cuatro .t{color:#fff}
+.blanco .irprod{background:#004878;color:#fff}
+.blanco .hoja.i::after,.blanco .hoja.d::after{background:linear-gradient(#7d8b94 8%,#7d8b9466 24% 78%,#7d8b94 93%)}
+.blanco .dorso::after{background:linear-gradient(90deg,#FFB76566,#FFB7651f 45%,#4a5b6640)}
+.blanco .escaparate{box-shadow:0 -18px 44px #00182a26}
+.blanco .nombres [aria-selected=true]{color:var(--tinta)}.blanco .nombres button::before{background:#00669C}
+.blanco .marco{box-shadow:inset 0 0 0 1px #0048781f,inset 0 -5px 0 #00487817,0 22px 44px -18px #00182a59}
+.blanco .marco>.f{background:#E9EEF1}.blanco .marco>.f::after{box-shadow:inset 0 10px 18px -10px #00182a66}
+.blanco .brillo{filter:saturate(.8)}
+.blanco .gigante{color:#0048780f}
+.blanco .flechas button{border-color:var(--tinta)}
+.blanco .balda{background:linear-gradient(var(--noche) 55%,#F5F8FA)}.blanco .aclara{background:linear-gradient(#F5F8FA,#fff 45%)}
+.blanco .fila a img{box-shadow:12px 0 22px -12px #00182a80}.blanco .fila a span{box-shadow:inset 0 10px 12px -10px #00182a4d}
+.blanco .op input:checked+img{border-color:#00669C;outline-color:#00669C}.blanco .op input:focus-visible+img{outline-color:#00669C}
+.blanco .ped{box-shadow:inset 0 0 0 1.5px #0048784d}.blanco .ped .btn{background:#004878;border-color:#004878;color:#fff}
+.blanco .cierre{background:#fff}.blanco footer{background:#EDF2F5}
+.blanco .flot a,.blanco .flot button{filter:drop-shadow(0 4px 8px #00182a4d)}.blanco .flot button{background:#004878;color:#fff}
+.blanco .busca button{background:#004878}.blanco .busca .no a{color:#004878}
+.blanco .acab img{outline-color:#0048782e}.blanco .fotos button:first-of-type{box-shadow:0 22px 44px -18px #00182a59}
+.blanco .tarj .marco{background:#EDF2F5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r)document.documentElement.classList.add('anim');})()</script>
+<script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r)document.documentElement.classList.add('anim');var t=/[?&]color=(azul|blanco)/.exec(location.search);t=t&&t[1];try{t=t||localStorage.getItem('persianera-color')}catch(e){}if(t!=='azul')document.documentElement.classList.add('blanco');})()</script>
 </head>
 <body>
 <a class="saltar" href="#productos">Ir a los productos</a>
@@ -251,6 +289,7 @@ dialog.busca{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:m
 <nav aria-label="Secciones"><template data-lista="secciones"><a data-ir data-campo="nombre"></a></template></nav>
 <div class="der"><button class="ico" data-buscar aria-label="Buscar un producto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button>
 <a class="ico tel" data-llamar aria-label="Llamar al 96 666 40 40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l1.500 5L8 9.800a13 13 0 0 0 6.200 6.200l1.800-2.500 5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span data-campo="empresa.telefono">96 666 40 40</span></a>
+<button class="ico tono" data-tono type="button"><i aria-hidden="true"></i><span class="t"><span class="l">Ver en </span><b>azul</b></span></button>
 <button class="ico solo-m" data-menu-abrir aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header>
 <div class="menu" id="menu" data-menu hidden><template data-lista="secciones"><a data-ir data-campo="nombre"></a></template><a class="s" href="#en-tu-casa">Míralo en tu casa</a><a class="s" href="#/presupuesto">Pedir presupuesto</a><a class="s" href="#visita">Cómo llegar</a><a class="s" href="#/preguntas">Preguntas frecuentes</a><a class="s" href="https://comercialpersianera.com/acceso-profesionales" target="_blank" rel="noopener">Zona de profesionales</a></div>
 <main>
@@ -259,9 +298,9 @@ dialog.busca{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:m
 <section class="entrada" id="entrada" aria-label="Portada"><div class="visor">
 <img class="sala" src="web/fotos/exposicion-puertas.webp" alt="" width="1600" height="1066">
 <div class="escena"><div class="resplandor-caja hueco" aria-hidden="true"><div class="resplandor"></div></div>
-<picture><source media="(max-aspect-ratio:1/1)" srcset="web/decorado/estanteria-movil.webp" width="1080" height="2077"><img src="web/decorado/estanteria.webp" alt="Estantería azul con puertas, suelos, encimeras, una cocina, manillas y persianas" width="2200" height="1375" fetchpriority="high"></picture>
-<div class="hueco"><div class="hoja i" aria-hidden="true"><div class="cara"><img src="web/decorado/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/hoja.webp" alt="" width="760" height="1045"></div></div>
-<div class="hoja d" aria-hidden="true"><div class="cara"><img src="web/decorado/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/hoja.webp" alt="" width="760" height="1045"></div></div>
+<picture><source media="(max-aspect-ratio:1/1)" srcset="web/decorado/blanco/estanteria-movil.webp" width="1080" height="2077"><img src="web/decorado/blanco/estanteria.webp" alt="Estantería azul con puertas, suelos, encimeras, una cocina, manillas y persianas" width="2200" height="1375" fetchpriority="high"></picture>
+<div class="hueco"><div class="hoja i" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
+<div class="hoja d" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
 <div class="panel"><h1 data-campo="portada.titular">Puertas, cocinas, suelos y tableros en Elche</h1><p data-campo="portada.frase">Almacén y exposición desde 1984.</p><a class="btn p" data-whatsapp="Hola, quería información sobre ">Escríbenos por WhatsApp</a></div></div></div>
 <p class="sala-frase" data-campo="textos.sala">Más de 1.000 m² de exposición en Elche</p>
 <a class="irprod" href="#productos">Ir a los productos</a></div></section>
@@ -308,7 +347,7 @@ dialog.busca{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:m
 <div class="visita"><figure><div class="marco"><div class="f"><img src="web/fotos/mostrador-exposicion.webp" alt="Mostrador de Comercial Persianera con muestras de frentes de cocina" width="480" height="565" loading="lazy"></div></div><figcaption>Mostrador</figcaption></figure><figure><div class="marco"><div class="f"><img src="web/fotos/mesa-muestras.webp" alt="Mesa con ordenador, catálogos y muestras de acabados" width="480" height="565" loading="lazy"></div></div><figcaption>Mesa de muestras</figcaption></figure>
 <div class="ficha-c"><dl><dt>Dirección</dt><dd><span data-campo="empresa.direccion"></span><br><span data-campo="empresa.cp"></span></dd><dt>Teléfono</dt><dd><a data-llamar data-campo="empresa.telefono"></a></dd><dt>Correo</dt><dd style="font-size:18px"><a data-correo data-campo="empresa.correo"></a></dd></dl><div class="filas"><a class="btn p" data-mapa>Cómo llegar</a><a class="btn" data-llamar>Llamar</a></div></div></div></div></section>
 
-<section class="cierre" id="contacto"><picture><source media="(max-width:900px)" srcset="web/decorado/cierre-movil.webp" width="1000" height="1020"><img src="web/decorado/cierre.webp" alt="Hueco grande de la estantería con puertas, una cocina, suelos y un rollo de persiana" width="1900" height="1064" loading="lazy"></picture>
+<section class="cierre" id="contacto"><picture><source media="(max-width:900px)" srcset="web/decorado/blanco/cierre-movil.webp" width="1000" height="1020"><img src="web/decorado/blanco/cierre.webp" alt="Hueco grande de la estantería con puertas, una cocina, suelos y un rollo de persiana" width="1900" height="1064" loading="lazy"></picture>
 <div class="txt"><h2 data-campo="textos.cierre"></h2><p class="sub" data-campo="textos.cierre_p"></p><div class="filas"><a class="btn p" data-whatsapp="Hola, necesito ">Escríbenos por WhatsApp</a><a class="btn" href="#/presupuesto">Pedir presupuesto</a></div></div></section>
 </div>
 <div data-paginas hidden></div>
