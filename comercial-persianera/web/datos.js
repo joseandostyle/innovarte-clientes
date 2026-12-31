@@ -25,6 +25,8 @@ window.DATOS = {
  },
  "textos": {
   "sala": "Más de 1.000 m² para elegir",
+  "sala_desde": "Fundada en el año 1984",
+  "sala_texto": "Dedicada a la venta y distribución de todo tipo de artículos relacionados con la carpintería y decoración en general.",
   "escaparate": "Nuestros productos",
   "persiana_t": "Persianas para tu casa",
   "persiana": "De PVC, de aluminio, de seguridad y alicantinas. También motores y mosquiteras.",
