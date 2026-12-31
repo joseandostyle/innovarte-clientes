@@ -71,7 +71,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 .panel h1{font-size:clamp(27px,calc(var(--w)*.0265),50px);max-width:15.5em}
 .panel p{font-size:clamp(16px,calc(var(--w)*.0122),20px);color:#fff}
 .sala{position:absolute;left:50%;top:50%;object-fit:cover;max-width:none;display:none}
-.sala-frase{position:absolute;inset:auto 0 0;padding:90px 20px max(12svh,84px);text-align:center;background:linear-gradient(transparent,#00182acc);opacity:0;z-index:4;font-weight:800;font-size:clamp(28px,3.9vw,56px);line-height:1.06;letter-spacing:-.028em}
+.sala-frase{text-wrap:balance;position:absolute;inset:auto 0 0;padding:90px 20px max(12svh,84px);text-align:center;background:linear-gradient(transparent,#00182acc);opacity:0;z-index:4;font-weight:800;font-size:clamp(28px,3.9vw,56px);line-height:1.06;letter-spacing:-.028em}
 .irprod{position:absolute;left:clamp(16px,2.4vw,36px);bottom:max(14px,env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;min-height:46px;padding:0 16px;background:var(--hondo);font-weight:600;font-size:16px;text-decoration:none}
 .sala-quieta{position:relative}.sala-quieta img{width:100%;height:auto;max-height:90svh;object-fit:cover}.sala-quieta figcaption{position:absolute;inset:auto 0 0;padding:80px 24px 28px;text-align:center;font-weight:800;font-size:clamp(26px,3.6vw,52px);line-height:1.08;letter-spacing:-.028em;background:linear-gradient(transparent,#00182acc)}
 .anim .entrada{height:470svh}.anim .visor{position:sticky;top:0}.anim .sala{display:block}.anim .sala-quieta{display:none}
@@ -279,15 +279,15 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 <div data-inicio>
 
 <section class="entrada" id="entrada" aria-label="Portada"><div class="visor">
-<img class="sala" src="web/fotos/exposicion-puertas.webp" alt="" width="1600" height="1066">
+<picture><img class="sala" src="web/fotos/salon-suelo-madera.webp" alt="" width="1600" height="1066"></picture>
 <div class="escena"><div class="resplandor-caja hueco" aria-hidden="true"><div class="resplandor"></div></div>
 <picture><source media="(max-aspect-ratio:1/1)" srcset="web/decorado/blanco/estanteria-movil.webp" width="1080" height="2077"><img src="web/decorado/blanco/estanteria.webp" alt="Estantería azul con puertas, suelos, encimeras, una cocina, manillas y persianas" width="2200" height="1375" fetchpriority="high"></picture>
 <div class="hueco"><div class="hoja i" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
 <div class="hoja d" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
 <div class="panel"><h1 data-campo="portada.titular">Puertas, cocinas, suelos y tableros en Elche</h1><p data-campo="portada.frase">Almacén y exposición desde 1984.</p><a class="btn p" data-whatsapp="Hola, quería información sobre ">Escríbenos por WhatsApp</a></div></div></div>
-<p class="sala-frase" data-campo="textos.sala">Más de 1.000 m² de exposición en Elche</p>
+<p class="sala-frase" data-campo="textos.sala">Más de 1.000 m² para elegir</p>
 <a class="irprod" href="#productos">Ir a los productos</a></div></section>
-<figure class="sala-quieta"><img src="web/fotos/exposicion-puertas.webp" alt="Pasillo de la exposición de Comercial Persianera con puertas de madera montadas" width="1600" height="1066" loading="lazy"><figcaption data-campo="textos.sala"></figcaption></figure>
+<figure class="sala-quieta"><picture><img src="web/fotos/salon-suelo-madera.webp" alt="Salón luminoso con suelo de madera" width="1600" height="1066" loading="lazy"></picture><figcaption data-campo="textos.sala"></figcaption></figure>
 
 <section class="escaparate" id="productos"><div class="esc-t"><h2 data-campo="textos.escaparate">Nuestros productos</h2><p class="sub">Seis secciones y 10.000 referencias en stock.</p></div>
 <div class="tarima" id="tarima"></div>

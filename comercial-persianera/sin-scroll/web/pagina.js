@@ -172,7 +172,7 @@ document.addEventListener('motor:listo', () => {
   /* 1 y 2: la puerta se abre y se cruza */
   const E = $('.escena'), H = $('.hueco:not(.resplandor-caja)'), S = $('.sala'), P = $('.panel'), hi = $('.hoja.i'), hd = $('.hoja.d'), fr = $('.sala-frase'), res = $('.resplandor'), lisas = $$('.lisa'), g = { s: 1 };
   let zoom = 2.6, av = 0;
-  mide = () => { const w = H.offsetWidth, h = H.offsetHeight, V = $('.visor'), vw = V.clientWidth, vh = V.clientHeight; zoom = Math.max(vh / (h * .912), Math.min(vw, 1650) / (w * .912)) * 1.01; S.style.width = w * zoom + 'px'; S.style.height = h * zoom + 'px'; S.style.objectPosition = vw < vh ? '60% 50%' : '50% 50%'; entra(av); };
+  mide = () => { const w = H.offsetWidth, h = H.offsetHeight, V = $('.visor'), vw = V.clientWidth, vh = V.clientHeight; zoom = Math.max(vh / (h * .912), Math.min(vw, 1650) / (w * .912)) * 1.01; S.style.width = w * zoom + 'px'; S.style.height = h * zoom + 'px'; S.style.objectPosition = vw < vh ? '9% 50%' : '50% 50%'; entra(av); };
   const entra = p => {
     av = p; const t = tr(p, .015, .09), a = tr(p, .07, .44), z = tr(p, .2, .76), A = (1 - Math.pow(1 - a, 2)) * 112, zs = z * z * (3 - 2 * z), k = 1 / (1 - zs * (1 - 1 / zoom));
     P.style.opacity = 1 - t; P.style.pointerEvents = t >= 1 ? 'none' : ''; $('.btn', P).tabIndex = t >= 1 ? -1 : 0; P.style.transform = `translateY(${-14 * t}px)`; lisas.forEach(l => { l.style.opacity = 1 - tr(p, .03, .08); });
