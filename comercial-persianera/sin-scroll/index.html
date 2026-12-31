@@ -117,19 +117,6 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 .cuerda b{position:absolute;left:50%;margin-left:-15px;top:calc(34% + var(--q,0)*38%);width:30px;height:52px;background:linear-gradient(90deg,#cfd8dd,#fff 30% 70%,#cfd8dd);box-shadow:0 8px 16px #0009}
 .persi .txt{display:grid;gap:22px;justify-items:start}
 
-/* 5. tres puertas */
-.piezas{background:var(--noche);height:auto}
-.pieza{position:relative;max-width:1440px;margin:auto;padding:40px var(--lado)}
-.fija{position:relative;overflow:hidden}
-.anim .piezas{height:430svh}.anim .fija{position:sticky;top:0;height:100svh}
-.anim .pieza{position:absolute;inset:0;padding:var(--cab) calc(var(--lado) + 10px) 0;display:flex;align-items:center;visibility:hidden;opacity:0}
-.brillo{position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 34%,#000 70%,transparent);mask:linear-gradient(transparent,#000 34%,#000 70%,transparent);opacity:0;pointer-events:none}
-.pieza .txt{position:relative;z-index:2;display:grid;gap:16px;justify-items:start;max-width:440px}
-.pieza h3{font-size:clamp(34px,4.6vw,68px)}.pieza .n{color:var(--claro);font-weight:500}
-.gigante{position:absolute;top:50%;left:0;z-index:0;font-weight:900;font-size:clamp(150px,29vw,460px);line-height:1;letter-spacing:-.05em;color:#ffffff0e;white-space:nowrap;translate:0 -50%;pointer-events:none}
-.pieza canvas,.pieza .quieta{position:relative;z-index:1}.pieza .quieta{height:auto;margin:0 auto 24px;width:min(100%,520px)}
-.anim .pieza canvas{position:absolute;right:max(3vw,calc(50% - 690px));top:calc(50% + 24px);translate:0 -50%;height:min(88svh,52vw);aspect-ratio:700/714}
-.anim .pieza .quieta{display:none}.pieza canvas{display:none}.anim .pieza canvas{display:block}
 
 /* 6. balda */
 .balda{background:linear-gradient(var(--noche) 55%,#004A74);padding:clamp(50px,8svh,100px) 0 30px}
@@ -227,10 +214,7 @@ dialog.busca{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:m
  .panel h1{font-size:clamp(27px,calc(var(--w)*.079),54px)}.panel p{font-size:clamp(17px,calc(var(--w)*.044),26px)}
  .escaparate{padding-top:calc(var(--cab) + 26px)}.esc-t{position:static}.tarima{height:min(50svh,118vw);margin-top:-4svh}.esc-info{margin-top:calc(min(50svh,118vw)*-.09)}
  .nombres{display:grid;grid-template-columns:repeat(3,auto);gap:2px 10px}
- .tarima{-webkit-mask:linear-gradient(transparent,#000 16% 82%,transparent);mask:linear-gradient(transparent,#000 16% 82%,transparent)}.anim .pieza .filas{justify-content:center}.anim .pieza .filas .btn{flex:none}.esc-t p,.esc-info p{text-wrap:balance}
- .anim .pieza{flex-direction:column;justify-content:flex-end;text-align:center;padding:var(--cab) 34px max(88px,11svh)}.anim .pieza .txt{justify-items:center;gap:9px}
- .anim .pieza canvas{right:auto;left:50%;top:calc(var(--cab) + 4px);translate:-50% 0;height:min(calc(100svh - var(--cab) - 330px),104vw)}
- .gigante{top:31%;font-size:46vw}
+ .tarima{-webkit-mask:linear-gradient(transparent,#000 16% 82%,transparent);mask:linear-gradient(transparent,#000 16% 82%,transparent)}.esc-t p,.esc-info p{text-wrap:balance}
 }
 @media (max-aspect-ratio:1/1) and (max-height:880px){.tarima{height:41svh;margin-top:-3svh}.esc-info{margin-top:-3.4svh;gap:4px}.escaparate{padding-top:calc(var(--cab) + 14px)}.nombres{margin-top:4px}}
 @media (max-aspect-ratio:1/1) and (max-height:700px){.tarima{height:34svh}}
@@ -268,8 +252,6 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 .blanco .nombres [aria-selected=true]{color:var(--tinta)}.blanco .nombres button::before{background:#00669C}
 .blanco .marco{box-shadow:inset 0 0 0 1px #0048781f,inset 0 -5px 0 #00487817,0 22px 44px -18px #00182a59}
 .blanco .marco>.f{background:#E9EEF1}.blanco .marco>.f::after{box-shadow:inset 0 10px 18px -10px #00182a66}
-.blanco .brillo{filter:saturate(.8)}
-.blanco .gigante{color:#0048780f}
 .blanco .flechas button{border-color:var(--tinta)}
 .blanco .balda{background:linear-gradient(var(--noche) 55%,#F5F8FA)}.blanco .aclara{background:linear-gradient(#F5F8FA,#fff 45%)}
 .blanco .fila a img{box-shadow:12px 0 22px -12px #00182a80}.blanco .fila a span{box-shadow:inset 0 10px 12px -10px #00182a4d}
@@ -284,7 +266,7 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 </style>
 <script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r)document.documentElement.classList.add('anim');var t=/[?&]color=(azul|blanco)/.exec(location.search);t=t&&t[1];try{t=t||localStorage.getItem('persianera-color')}catch(e){}if(t!=='azul')document.documentElement.classList.add('blanco');})()</script>
 <style>
-.anim .entrada,.anim .piezas{height:100svh;min-height:480px}
+.anim .entrada{height:100svh;min-height:480px}
 .anim .escaparate{margin-top:0}
 .anim .irprod{display:none}
 .ctl{position:absolute;z-index:7;left:clamp(16px,2.4vw,36px);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;padding:5px 18px 5px 5px;background:#004878;color:#fff;font-size:16px;font-weight:600}
@@ -298,8 +280,6 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 .ctl .pasa{text-decoration:underline;text-underline-offset:4px}
 .ctl :focus-visible{outline:3px solid var(--cinta);outline-offset:2px}
 .sala-frase{padding-bottom:max(14svh,100px)}
-.piezas .ctl{bottom:auto;top:calc(var(--cab) + 14px);left:calc(var(--lado) + 10px)}
-@media (max-aspect-ratio:1/1){.anim .pieza canvas{top:calc(var(--cab) + 52px);height:min(calc(100svh - var(--cab) - 372px),104vw)}}
 @media (max-width:760px){.ctl{left:12px;gap:10px;padding-right:12px;font-size:15px}.ctl ol{gap:6px}.ctl li button{min-width:34px;align-items:center}.ctl li b{display:none}}
 </style>
 </head>
@@ -335,13 +315,6 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 <button class="cuerda" id="cuerda" aria-label="Tirar de la cinta para bajar o subir la persiana"><i></i><b></b></button></div></div>
 <div class="txt"><h2 data-campo="textos.persiana_t"></h2><p class="sub" data-campo="textos.persiana"></p><button class="btn p" id="mover" aria-pressed="false">Bajar la persiana</button><a class="enl" href="#/secciones/persianas">Ver persianas, motores y mosquiteras</a></div></div></div>
 <svg class="cruce" data-de="d" data-a="i" aria-hidden="true"></svg></section>
-
-<section class="piezas tramo" id="puertas-3d" aria-label="Tres modelos de puerta"><i class="tira i"></i><div class="fija">
-<div class="brillo" style="background:radial-gradient(60% 70% at 68% 55%,#8A4B22cc,transparent)"></div><div class="brillo" style="background:radial-gradient(60% 70% at 68% 55%,#A8772Bb3,transparent)"></div><div class="brillo" style="background:radial-gradient(60% 70% at 68% 55%,#54808Fb3,transparent)"></div>
-<article class="pieza" data-p="lv"><span class="gigante" aria-hidden="true">LV</span><canvas width="700" height="714" role="img" aria-label="Puerta LV en 3D que se abre"></canvas><div class="txt"><p class="n">Puertas de paso, 1 de 3</p><h3>Puerta LV</h3><p>Lisa, con la veta de la madera en vertical y el marco a juego.</p><div class="filas"><a class="btn p" data-whatsapp="Hola, me interesa la puerta LV">Pedir este modelo</a><a class="enl" href="#/productos/puerta-lv">Ver la ficha</a></div></div></article>
-<article class="pieza" data-p="provenzal"><span class="gigante" aria-hidden="true">Provenzal</span><canvas width="700" height="714" role="img" aria-label="Puerta Provenzal en 3D que se abre"></canvas><div class="txt"><p class="n">Puertas de paso, 2 de 3</p><h3>Puerta Provenzal</h3><p>Clásica, con dos cuadros y el de arriba rematado en curva.</p><div class="filas"><a class="btn p" data-whatsapp="Hola, me interesa la puerta Provenzal">Pedir este modelo</a><a class="enl" href="#/productos/puerta-provenzal">Ver la ficha</a></div></div></article>
-<article class="pieza" data-p="lh"><span class="gigante" aria-hidden="true">LH</span><canvas width="700" height="714" role="img" aria-label="Puerta LH en 3D que se abre"></canvas><div class="txt"><p class="n">Puertas de paso, 3 de 3</p><h3>Puerta LH</h3><p>Lisa, con la veta de la madera en horizontal. Aquí, en gris oscuro.</p><div class="filas"><a class="btn p" data-whatsapp="Hola, me interesa la puerta LH">Pedir este modelo</a><a class="enl" href="#/productos/puerta-lh">Ver la ficha</a></div></div></article>
-</div></section>
 
 <section class="balda tramo" id="modelos"><i class="tira i"></i><div class="ancho balda-t"><h2 data-campo="textos.balda"></h2><div class="flechas"><button data-mueve="-1" aria-label="Ver modelos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-mueve="1" aria-label="Ver más modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <div class="fila" id="fila" tabindex="0" role="region" aria-label="Modelos de puertas de paso"></div>

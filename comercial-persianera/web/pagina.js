@@ -149,7 +149,7 @@ document.addEventListener('motor:listo', () => {
     tiras.forEach(t => { const r = t.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const v = lim((y - r.top) / r.height, 0, t === fin ? .82 : 1); t.style.setProperty('--v', v * 100 + '%'); if (t === fin) { tirador.style.cssText = `top:${v * r.height - 4}px;opacity:${v > 0 ? 1 : 0}`; } });
     cruces.forEach(c => { const r = c.s.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 300 || !c.m) return; c.m.style.strokeDashoffset = c.L * (1 - lim((y - r.top) / r.height)) + (y <= r.top ? 1 : 0); });
   };
-  if (!anim) { tirador.style.cssText = 'top:82%'; fin.style.setProperty('--v', '82%'); $$('.pieza').forEach(p => { const i = new Image(700, 714); i.className = 'quieta'; i.loading = 'lazy'; i.alt = 'Puerta abierta'; i.src = `${deco()}abre-${p.dataset.p}-10.webp`; $('canvas', p).replaceWith(i); }); return; }
+  if (!anim) { tirador.style.cssText = 'top:82%'; fin.style.setProperty('--v', '82%'); return; }
 
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && window.Lenis) { lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); B.addEventListener('close', () => lenis.start()); $$('[data-buscar]').forEach(b => b.addEventListener('click', () => lenis.stop())); }
@@ -169,18 +169,6 @@ document.addEventListener('motor:listo', () => {
   mide(); addEventListener('resize', () => mide());
   const suave = (sel, fin, fn) => { const o = { p: 0 }; ScrollTrigger.create({ trigger: sel, start: 'top top', end: fin, onUpdate: s => gsap.to(o, { p: s.progress, duration: lenis ? .12 : .22, ease: 'power2.out', overwrite: true, onUpdate: () => fn(o.p) }), onRefresh: s => { o.p = s.progress; fn(o.p); } }); };
   suave('.entrada', () => '+=' + ($('.entrada').offsetHeight - 2 * innerHeight), entra);
-
-  /* 5: tres puertas que se abren */
-  const TOT = 16, PZ = $$('.pieza').map((el, i) => ({ el, c: $('canvas', el).getContext('2d'), im: [], g: $('.gigante', el), b: $$('.brillo')[i], t: $('.txt', el), f: -1 }));
-  const carga = z => { if (z.im.length) return; for (let i = 0; i < TOT; i++) { const m = new Image(); m.src = `${deco()}abre-${z.el.dataset.p}-${String(i).padStart(2, '0')}.webp`; m.onload = () => { z.f = -1; piezas(pv); }; z.im.push(m); } };
-  const cuadro = (z, f) => { f = Math.round(f * 12) / 12; if (f === z.f) return; const a = Math.floor(f), r = f - a, A = z.im[a], Z = z.im[Math.min(TOT - 1, a + 1)]; if (!A || !A.complete || !A.naturalWidth) return; z.f = f; z.c.clearRect(0, 0, 700, 714); z.c.globalAlpha = 1; z.c.drawImage(A, 0, 0, 700, 714); if (r > .02 && Z && Z.complete && Z.naturalWidth) { z.c.globalAlpha = r; z.c.drawImage(Z, 0, 0, 700, 714); z.c.globalAlpha = 1; } };
-  let pv = 0;
-  document.addEventListener('tono', () => { PZ.forEach(z => { if (z.im.length) { z.im = []; z.f = -1; carga(z); } }); piezas(pv); });
-  const piezas = p => { pv = p; PZ.forEach((z, i) => {
-    const t = p * 3 - i, en = i ? tr(t, -.04, .06) : 1, sa = i < 2 ? tr(t, .87, .97) : 0, o = Math.min(en, 1 - sa); z.el.style.opacity = o; z.el.style.visibility = o > 0 ? 'visible' : 'hidden'; z.b.style.opacity = o * (html.classList.contains('blanco') ? .16 : 1); if (o <= 0) return;
-    cuadro(z, tr(t, .1, .78) * (TOT - 1)); z.t.style.transform = `translateY(${(1 - en) * 40 - sa * 40}px)`; const w = z.g.offsetWidth; z.g.style.transform = `translateX(${innerWidth * .62 - lim(t, -.1, 1.1) * (w * .55 + innerWidth * .34)}px)`; }); };
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { PZ.forEach(carga); o.disconnect(); } }, { rootMargin: '1800px' }).observe($('.piezas'));
-  suave('.piezas', () => '+=' + ($('.piezas').offsetHeight - innerHeight), piezas); piezas(0);
 
   /* entradas cortas */
   $$('.cuatro a,.cajas li,.visita figure,.persi .txt>*,.casa .cabeza').forEach((el, i) => { const n = [...el.parentElement.children].indexOf(el); gsap.from(el, { y: 44, duration: .7, delay: n * .07, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el.parentElement, start: 'top 86%', once: true } }); });
