@@ -269,18 +269,13 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 .anim .entrada{height:100svh;min-height:480px}
 .anim .escaparate{margin-top:0}
 .anim .irprod{display:none}
-.ctl{position:absolute;z-index:7;left:clamp(16px,2.4vw,36px);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;padding:5px 18px 5px 5px;background:#004878;color:#fff;font-size:16px;font-weight:600}
-.ctl button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:46px}
-.ctl .marcha{width:46px;flex:none;display:grid;place-items:center;background:#fff;color:#004878}
-.ctl .marcha svg{width:18px;height:18px;fill:currentColor}
-.ctl ol{display:flex;gap:14px;list-style:none;margin:0;padding:0}
-.ctl li button{min-width:44px;display:flex;flex-direction:column;justify-content:center;gap:6px;white-space:nowrap;color:#D3E6F2}
-.ctl li button[aria-current=step]{color:#fff}
-.ctl li i{display:block;width:100%;height:3px;background:linear-gradient(var(--cinta),var(--cinta)) 0 0/calc(var(--v,0)*100%) 100% no-repeat,rgba(255,255,255,.34)}
-.ctl .pasa{text-decoration:underline;text-underline-offset:4px}
-.ctl :focus-visible{outline:3px solid var(--cinta);outline-offset:2px}
-.sala-frase{padding-bottom:max(14svh,100px)}
-@media (max-width:760px){.ctl{left:12px;gap:10px;padding-right:12px;font-size:15px}.ctl ol{gap:6px}.ctl li button{min-width:34px;align-items:center}.ctl li b{display:none}}
+.sala-frase{padding-bottom:max(9svh,64px);visibility:hidden}
+.sala-frase p{margin:0}
+.sala-frase .filas{justify-content:center;margin-top:clamp(18px,2.6svh,28px);letter-spacing:0;line-height:1.2}
+.sala-frase .btn,.blanco .sala-frase .btn{background:none;border-color:#fff;color:#fff}
+.sala-frase .btn.p,.blanco .sala-frase .btn.p{background:#fff;color:#004878}
+@media (hover:hover) and (pointer:fine){.sala-frase .btn:hover,.blanco .sala-frase .btn:hover{background:#D3E6F2;color:#004878}}
+@media (max-width:760px){.sala-frase{padding-bottom:max(13svh,104px)}}
 </style>
 </head>
 <body>
@@ -302,7 +297,7 @@ html.blanco{--azul:#fff;--hondo:#fff;--noche:#EDF2F5;--canto:#DCE5EA;--claro:#3F
 <div class="hueco"><div class="hoja i" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
 <div class="hoja d" aria-hidden="true"><div class="cara"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"><img class="lisa" src="web/decorado/blanco/hoja-lisa.webp" alt="" width="760" height="1045"></div><div class="dorso"><img src="web/decorado/blanco/hoja.webp" alt="" width="760" height="1045"></div></div>
 <div class="panel"><h1 data-campo="portada.titular">Puertas, cocinas, suelos y tableros en Elche</h1><p data-campo="portada.frase">Almacén y exposición desde 1984.</p><a class="btn p" data-whatsapp="Hola, quería información sobre ">Escríbenos por WhatsApp</a></div></div></div>
-<p class="sala-frase" data-campo="textos.sala">Más de 1.000 m² de exposición en Elche</p>
+<div class="sala-frase"><p data-campo="textos.sala">Más de 1.000 m² de exposición en Elche</p><div class="filas"><a class="btn p" data-whatsapp="Hola, necesito ">Escríbenos por WhatsApp</a><a class="btn" href="#productos">Ver los productos</a></div></div>
 <a class="irprod" href="#productos">Ir a los productos</a></div></section>
 <figure class="sala-quieta"><img src="web/fotos/exposicion-puertas.webp" alt="Pasillo de la exposición de Comercial Persianera con puertas de madera montadas" width="1600" height="1066" loading="lazy"><figcaption data-campo="textos.sala"></figcaption></figure>
 

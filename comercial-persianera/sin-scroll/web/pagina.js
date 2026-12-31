@@ -155,27 +155,18 @@ document.addEventListener('motor:listo', () => {
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && window.Lenis) { lenis = new Lenis({ lerp: .11 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); B.addEventListener('close', () => lenis.start()); $$('[data-buscar]').forEach(b => b.addEventListener('click', () => lenis.stop())); }
   addEventListener('scroll', cinta, { passive: true }); cinta();
 
-  /* la animación va sola; con los números se salta de una parte a otra, también hacia atrás */
-  const jugador = ({ sec, sitio, luego, partes, mueve }) => {
-    const tramos = [], ini = [], rep = []; let total = 0, T = 0, sigue = true, visto = false, estado = '';
-    partes.forEach(p => { ini.push(total); [[p.a, p.h, p.entra], [p.h, p.h, p.para], [p.h, p.b, p.sale]].forEach(([de, a, d], j) => { if (j === 1) rep.push(total); if (d) { tramos.push({ de, a, t0: total, d }); total += d; } }); });
-    const ult = partes.length - 1; total = rep[ult];
-    const valor = x => { const s = tramos.filter(s => x >= s.t0 && s.t0 < total).pop() || tramos[0]; return s.de + (s.a - s.de) * lim((x - s.t0) / s.d); }, parte = x => ini.reduce((k, v, i) => (x >= v - .001 ? i : k), 0);
-    const c = document.createElement('div'); c.className = 'ctl'; c.setAttribute('role', 'group'); c.setAttribute('aria-label', 'Partes de la animación');
-    c.innerHTML = `<button type="button" class="marcha"></button><ol>${partes.map((p, i) => `<li><button type="button" aria-label="${i + 1}, ${p.nombre}"><span>${i + 1}<b> ${p.nombre}</b></span><i></i></button></li>`).join('')}</ol><button type="button" class="pasa">Saltar</button>`;
-    sitio.append(c);
-    const m = $('.marcha', c), nums = $$('li button', c), DIB = { pausa: ['Pausar', 'M3 2h4v12H3zM9 2h4v12H9z'], play: ['Seguir', 'M4 2l10 6-10 6z'], otra: ['Ver otra vez', 'M8 2a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4v3l5-4-5-4z'] };
-    const pone = () => {
-      mueve(valor(T)); const k = parte(T), e = T >= total ? 'otra' : sigue ? 'pausa' : 'play';
-      nums.forEach((b, i) => { $('i', b).style.setProperty('--v', i < k ? 1 : i > k ? 0 : lim((T - ini[i]) / Math.max(.1, (i === ult ? total : ini[i + 1]) - ini[i]))); if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      if (e !== estado) { estado = e; m.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${DIB[e][1]}"/></svg>`; m.setAttribute('aria-label', DIB[e][0]); }
-    };
-    m.addEventListener('click', () => { if (T >= total) { T = 0; sigue = true; } else sigue = !sigue; pone(); });
-    nums.forEach((b, i) => b.addEventListener('click', () => { if (T >= total) sigue = true; T = sigue ? ini[i] : rep[i]; pone(); }));
-    $('.pasa', c).addEventListener('click', () => { T = total; pone(); const s = $(luego); if (lenis) lenis.scrollTo(s); else s.scrollIntoView({ behavior: 'smooth' }); });
-    new IntersectionObserver(l => { visto = l[l.length - 1].intersectionRatio >= .55; }, { threshold: [0, .55, .8] }).observe(sec);
-    gsap.ticker.add((t, ms) => { if (!visto || !sigue || T >= total || B.open) return; T = Math.min(total, T + Math.min(ms, 80) / 1000); pone(); });
-    pone();
+  /* la entrada: al abrir la web las puertas se abren solas, se pasa a la exposición y esa es ya la portada. Sin mandos: si alguien
+     baja, toca o pulsa una tecla, se termina deprisa. Una sola vez; al volver arriba se ve la exposición. */
+  const llega = mueve => {
+    const o = { p: 0 }, sec = $('.entrada'), gestos = ['wheel', 'touchmove', 'keydown']; let tl = null, ya = false, vista = false, lista = false;
+    const va = () => { mueve(o.p); fr.style.visibility = o.p > .72 ? 'visible' : 'hidden'; const d = o.p > .3; if (d !== html.classList.contains('dentro')) { html.classList.toggle('dentro', d); pinta(); } };
+    const acaba = () => { gestos.forEach(k => removeEventListener(k, prisa)); sec.removeEventListener('click', prisa); };
+    const prisa = e => { if (ya || !vista || (e.type === 'click' && e.target.closest('a,button'))) return; ya = true; acaba(); if (tl) tl.kill(); gsap.to(o, { p: 1, duration: .3 + .8 * (1 - o.p), ease: 'power2.out', onUpdate: va }); };
+    const sale = () => { if (tl || ya || !vista || !lista) return; tl = gsap.to(o, { p: 1, delay: 1.7, duration: 4.6, ease: 'sine.inOut', onUpdate: va, onComplete: () => { ya = true; acaba(); } }); };
+    gestos.forEach(k => addEventListener(k, prisa, { passive: true })); sec.addEventListener('click', prisa);
+    new IntersectionObserver(l => { vista = l[l.length - 1].intersectionRatio >= .5; sale(); }, { threshold: [0, .5] }).observe(sec);
+    const im = $$('.escena img,.sala').filter(i => i.decode); Promise.race([Promise.all(im.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]).then(() => { lista = true; sale(); });
+    va();
   };
 
   /* 1 y 2: la puerta se abre y se cruza */
@@ -190,10 +181,7 @@ document.addEventListener('motor:listo', () => {
     fr.style.opacity = tr(p, .72, .8); fr.style.transform = `translateY(${(1 - tr(p, .72, .8)) * 24}px)`;
   };
   mide(); addEventListener('resize', () => mide());
-  jugador({ sec: $('.entrada'), sitio: $('.visor'), luego: '#productos', mueve: p => { entra(p); const d = p > .3; if (d !== html.classList.contains('dentro')) { html.classList.toggle('dentro', d); pinta(); } }, partes: [
-    { nombre: 'El almacén', a: 0, h: 0, b: 0, entra: .01, para: 3, sale: 0 },
-    { nombre: 'Se abre', a: 0, h: .4, b: .4, entra: 2.8, para: .7, sale: 0 },
-    { nombre: 'La exposición', a: .4, h: 1, b: 1, entra: 3.4, para: 0, sale: 0 }] });
+  llega(entra);
 
   /* entradas cortas */
   $$('.cuatro a,.cajas li,.visita figure,.persi .txt>*,.casa .cabeza').forEach((el, i) => { const n = [...el.parentElement.children].indexOf(el); gsap.from(el, { y: 44, duration: .7, delay: n * .07, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el.parentElement, start: 'top 86%', once: true } }); });
