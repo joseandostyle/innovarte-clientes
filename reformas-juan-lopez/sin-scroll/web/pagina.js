@@ -40,12 +40,12 @@
     new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { pide(); o.disconnect(); } }, { rootMargin: '1400px 0px' }).observe(sec);
     let tira = null;
     const aEtapa = e => { marca(e); ir(Math.min(e * 9, N - 1)); };
-    li.forEach((l, i) => $('button', l).addEventListener('click', () => { clearTimeout(tira); if (conScroll && !movil.matches) { const p = $('.serv .pista'), t = p.getBoundingClientRect().top + scrollY, r = p.offsetHeight - innerHeight; const y = t + r * avance(i + 1); window.LENIS ? LENIS.scrollTo(y, { duration: .9 }) : scrollTo({ top: y, behavior: 'smooth' }); } else { aEtapa(i + 1); if (movil.matches) { const y = l.getBoundingClientRect().top + scrollY - innerHeight * .47; scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' }); } } }));
+    li.forEach((l, i) => $('button', l).addEventListener('click', () => { clearTimeout(tira); if (conScroll && !movil.matches) { const p = $('.serv .pista'), t = p.getBoundingClientRect().top + scrollY, r = p.offsetHeight - innerHeight; const y = t + r * avance(i + 1); window.LENIS ? LENIS.scrollTo(y, { duration: .9 }) : scrollTo({ top: y, behavior: 'smooth' }); } else { aEtapa(i + 1); if (movil.matches && !SOLA) { const y = l.getBoundingClientRect().top + scrollY - innerHeight * .47; scrollTo({ top: y, behavior: quieto ? 'auto' : 'smooth' }); } } }));
     const avance = e => .04 + (e - .35) / 7 * .96; /* centro de cada etapa dentro del tramo */
     marca(7); act = 7; f = meta = 66;
     if (movil.matches || !conScroll) {
       const enMovil = () => { if (!movil.matches) return; const b = sec.getBoundingClientRect(); if (b.top > innerHeight * .6 || b.bottom < 0) return; const linea = innerHeight * .66; let e = 1; li.forEach((l, i) => { if (l.getBoundingClientRect().top < linea) e = i + 1; }); if (e !== act) aEtapa(e); };
-      if (movil.matches) { addEventListener('scroll', enMovil, { passive: true }); f = meta = 0; enMovil(); }
+      if (movil.matches && !SOLA) { addEventListener('scroll', enMovil, { passive: true }); f = meta = 0; enMovil(); }
       else if (!quieto) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); f = 0; let n = 1; aEtapa(1); const s = () => { if (++n > 7) return; aEtapa(n); tira = setTimeout(s, 950); }; tira = setTimeout(s, 950); }, { threshold: .45 }).observe($('.der'));
     }
 
