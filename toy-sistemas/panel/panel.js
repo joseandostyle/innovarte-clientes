@@ -68,7 +68,7 @@ const mensajeResena = p => String(D.resenas.mensaje).replace(/\{nombre\}/g, () =
 const waResena = p => { const n = String(p.telefono || '').replace(/\D/g, ''); return 'https://wa.me/' + (p.origen === 'ejemplo' ? '' : (n.length === 9 ? '34' : '') + n) + '?text=' + encodeURIComponent(mensajeResena(p)); }; // a los de ejemplo no se les escribe: WhatsApp deja elegir a quién
 const botonResena = p => '<a class="btn peq" data-resena="' + p.id + '" href="' + esc(waResena(p)) + '" target="_blank" rel="noopener">' + (p.resena ? 'Pedirla otra vez' : 'Pedir reseña') + '</a>';
 document.addEventListener('click', e => { const b = e.target.closest('[data-resena]'); if (!b) return; const l = leerP(), p = l.find(x => x.id == b.dataset.resena); if (!p) return; p.resena = new Date().toISOString(); guardarP(l); setTimeout(pintar, 60); });
-const dibujoQr = m => { const T = m.length + 8; let c = ''; m.forEach((r, y) => r.forEach((o, x) => { if (o) c += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z'; })); return '<svg viewBox="0 0 ' + T + ' ' + T + '" role="img" aria-label="Código QR que abre su ficha de Google" shape-rendering="crispEdges"><rect width="' + T + '" height="' + T + '" fill="#fff"/><path d="' + c + '" fill="#111"/></svg>'; };
+const dibujoQr = m => { const T = m.length + 8; let c = ''; m.forEach((r, y) => r.forEach((o, x) => { if (o) c += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z'; })); return '<svg viewBox="0 0 ' + T + ' ' + T + '" role="img" aria-label="Código QR que abre vuestra ficha de Google" shape-rendering="crispEdges"><rect width="' + T + '" height="' + T + '" fill="#fff"/><path d="' + c + '" fill="#111"/></svg>'; };
 function cartelResenas() { // una hoja A5 lista para imprimir
   const m = codigoQr(enlaceResena()); if (!m) return avisar('Ese enlace es demasiado largo para un código');
   const W = 1240, H = 1748, l = document.createElement('canvas'), x = l.getContext('2d'), marca = getComputedStyle(document.documentElement).getPropertyValue('--marca').trim(), T = getComputedStyle($('#zona h1')).fontFamily, C = getComputedStyle(document.body).fontFamily; l.width = W; l.height = H;
@@ -81,11 +81,11 @@ function cartelResenas() { // una hoja A5 lista para imprimir
 }
 function pintarResenas(z) {
   const l = leerP().filter(p => p.estado === TERMINADA && (p.telefono || p.origen === 'ejemplo')), est = (PET.estados.find(e => e[0] === TERMINADA) || ['', ''])[1], m = codigoQr(enlaceResena());
-  z.innerHTML = '<h1>Pedir reseñas</h1><p class="ayuda">Se manda por WhatsApp con un toque, al acabar cada trabajo. Las que entran se quedan en su ficha de Google.</p>' +
-    '<div class="tarjeta"><h3>A quién pedírsela</h3>' + (l.length ? l.map(p => '<div class="fila-resena"><div><b>' + esc(p.nombre || 'Sin nombre') + '</b><span>' + esc(p.asunto || '') + (p.resena ? ' · pedida el ' + esc(new Date(p.resena).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })) : '') + '</span></div>' + botonResena(p) + '</div>').join('') : '<p class="ayuda">Aquí sale cada ' + esc(PET.uno) + ' que marquen como «' + esc(est) + '».</p>') + '</div>' +
-    '<div class="tarjeta"><h3>El mensaje</h3>' + campo('{nombre} y {enlace} se rellenan solos', 'resenas.mensaje', 'area') + campo('Enlace para dejar la reseña', 'resenas.enlace', 'url') + '<p class="ayuda">Vacío, abre su ficha en Google Maps.</p></div>' +
-    (m ? '<div class="tarjeta caja-qr">' + dibujoQr(m) + '<div><h3>Para el mostrador o el albarán</h3><p class="ayuda">Al apuntar con el móvil se abre su ficha de Google.</p><div class="fila-acc"><button class="btn btn-g" type="button" id="cartel">Descargar el cartel</button></div></div></div>' : '') +
-    '<p class="aviso-demo">Demostración: el enlace abre su ficha. En la web de verdad ponemos el que abre directamente la ventana de escribir la reseña.</p>';
+  z.innerHTML = '<h1>Pedir reseñas</h1><p class="ayuda">Se manda por WhatsApp con un toque, al acabar cada trabajo. Las que entran se quedan en vuestra ficha de Google.</p>' +
+    '<div class="tarjeta"><h3>A quién pedírsela</h3>' + (l.length ? l.map(p => '<div class="fila-resena"><div><b>' + esc(p.nombre || 'Sin nombre') + '</b><span>' + esc(p.asunto || '') + (p.resena ? ' · pedida el ' + esc(new Date(p.resena).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })) : '') + '</span></div>' + botonResena(p) + '</div>').join('') : '<p class="ayuda">Aquí sale cada ' + esc(PET.uno) + ' que marquéis como «' + esc(est) + '».</p>') + '</div>' +
+    '<div class="tarjeta"><h3>El mensaje</h3>' + campo('{nombre} y {enlace} se rellenan solos', 'resenas.mensaje', 'area') + campo('Enlace para dejar la reseña', 'resenas.enlace', 'url') + '<p class="ayuda">Vacío, abre vuestra ficha en Google Maps.</p></div>' +
+    (m ? '<div class="tarjeta caja-qr">' + dibujoQr(m) + '<div><h3>Para el mostrador o el albarán</h3><p class="ayuda">Al apuntar con el móvil se abre vuestra ficha de Google.</p><div class="fila-acc"><button class="btn btn-g" type="button" id="cartel">Descargar el cartel</button></div></div></div>' : '') +
+    '<p class="aviso-demo">Demostración: el enlace abre vuestra ficha. En la web de verdad ponemos el que abre directamente la ventana de escribir la reseña.</p>';
   const c = $('#cartel', z); if (c) c.onclick = cartelResenas; const e = $('[data-r="resenas.enlace"]', z); if (e) e.onchange = pintar;
 }
 
@@ -98,19 +98,19 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'peticiones') { actual = 'peticiones'; filtro = 'todas'; pintar(); scrollTo(0, 0); } });
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; repintarApp(); });
-addEventListener('appinstalled', () => { instalar = null; avisar('Ya tiene el panel como app'); repintarApp(); });
+addEventListener('appinstalled', () => { instalar = null; avisar('Ya tienes el panel como app'); repintarApp(); });
 const repintarApp = () => { const c = $('#caja-app'); if (c) c.innerHTML = cajaApp(); };
 const avisosPuestos = () => { try { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(SLUG + '-avisos') === '1'; } catch (e) { return false; } };
 function cajaApp() {
   const app = esApp(), puede = 'Notification' in window && !!sw;
-  const p1 = app ? '<p class="app-ok">Ya lo está usando como app.</p>'
-    : instalar ? '<p>Se queda en la pantalla de inicio con su icono, como cualquier otra app.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="instalar">Instalar la app</button></div>'
-    : esIphone ? '<ol class="app-pasos"><li>Abra esta página en Safari.</li><li>Toque <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.</li><li>Ábrala desde su icono.</li></ol>'
-    : '<ol class="app-pasos"><li>Abra esta página en Chrome.</li><li>En el menú <b>⋮</b>, toque <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
-  const p2 = !puede ? (esIphone && !app ? '<p>En el iPhone se activan desde la app: primero añádala a la pantalla de inicio y ábrala desde su icono.</p>' : '<p>Este navegador no admite avisos. Pruebe con Chrome.</p>')
-    : Notification.permission === 'denied' ? '<p>Los avisos están bloqueados. Permítalos en los ajustes del móvil o del navegador y vuelva aquí.</p>'
+  const p1 = app ? '<p class="app-ok">Ya lo estás usando como app.</p>'
+    : instalar ? '<p>Se queda en la pantalla de inicio con vuestro icono, como cualquier otra app.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="instalar">Instalar la app</button></div>'
+    : esIphone ? '<ol class="app-pasos"><li>Abre esta página en Safari.</li><li>Toca <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.</li><li>Ábrela desde su icono.</li></ol>'
+    : '<ol class="app-pasos"><li>Abre esta página en Chrome.</li><li>En el menú <b>⋮</b>, toca <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li></ol>';
+  const p2 = !puede ? (esIphone && !app ? '<p>En el iPhone se activan desde la app: primero añádela a la pantalla de inicio y ábrela desde su icono.</p>' : '<p>Este navegador no admite avisos. Prueba con Chrome.</p>')
+    : Notification.permission === 'denied' ? '<p>Los avisos están bloqueados. Permítelos en los ajustes del móvil o del navegador y vuelve aquí.</p>'
     : avisosPuestos() ? '<p class="app-ok">Activados en este aparato.</p><div class="fila-acc"><button class="btn" type="button" data-app="probar">Probar un aviso</button><button class="btn" type="button" data-app="quitar">Desactivar</button></div>'
-    : '<p>El móvil les avisa cuando entra algo por la web. Cada persona decide si los quiere en el suyo.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="activar">Activar los avisos</button></div>';
+    : '<p>El móvil os avisa cuando entra algo por la web. Cada persona decide si los quiere en el suyo.</p><div class="fila-acc"><button class="btn btn-g" type="button" data-app="activar">Activar los avisos</button></div>';
   return '<div class="app-fila"><img src="iconos/icono-192.png" alt=""><div><h2>El panel, como app en el móvil</h2>' + p1 + '</div></div><div class="corte"></div><div class="app-fila"><span></span><div><h2>Avisos en el móvil</h2>' + p2 + '</div></div>';
 }
 async function avisoMovil(titulo, cuerpo, tag) { const r = await sw; if (!r) throw new Error('sin avisos'); return r.showNotification(titulo, { body: cuerpo, icon: new URL('iconos/icono-192.png', location.href).href, badge: new URL('iconos/insignia-96.png', location.href).href, lang: 'es', tag }); }
@@ -118,10 +118,10 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-app]'); if (!b) return; const q = b.dataset.app;
   try {
     if (q === 'instalar' && instalar) { const i = instalar; instalar = null; i.prompt(); await i.userChoice; }
-    if (q === 'activar') { if (await Notification.requestPermission() === 'granted') { localStorage.setItem(SLUG + '-avisos', '1'); await avisoMovil('Avisos activados', 'Así les llegará cada ' + PET.uno + '.', SLUG + '-si'); } else avisar('Sin su permiso no se pueden activar'); }
+    if (q === 'activar') { if (await Notification.requestPermission() === 'granted') { localStorage.setItem(SLUG + '-avisos', '1'); await avisoMovil('Avisos activados', 'Así os llegará cada ' + PET.uno + '.', SLUG + '-si'); } else avisar('Sin tu permiso no se pueden activar'); }
     if (q === 'quitar') { localStorage.removeItem(SLUG + '-avisos'); avisar('Avisos desactivados aquí'); }
     if (q === 'probar') { const p = ejemplo(PET.ejemplos[Math.floor(Math.random() * PET.ejemplos.length)] || { nombre: 'Ejemplo', telefono: '600 000 000' }, 0, Date.now()); p.estado = PET.estados[0][0]; guardarP([p, ...leerP()]); pintar(); await avisoMovil('Nueva ' + PET.uno, [p.nombre, p.asunto].filter(Boolean).join(' · '), SLUG + p.id); }
-  } catch (x) { avisar('No se ha podido. Recargue la página y pruebe otra vez.'); }
+  } catch (x) { avisar('No se ha podido. Recarga la página y prueba otra vez.'); }
   repintarApp();
 });
 
@@ -162,7 +162,7 @@ document.addEventListener('toggle', e => { const d = e.target; if (d.matches && 
 const fechaCorta = d => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 function pintarPeticiones(z) {
   const l = leerP(), v = filtro === 'todas' ? l : l.filter(p => p.estado === filtro);
-  z.innerHTML = '<h1>' + esc(mayus(PET.titulo)) + '</h1><p class="ayuda">' + esc(PET.ayuda || 'Lo que llega desde la web. Cambie el estado según avanza: así nadie se queda sin respuesta.') + '</p>' +
+  z.innerHTML = '<h1>' + esc(mayus(PET.titulo)) + '</h1><p class="ayuda">' + esc(PET.ayuda || 'Lo que llega desde la web. Cambia el estado según avanza: así nadie se queda sin respuesta.') + '</p>' +
     '<div class="resumen"><button type="button" data-f="todas" aria-pressed="' + (filtro === 'todas') + '"><b>' + l.length + '</b><span>Todas</span></button>' + PET.estados.map(([id, n]) => '<button type="button" data-f="' + id + '" aria-pressed="' + (filtro === id) + '"><b>' + l.filter(p => p.estado === id).length + '</b><span>' + esc(n) + '</span></button>').join('') + '</div>' +
     (esApp() && avisosPuestos() ? '' : '<div class="tarjeta" id="caja-app">' + cajaApp() + '</div>') +
     (v.length ? v.map(p => {
@@ -172,7 +172,7 @@ function pintarPeticiones(z) {
         '<label class="campo">Nota interna<textarea data-nota="' + p.id + '" placeholder="Quién la lleva, cuándo se llama…">' + esc(p.nota || '') + '</textarea></label></div><div>' + (p.foto && /^data:image\//.test(p.foto) ? '<img src="' + p.foto + '" alt="Foto que mandó">' : '') +
         '<label class="campo">Estado<select data-estado="' + p.id + '">' + PET.estados.map(([id, n]) => '<option value="' + id + '"' + (p.estado === id ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></label><div class="fila-acc">' + (num ? '<a class="btn peq" href="tel:' + num + '">Llamar</a><a class="btn peq" href="https://wa.me/' + (num.length === 9 ? '34' : '') + num + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + (p.estado === TERMINADA ? botonResena(p) : '') + '<button class="btn peq" type="button" data-borrar="' + p.id + '">Borrar</button></div></div></article>';
     }).join('') : '<div class="vacio">' + (l.length ? 'No hay nada en este estado.' : 'Aún no ha llegado nada. Lo que se envíe desde la web aparecerá aquí.' + (PET.ejemplos.length ? '<div class="fila-acc" style="justify-content:center"><button class="btn" type="button" id="ejemplos">Cargar ' + PET.ejemplos.length + ' de ejemplo</button></div>' : '')) + '</div>') +
-    '<p class="aviso-demo">Demostración: lo que llega se guarda en este navegador. En la web de verdad entra de todos los clientes, se guarda en su base de datos y les llega un aviso al móvil aunque la app esté cerrada.</p>';
+    '<p class="aviso-demo">Demostración: lo que llega se guarda en este navegador. En la web de verdad entra de todos los clientes, se guarda en vuestra base de datos y os llega un aviso al móvil aunque la app esté cerrada.</p>';
   $$('.resumen button', z).forEach(b => { b.onclick = () => { filtro = b.dataset.f; pintar(); }; });
   const ej = $('#ejemplos'); if (ej) ej.onclick = () => { const a = Date.now(); guardarP(PET.ejemplos.map((p, i) => ejemplo(p, i, a))); pintar(); };
   $$('[data-estado]', z).forEach(s => { s.onchange = () => { const l2 = leerP(), p = l2.find(x => x.id == s.dataset.estado); p.estado = s.value; guardarP(l2); pintar(); avisar('Estado cambiado'); }; });
@@ -182,7 +182,7 @@ function pintarPeticiones(z) {
 function pintarColeccion(z, id) {
   const c = D.colecciones[id], r = 'colecciones.' + id + '.filas', campos = c.campos || [['nombre', 'Nombre'], ['corto', 'Frase corta'], ['texto', 'Texto', 'area']], uno = c.uno || 'elemento';
   const vacia = Object.fromEntries([['id', ''], ...campos.map(([k, , t]) => [k, t === 'lista' ? [] : t === 'si' ? false : k === 'nombre' || k === 'titulo' ? mayus(uno) + ' nuevo' : ''])]); if (FOTOS.length) { vacia.foto = FOTOS[0]; vacia.fotos = [FOTOS[0]]; }
-  z.innerHTML = '<h1>' + esc(mayus(c.nombre || id)) + '</h1><p class="ayuda">' + esc(c.ayuda || 'Toque uno para cambiarlo. Los cambios se ven en la web al guardar.') + '</p>' +
+  z.innerHTML = '<h1>' + esc(mayus(c.nombre || id)) + '</h1><p class="ayuda">' + esc(c.ayuda || 'Toca uno para cambiarlo. Los cambios se ven en la web al guardar.') + '</p>' +
     c.filas.map((f, i) => '<details class="tarjeta ficha" data-id="' + esc(f.id) + '"' + (abiertas.has(f.id) ? ' open' : '') + '><summary>' + (f.foto ? '<img src="' + esc(rutaFoto(f.foto)) + '" alt="" loading="lazy">' : '') + '<b>' + esc(f.nombre || f.titulo || mayus(uno)) + '</b>' + (f.oculto ? '<span class="estado" style="background:#666">Oculto</span>' : '') + '</summary>' +
       '<div class="cabeza" style="margin-top:12px">' + mover(r, i, c.filas.length) + '</div>' + campos.map(([k, et, t]) => campo(et, r + '.' + i + '.' + k, t)).join('') + campo('No enseñarlo en la web', r + '.' + i + '.oculto', 'si') +
       (FOTOS.length && (f.fotos || f.foto) ? '<p class="campo" style="margin-bottom:0">' + (f.fotos ? 'Fotos (la primera es la principal)' : 'Foto') + '</p><div class="fotos">' + FOTOS.map(x => { const k = f.fotos ? f.fotos.indexOf(x) : f.foto === x ? 0 : -1; return '<button type="button" data-acc="' + (f.fotos ? 'foto' : 'unafoto') + '" data-r="' + r + '.' + i + (f.fotos ? '.fotos' : '.foto') + '" data-f="' + esc(x) + '" aria-pressed="' + (k >= 0) + '" aria-label="Foto ' + esc(x) + '"><img src="' + esc(rutaFoto(x)) + '" alt="" loading="lazy">' + (k >= 0 && f.fotos ? '<span>' + (k + 1) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '') + '</details>').join('') + anadir(r, vacia, 'Añadir ' + esc(uno));
@@ -201,7 +201,7 @@ function pintar() {
   if (actual === 'confianza') return lista('Datos destacados', 'La nota de Google y las cifras de la web. Solo datos que se puedan comprobar.', 'confianza', [['cifra', 'Cifra'], ['texto', 'Texto']], { cifra: '', texto: '' }, 'Dato');
   if (actual === 'empresa') { z.innerHTML = '<h1>Contacto y horario</h1><p class="ayuda">Se cambian en toda la web a la vez.</p><div class="tarjeta"><div class="dos">' + campo('Teléfono', 'empresa.telefono', 'tel') + campo('WhatsApp (con 34 delante)', 'empresa.whatsapp', 'tel') + '</div>' + campo('Correo', 'empresa.correo', 'email') + '<div class="dos">' + campo('Dirección', 'empresa.direccion') + campo('Código postal y ciudad', 'empresa.cp') + '</div></div>' + ((D.empresa.horario || []).length ? '<div class="tarjeta"><h3>Horario</h3>' + D.empresa.horario.map((h, i) => '<div class="dos">' + campo('Días', 'empresa.horario.' + i + '.dias') + campo('Horas', 'empresa.horario.' + i + '.horas') + '</div>').join('') + '</div>' : ''); return; }
   if (actual === 'aviso') { z.innerHTML = '<h1>Aviso de arriba</h1><p class="ayuda">Una franja encima de la web para avisar de algo: vacaciones, una feria, una promoción.</p><div class="tarjeta">' + campo('Mostrar el aviso', 'aviso.activo', 'si') + campo('Texto', 'aviso.texto') + campo('Al pulsarlo lleva a (por ejemplo #contacto)', 'aviso.enlace') + '</div>'; return; }
-  if (actual === 'app') z.innerHTML = '<h1>App y avisos</h1><p class="ayuda">Lleve el panel en el móvil y entérese en el momento de cada ' + esc(PET.uno) + '.</p><div class="tarjeta" id="caja-app">' + cajaApp() + '</div><p class="aviso-demo">Para probarlo: active los avisos, abra la web de ejemplo en este mismo aparato y rellene el formulario. En la web de verdad el aviso llega a todos los móviles del equipo que lo tengan activado, venga de donde venga.</p>';
+  if (actual === 'app') z.innerHTML = '<h1>App y avisos</h1><p class="ayuda">Lleva el panel en el móvil y entérate en el momento de cada ' + esc(PET.uno) + '.</p><div class="tarjeta" id="caja-app">' + cajaApp() + '</div><p class="aviso-demo">Para probarlo: activa los avisos, abre la web de ejemplo en este mismo aparato y rellena el formulario. En la web de verdad el aviso llega a todos los móviles del equipo que lo tengan activado, venga de donde venga.</p>';
 }
 pintar(); sucio();
 let vistas = localStorage.getItem(SLUG + '-peticiones'); // al volver a la app se repinta solo si ha llegado algo nuevo
